@@ -496,7 +496,7 @@ def llms_full(pages):
             continue
         if p["path"] == "/ki-readiness":
             # Werkzeug: Bedienelemente und Beispielzahlen sind kein Inhalt, daher kuratierte Textfassung
-            steps = re.findall(r'<li><h3 class="h-m">(.*?)</h3><p>(.*?)</p></li>', p["body"])
+            steps = re.findall(r'<li><h3[^>]*>(.*?)</h3><p>(.*?)</p></li>', p["body"])
             out += [f"## {p['title']}", f"URL: {url_of(p['path'])}", "", p["description"],
                     "So funktioniert der Check: " + " ".join(f"{i}. {html.unescape(h)}: {html.unescape(t)}" for i, (h, t) in enumerate(steps, 1)),
                     "Das Ergebnis berechnet der Browser; die Antworten verlassen das Gerät nicht. Die vollständige Auswertung mit 90-Tage-Plan ist kostenlos und wird mit der E-Mail-Adresse direkt auf der Seite freigeschaltet."]
