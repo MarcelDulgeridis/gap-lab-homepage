@@ -73,9 +73,9 @@ META = {
         "topics": ["Innovation", "Veränderungsmanagement", "Personalentwicklung"], "reviewer": "oliver-meschkat",
     },
     "/ki-readiness": {
-        "title": "KI-Readiness Check kostenlos: KI-Gap in 3 Min. | THE GAP Lab",
-        "description": "Kostenloser KI-Readiness Check als Selbsttest: in 3 Minuten acht Signale, Management- und Mitarbeitendensicht und Ihr KI-Gap, ohne Login, mit Sofortergebnis.",
-        "keywords": "KI-Readiness Check, KI-Reifegrad, KI-Gap, KI-Strategie, Schatten-KI, Selbsttest",
+        "title": "KI-Readiness-Check kostenlos: KI-Gap in 3 Min. | THE GAP Lab",
+        "description": "Kostenloser KI-Readiness-Check als Selbsttest: in 3 Minuten acht Signale, Management- und Mitarbeitendensicht und Ihr KI-Gap, ohne Login, mit Sofortergebnis.",
+        "keywords": "KI-Readiness-Check, KI-Reifegrad, KI-Gap, KI-Strategie, Schatten-KI, Selbsttest",
         "topics": ["Künstliche Intelligenz"],
     },
     "/ueber-uns": {
@@ -94,7 +94,7 @@ META = {
     },
     "/faq": {
         "title": "FAQ: {faq} Antworten zu Personalentwicklung | THE GAP Lab",
-        "keywords": "FAQ, Personalentwicklung, Strategie, InnoLab, KI-Readiness Check, Zusammenarbeit",
+        "keywords": "FAQ, Personalentwicklung, Strategie, InnoLab, KI-Readiness-Check, Zusammenarbeit",
         "topics": ["Personalentwicklung"],
         "og_sub": "Angebot · Fokusfelder · InnoLab · Datenschutz", "og_image": "/assets/img/og-faq.jpg", "og_kicker": "FAQ", "og_line1": "{faq} Antworten zu", "og_line2": "Personalentwicklung.",
     },

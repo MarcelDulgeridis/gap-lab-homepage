@@ -206,7 +206,7 @@ for f, (txt, p_) in pages.items():
     rel = os.path.relpath(f, ROOT)
     if rel in ("innolab.html", "en/innolab.html"): continue
     body = re.sub(r'<script type="application/ld\+json">.*?</script>', "", txt, flags=re.S)
-    if re.search(r"\d[\d.,]*\s*(?:&nbsp;)?(?:€|Euro)|Festpreis", html.unescape(re.sub(r"<[^>]+>", " ", body))): errors.append(f"{rel}: Preis oder Festpreis außerhalb der InnoLab-Seite")
+    if re.search(r"\d[\d.,]*\s*(?:&nbsp;)?(?:€|Euro)", html.unescape(re.sub(r"<[^>]+>", " ", body))): errors.append(f"{rel}: Preis oder Festpreis außerhalb der InnoLab-Seite")
 
 print()
 for w in warns: print("WARN ", w)

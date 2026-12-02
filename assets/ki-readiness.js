@@ -212,7 +212,7 @@
       });
     }
     function teamInviteText() {
-      return "Ich habe für unser Team einen anonymen KI-Readiness Check angelegt (3 Minuten, ohne Login). Ab 5 Antworten sehen wir gemeinsam, wo wir stehen:";
+      return "Ich habe für unser Team einen anonymen KI-Readiness-Check angelegt (3 Minuten, ohne Login). Ab 5 Antworten sehen wir gemeinsam, wo wir stehen:";
     }
     function shareTeam() {
       var url = teamUrl(teamCode());
@@ -234,8 +234,8 @@
     }
     function inviteText() {
       return VS
-        ? "Ich habe den KI-Readiness Check auch gemacht. Über diesen Link siehst du unseren Vergleich:"
-        : "Ich habe gerade den KI-Readiness Check von THE GAP gemacht (3 Minuten). Machst du ihn auch? Danach sehen wir, wo wir unsere Organisation unterschiedlich einschätzen:";
+        ? "Ich habe den KI-Readiness-Check auch gemacht. Über diesen Link siehst du unseren Vergleich:"
+        : "Ich habe gerade den KI-Readiness-Check von THE GAP gemacht (3 Minuten). Machst du ihn auch? Danach sehen wir, wo wir unsere Organisation unterschiedlich einschätzen:";
     }
 
     function result() {
@@ -311,7 +311,7 @@
       renderCompare(r);
       renderTeam();
       if (teamCode() && state.teamJoined && state.teamJoined[teamCode()] && !teamData) loadTeam();
-      $("mailBtn").href = "mailto:?subject=" + encodeURIComponent("KI-Readiness Check: wollen wir uns vergleichen?") +
+      $("mailBtn").href = "mailto:?subject=" + encodeURIComponent("KI-Readiness-Check: wollen wir uns vergleichen?") +
         "&body=" + encodeURIComponent(inviteText() + "\n\n" + inviteUrl());
 
       $("gateWrap").hidden = state.unlocked;
@@ -345,8 +345,8 @@
       $("shareTitle").firstChild.nodeValue = VS ? "Vergleich zurückschicken" : "Liegen Sie richtig mit Ihrem Team?";
       $("shareText").textContent = VS
         ? "Schicken Sie den Link an die Person zurück, die Sie eingeladen hat. Dann sieht sie denselben Vergleich."
-        : "Schicken Sie den Check an eine Kollegin oder einen Kollegen. Nach drei Minuten sehen beide, wo Ihre Einschätzungen auseinanderliegen. Ihr Ergebnis reist im Link mit, sonst nichts.";
-      $("shareBtn").innerHTML = (VS ? "Vergleich zurückschicken" : "Kolleg:in einladen") + ' <span aria-hidden="true">→</span>';
+        : "Schicken Sie den Check an eine Kollegin oder einen Kollegen. Nach drei Minuten sehen beide, wo Ihre Einschätzungen auseinanderliegen. Nur Ihre acht Antwortwerte reisen im Link mit, sonst nichts.";
+      $("shareBtn").innerHTML = (VS ? "Vergleich zurückschicken" : "Kollegin oder Kollegen einladen") + ' <span aria-hidden="true">→</span>';
       if (!VS) return;
       var rows = r.rows.map(function (x) { var t = VS.answers[x.id] * 25; return { label: x.label, me: x.self, them: t, d: Math.abs(x.self - t) }; });
       var them = Math.round(rows.reduce(function (a, x) { return a + x.them; }, 0) / rows.length);
@@ -360,7 +360,7 @@
         ? "In keinem Signal liegen Sie auseinander. Spannend wird es, wenn Sie Mitarbeitende ohne Führungsrolle dazunehmen."
         : "Am weitesten auseinander liegen Sie bei „" + top.label + "“ (" + top.d + " Punkte). Schon zwei Personen sehen dieselbe Organisation unterschiedlich. Bei 50 oder 500 Mitarbeitenden wird dieser Unterschied zur Steuerungsfrage.";
       $("compareRows").innerHTML = rows.map(function (x) {
-        return '<div class="row' + (x === top && x.d ? " hot" : "") + '"><span class="row-label">' + x.label + '<small>Sie ' + x.me + ' · Kolleg:in ' + x.them + '</small></span>' +
+        return '<div class="row' + (x === top && x.d ? " hot" : "") + '"><span class="row-label">' + x.label + '<small>Sie ' + x.me + ' · Kollegin/Kollege ' + x.them + '</small></span>' +
           '<span class="bars"><span class="bar self"><i data-w="' + x.me + '"></i></span><span class="bar them"><i data-w="' + x.them + '"></i></span></span>' +
           '<span class="row-gap">' + x.d + '<small>Δ</small></span></div>';
       }).join("");
@@ -431,7 +431,7 @@
     function share() {
       var url = inviteUrl(), text = inviteText();
       if (navigator.share) {
-        navigator.share({ title: "KI-Readiness Check · THE GAP", text: text, url: url }).catch(function () {});
+        navigator.share({ title: "KI-Readiness-Check · THE GAP", text: text, url: url }).catch(function () {});
         return;
       }
       if (navigator.clipboard && navigator.clipboard.writeText) {

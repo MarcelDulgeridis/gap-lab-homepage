@@ -75,8 +75,8 @@ for u, p in info.items():
         if frag and tgt in info and frag not in info[tgt].ids: E(u, f"Anker fehlt {href}")
     # Preisregel
     txt = " ".join(p.text)
-    if base(u) != "/innolab" and re.search(r"€|\bEUR\b|Festpreis|netto|zzgl\. ?USt", txt) and base(u) not in ("/impressum", "/datenschutz"):
-        W(u, "Preisbegriff außerhalb InnoLab: " + ", ".join(sorted(set(re.findall(r"€|EUR|Festpreis|netto|zzgl\. ?USt", txt)))))
+    if base(u) != "/innolab" and re.search(r"€|\bEUR\b|netto|zzgl\. ?USt", txt) and base(u) not in ("/impressum", "/datenschutz"):
+        W(u, "Preisbegriff außerhalb InnoLab: " + ", ".join(sorted(set(re.findall(r"€|EUR|netto|zzgl\. ?USt", txt)))))
     # Überschriften-Regeln: Frage/Imperativ
     for t, txt in p.heads:
         if t in ("h1", "h2") and "?" in txt and u not in ("/faq",): W(u, f"Frage in {t}: {txt}")

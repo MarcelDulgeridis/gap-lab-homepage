@@ -345,7 +345,7 @@
       $("shareTitle").firstChild.nodeValue = VS ? "Send comparison back" : "Are you right about your team?";
       $("shareText").textContent = VS
         ? "Send the link back to the person who invited you. They will then see the same comparison."
-        : "Send the check to a colleague. After three minutes, you will both see where your assessments differ. Only your result travels with the link, nothing else.";
+        : "Send the check to a colleague. After three minutes, you will both see where your assessments differ. Only your eight answer values travel with the link, nothing else.";
       $("shareBtn").innerHTML = (VS ? "Send comparison back" : "Invite a colleague") + ' <span aria-hidden="true">→</span>';
       if (!VS) return;
       var rows = r.rows.map(function (x) { var t = VS.answers[x.id] * 25; return { label: x.label, me: x.self, them: t, d: Math.abs(x.self - t) }; });

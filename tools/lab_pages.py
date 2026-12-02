@@ -18,7 +18,7 @@ TAFEL = [
     ("design", "Räume bremsen das Lernen.", "Raumkonzept mit Budget", "Projektteam"),
     ("learning-design", "Seminare vermitteln nur Stoff.", "Neues Lernformat", "6 bis 12"),
     ("change-leadership", "Wandel stockt im Team.", "Change-Fahrplan", "8 bis 14"),
-    ("scorecard", "Innovation bleibt unbelegt.", "Scorecard und Vorlage", "4 bis 10"),
+    ("scorecard", "Innovation bleibt unbelegt.", "Scorecard und Entscheidungsvorlage", "4 bis 10"),
 ]
 
 # Drei Fokusfelder als Linien (Anker auf /fokusfelder)
@@ -59,7 +59,7 @@ def netz():
         p = PARTNERS[pk]
         lis.append(
             "<li>"
-            f'<div class="netz__name"><span class="linie linie--{code}" aria-hidden="true"></span><a href="/fokusfelder#{anchor}">{name}</a></div>'
+            f'<div class="netz__name"><a href="/fokusfelder#{anchor}">{name}</a></div>'
             f'<p class="netz__themen">{themen}</p>'
             f'<a class="netz__wer" href="/ueber-uns#{pk}"><img src="{esc(p["img"])}" alt="" width="144" height="144" loading="lazy" decoding="async">'
             f'<span>{esc(p["name"])}</span></a>'
@@ -85,9 +85,9 @@ def home():
     body = f"""
 <section class="hero" aria-labelledby="hero-title">
   <div class="container hero__grid">
-    <h1 id="hero-title">Fünf Wege vom Beschluss in den Alltag.</h1>
+    <h1 id="hero-title">Personal&shy;entwicklung, die im Alltag ankommt.</h1>
     <div class="hero__side">
-      <p class="lead">Personalentwicklung vor Ort, vom Prototyp bis zur Scorecard.</p>
+      <p class="lead">Fünf Workshop-Formate bei Ihnen vor Ort: an Ihrer echten Aufgabe, zum Festpreis.</p>
       <div class="actions">
         <a class="btn btn--go" href="/kontakt">Erstgespräch buchen</a>
       </div>
@@ -105,11 +105,26 @@ def home():
   </div>
 </section>
 
+<section class="sec" id="unterschied" aria-labelledby="unterschied-title">
+  <div class="container">
+    <div class="sec__head">
+      <h2 id="unterschied-title">Aus Hochschule und Praxis.</h2>
+      <p>Weiterbildung wirkt erst, wenn sie im Alltag weiterläuft.</p>
+    </div>
+    <dl class="usp">
+      <div><dt>Zwei Professoren für Betriebswirtschaft</dt><dd>Lehre an der IU Internationalen Hochschule.</dd></div>
+      <div><dt>Promoviert zu Innovation Labs</dt><dd>Oliver Meschkat, Trainer und Berater seit 2010.</dd></div>
+      <div><dt>Im Realexperiment erprobt</dt><dd>12 Seminarwochen im Education Innovation Lab.</dd></div>
+      <div><dt>Im Verbund mit Schubart &amp; Dulgeridis</dt><dd>Diagnostik bei der Mutter, Entwicklung bei uns.</dd></div>
+    </dl>
+  </div>
+</section>
+
 <section class="sec" aria-labelledby="netz-title">
   <div class="container">
     <div class="sec__head sec__head--netz">
       <h2 id="netz-title">Drei Fokusfelder, drei Partner.</h2>
-      <p>Jedes Fokusfeld hat eine feste Ansprechperson.</p>
+      <p>Neben den fünf Formaten entwickelt jeder Partner eigene Programme in seinem Fokusfeld.</p>
     </div>
     {netz()}
   </div>
@@ -131,7 +146,7 @@ def home():
       <p>Kostenlos, ohne Anmeldung, mit sofortigem Ergebnis.</p>
       <div class="actions"><a class="btn" href="/ki-readiness">Check starten</a></div>
     </div>
-    <p class="schild"><b>8</b><span>Aussagen</span><small>aus zwei Perspektiven: Ihre und die Ihres Teams</small></p>
+    <p class="schild"><b>8</b><span>Aussagen</span><small>aus zwei Perspektiven: Ihrer und der Ihres Teams</small></p>
   </div>
 </section>
 
@@ -148,11 +163,11 @@ def home():
 """
     return {
         "path": "/", "short": "Start",
-        "title": "Personalentwicklung in fünf Formaten | THE GAP Lab",
-        "description": "Personalentwicklung vor Ort: fünf InnoLab-Formate mit klarem Ergebnis, drei Fokusfelder, drei Partner. Kostenloses Erstgespräch in 20 bis 30 Minuten.",
+        "title": "Personalentwicklung, die im Alltag ankommt | THE GAP Lab",
+        "description": "Personalentwicklung vor Ort: fünf Workshop-Formate an Ihrer echten Aufgabe, mit festem Ergebnis und Festpreis. Kostenloses Erstgespräch in 20 bis 30 Minuten.",
         "body": body, "priority": "1.0", "changefreq": "weekly", "llms_group": "Start",
         "og_image": "/assets/img/og-verbindet.jpg",
-        "og_alt": "THE GAP Lab: Fünf Wege vom Beschluss in den Alltag. Personalentwicklung vor Ort.",
+        "og_alt": "THE GAP Lab: Personalentwicklung, die im Alltag ankommt. Fünf Formate vor Ort, zum Festpreis.",
         "seo_topics": ["Personalentwicklung", "Innovation", "Führung"],
         "seo_keywords": "Personalentwicklung, Workshop, Führungskräfteentwicklung, Innovation, Nürnberg",
     }
@@ -283,7 +298,7 @@ FAQ_FORMATE = [
     ("Sind die Formate förderfähig?",
      "<p>Eine Förderung über INQA-Coaching für KMU ist auf Anfrage möglich.</p>"),
     ("Wie beginnt die Zusammenarbeit?",
-     "<p>Mit dem kostenlosen Erstgespräch. Danach folgt der Einstieg des Formats.</p>"),
+     "<p>Mit dem kostenlosen Erstgespräch. Danach folgt der Einstieg in das gewählte Format.</p>"),
 ]
 
 
@@ -297,8 +312,8 @@ def formate():
         + f"""
 <section class="board" aria-labelledby="formate-title">
   <div class="container">
-    <div class="board__head"><h2 id="formate-title">Die Tafel.</h2></div>
-    {tafel(link_prefix="#", gruppe=True, art=True)}
+    <div class="board__head"><h2 id="formate-title">Die Formate im Überblick.</h2></div>
+    {tafel(link_prefix="#")}
   </div>
 </section>
 
@@ -342,12 +357,12 @@ LINIEN_DETAIL = {
         [("Strategie und Management", "Zielbild, Prioritäten, Entscheidungsvorlagen"),
          ("Marketing und Vertrieb", "Sales-Management, Verkaufstraining, Angebote"),
          ("Verhandlung und Kommunikation", "Verhandlungsführung, Rhetorik, Konfliktmanagement"),
-         ("Innovation und Change", "Innovationsmanagement, Change Management, Teambuilding")]),
+         ("Innovation und Change", "Innovationsmanagement, Change-Management, Teambuilding")]),
     "leadership-organisation": (
-        "Führung als Zusammenspiel aus Strategie, Kultur, Rollen und Entscheidungswegen.",
+        "Führung als Zusammenspiel von Strategie, Kultur, Rollen und Entscheidungswegen.",
         [("Klären", "Rollen, Erwartungen, Entscheidungswege"),
          ("Anwenden", "Führungsgespräche, Umgang mit Veränderung, Zusammenarbeit"),
-         ("Verankern", "Reflexion an eigenen Führungssituationen")]),
+         ("Verankern", "Reflexion eigener Führungssituationen")]),
     "finance-transformation": (
         "Finanzverständnis macht Entscheidungen wirtschaftlich belastbar.",
         [("Verstehen", "Jahresabschluss und Berichte lesen, Kennzahlen deuten"),
@@ -361,7 +376,7 @@ def linie_panel(code, anchor, name, pk):
     lead, blocks = LINIEN_DETAIL[anchor]
     dl = "".join(f"<div><dt>{esc(a)}</dt><dd>{esc(b)}</dd></div>" for a, b in blocks)
     return f"""<section class="panel" role="tabpanel" id="{anchor}" aria-labelledby="tab-{anchor}">
-  <div class="panel__head"><h3><span class="linie linie--{code}" aria-hidden="true"></span>{name}</h3><p>{esc(lead)}</p></div>
+  <div class="panel__head"><h3>{name}</h3><p>{esc(lead)}</p></div>
   <div class="panel__grid">
     <dl class="facts facts--themen">{dl}</dl>
     <a class="person" href="/ueber-uns#{pk}">
@@ -373,7 +388,7 @@ def linie_panel(code, anchor, name, pk):
 
 
 def fokusfelder():
-    tabs = [(anchor, f'<span class="linie linie--{code}" aria-hidden="true"></span>{name}') for code, anchor, name, _t, _p in LINIEN]
+    tabs = [(anchor, name) for code, anchor, name, _t, _p in LINIEN]
     panels = [linie_panel(code, anchor, name, pk) for code, anchor, name, _t, pk in LINIEN]
     services = [{
         "@type": "Service", "@id": f"{url_of('/fokusfelder')}#{anchor}", "name": name.replace("&amp;", "&"),
@@ -381,7 +396,7 @@ def fokusfelder():
         "description": LINIEN_DETAIL[anchor][0], "url": f"{url_of('/fokusfelder')}#{anchor}",
     } for _c, anchor, name, _t, _p in LINIEN]
     body = (
-        hero("Drei Linien durch Ihre Organisation.", "Strategie und Vertrieb, Führung, Finanzen: jedes Fokusfeld mit eigenem Partner.",
+        hero("Drei Fokusfelder mit festem Partner.", "Strategie &amp; Vertrieb, Leadership, Finance: jedes Fokusfeld mit eigenem Ansprechpartner.",
              '<a class="btn btn--go" href="/kontakt">Erstgespräch buchen</a><a class="btn" href="/innolab">Zu den Formaten</a>')
         + f"""
 <section class="sec sec--s" aria-labelledby="linien-title">
@@ -398,12 +413,12 @@ def fokusfelder():
   </div>
 </section>
 """
-        + schluss("Mit welcher Linie Sie starten, klären wir im Erstgespräch.")
+        + schluss("Mit welchem Fokusfeld Sie starten, klären wir im Erstgespräch.")
     )
     return {
         "path": "/fokusfelder", "short": "Fokusfelder",
-        "title": "Fokusfelder: Strategie, Führung, Finance | THE GAP Lab",
-        "description": "Drei Fokusfelder der Personalentwicklung: Strategie und Vertrieb, Leadership, Finance. Jedes mit festem Partner und kostenlosem Erstgespräch.",
+        "title": "Fokusfelder: Strategie, Leadership, Finance | THE GAP Lab",
+        "description": "Drei Fokusfelder der Personalentwicklung: Strategie & Vertrieb, Leadership, Finance. Jedes mit festem Partner und kostenlosem Erstgespräch.",
         "body": body, "priority": "0.8", "llms_group": "Angebot", "schema_type": "CollectionPage", "schema_nodes": services,
         "og_image": "/assets/img/og-fokusfelder.jpg", "og_alt": "THE GAP Lab: drei Fokusfelder der Personalentwicklung.",
         "seo_topics": ["Personalentwicklung", "Führung", "Vertrieb", "Kennzahl"],
@@ -441,7 +456,7 @@ def ueber_uns():
       <thead><tr><th scope="col">Aufgabe</th><th scope="col">Gesellschaft</th><th scope="col">Angebote</th></tr></thead>
       <tbody>
         <tr><td class="tafel__wenn">Messen und beraten</td><td class="tafel__fmt"><a href="{SITE["parent_url"]}">Schubart &amp; Dulgeridis GmbH</a></td><td class="tafel__ziel">THE GAP, Pulse-Check, Upskilling, Coaching, Recruiting</td></tr>
-        <tr><td class="tafel__wenn">Entwickeln und durchführen</td><td class="tafel__fmt"><a href="/innolab">The Gap Lab GmbH</a></td><td class="tafel__ziel">Fünf Formate, eigene Programme</td></tr>
+        <tr><td class="tafel__wenn">Entwickeln und durchführen</td><td class="tafel__fmt"><a href="/innolab">The Gap Lab GmbH</a></td><td class="tafel__ziel">Programme der Personalentwicklung</td></tr>
       </tbody>
     </table>
   </div>
@@ -453,7 +468,7 @@ def ueber_uns():
     <dl class="facts facts--wide">
       <div><dt>Firma</dt><dd>{esc(SITE["legal_name"])}, Marke THE GAP Lab</dd></div>
       <div><dt>Sitz</dt><dd>{esc(SITE["street"])}, {esc(SITE["zip"])} {esc(SITE["city"])}</dd></div>
-      <div><dt>Register</dt><dd>{esc(SITE["hrb"])}, {esc(SITE["court"])}, eingetragen am {esc(SITE["registered"])}</dd></div>
+      <div><dt>Register</dt><dd>{esc(SITE["hrb"])}, {esc(SITE["court"])}, eingetragen am 23. September 2026</dd></div>
       <div><dt>Geschäftsführung</dt><dd>Prof. Dr. Constantin Schubart</dd></div>
       <div><dt>Muttergesellschaft</dt><dd><a href="{SITE["parent_url"]}">Schubart &amp; Dulgeridis GmbH</a></dd></div>
     </dl>

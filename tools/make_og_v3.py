@@ -15,7 +15,7 @@ from pages_innolab import FORMATS  # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 STATE = os.path.join(ROOT, "tools", "og_state.json")
-VERSION = "v3-uv1"
+VERSION = "v3-uv2"
 A = "file://" + ROOT
 
 CSS = f"""
@@ -28,18 +28,18 @@ CSS = f"""
 body{{width:1200px;height:630px;overflow:hidden;background:var(--night);color:var(--on);font-family:"Onest",sans-serif;
 display:grid;grid-template-rows:96px 1fr 172px}}
 .top{{display:flex;align-items:center;justify-content:space-between;padding:0 64px;border-bottom:1px solid var(--rule)}}
-.wm{{display:flex;align-items:baseline;gap:9px;font:500 32px/1 "Outfit";letter-spacing:-.03em;text-transform:lowercase}}
+.wm{{display:flex;align-items:baseline;gap:9px;font:500 32px/1 "Outfit";letter-spacing:-.03em}}
 .wm b{{color:var(--accent-night);font-weight:500}}
 .url{{font:500 20px/1 "Outfit";color:var(--muted)}}
 .mid{{display:flex;align-items:center;padding:0 64px}}
-h1{{font:500 72px/1 "Outfit";letter-spacing:-.03em;text-transform:lowercase;max-width:1072px}}
+h1{{font:500 72px/1 "Outfit";letter-spacing:-.03em;max-width:1072px}}
 .board{{background:var(--accent);color:var(--accent-ink);display:flex;align-items:stretch;padding:0 64px}}
 .cell{{flex:1;display:flex;flex-direction:column;justify-content:center;gap:8px;padding:0 20px;border-left:1px solid var(--arule)}}
 .cell:first-child{{padding-left:0;border-left:0}}
-.cell small{{font:500 18px/1.2 "Outfit";color:var(--accent-ink);text-transform:lowercase}}
-.cell b{{font:500 23px/1.15 "Outfit";text-transform:lowercase}}
+.cell small{{font:500 18px/1.2 "Outfit";color:var(--accent-ink)}}
+.cell b{{font:500 23px/1.15 "Outfit"}}
 .cell .fig{{font:300 56px/1 "Outfit";letter-spacing:-.03em;white-space:nowrap}}
-.cell .fig span{{font:500 18px/1 "Outfit";margin-left:8px;letter-spacing:0;text-transform:lowercase}}
+.cell .fig span{{font:500 18px/1 "Outfit";margin-left:8px;letter-spacing:0}}
 .sq{{display:inline-block;width:18px;height:18px;margin-right:12px;vertical-align:-2px;background:var(--accent-ink)}}
 .sq.l{{background:var(--soft)}}.sq.f{{background:transparent;box-shadow:inset 0 0 0 2px var(--accent-ink)}}
 .p{{display:flex;align-items:center;gap:16px}}.p img{{width:88px;height:88px;object-fit:cover}}
@@ -82,9 +82,9 @@ def board_ki():
 
 
 JOBS = [
-    ("/assets/img/og-verbindet.jpg", "Fünf Wege vom Beschluss in den Alltag.", board_formats, ""),
+    ("/assets/img/og-verbindet.jpg", "Personalentwicklung, die im Alltag ankommt.", board_formats, ""),
     ("/assets/img/og-innolab.jpg", "Fünf Formate, bei Ihnen vor Ort.", board_formats, ""),
-    ("/assets/img/og-fokusfelder.jpg", "Drei Linien durch Ihre Organisation.", board_lines, ""),
+    ("/assets/img/og-fokusfelder.jpg", "Drei Fokusfelder mit festem Partner.", board_lines, ""),
     ("/assets/img/og-ueber-uns.jpg", "Drei Partner, eine GmbH.", board_partners, ""),
     ("/assets/img/og-kontakt.jpg", "Ein Termin, drei Ansprechpartner.", board_kontakt, ""),
     ("/assets/img/og-ki-readiness.jpg", "Ihr KI-Gap in drei Minuten.", board_ki, "cobalt"),

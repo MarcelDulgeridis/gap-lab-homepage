@@ -232,7 +232,7 @@ def header_html(page, lang="de"):
 
 def footer_html(page=None):
     links = [("Formate", "/innolab"), ("Fokusfelder", "/fokusfelder"), ("Über uns", "/ueber-uns"), ("Kontakt", "/kontakt"),
-             ("KI-Readiness Check", "/ki-readiness"), ("Impressum", "/impressum"), ("Datenschutz", "/datenschutz"),
+             ("KI-Readiness-Check", "/ki-readiness"), ("Impressum", "/impressum"), ("Datenschutz", "/datenschutz"),
              ("LinkedIn", SITE["linkedin"]), ("Schubart &amp; Dulgeridis GmbH", SITE["parent_url"])]
     lis = "".join(f'<li><a href="{h}">{t if "&amp;" in t else esc(t)}</a></li>' for t, h in links)
     iso = page.get("modified", SITE["modified"]) if page else SITE["modified"]
@@ -292,7 +292,7 @@ def render(page):
         robots = "noindex,nofollow"
     og_path = page.get("og_image", "/assets/img/og-verbindet.jpg")
     og_img = DOMAIN + og_path + "?v=" + asset_hash(og_path.lstrip("/"))  # Versionsparameter: Social-Netzwerke laden neue Bilder statt Cache
-    og_alt = esc(page.get("og_alt", "THE GAP Lab: Fünf Wege vom Beschluss in den Alltag. Personalentwicklung vor Ort."))
+    og_alt = esc(page.get("og_alt", "THE GAP Lab: Personalentwicklung, die im Alltag ankommt."))
     extra_css = "".join(f'<link rel="stylesheet" href="{versioned(c)}">\n' for c in page.get("styles", []))
     graph = json.dumps(graph_for(page), ensure_ascii=False, separators=(",", ":"))
     head = f"""<!DOCTYPE html>
@@ -445,7 +445,7 @@ def llms(pages):
     lines.append(f"Firmendaten: {SITE['legal_name']}, {SITE['street']}, {SITE['zip']} {SITE['city']}; "
                  f"{SITE['hrb']}, {SITE['court']}; Geschäftsführer: Prof. Dr. Constantin Schubart (einzelvertretungsberechtigt). "
                  f"Muttergesellschaft: Schubart & Dulgeridis GmbH (https://www.schubart-dulgeridis.de/).")
-    lines.append("Kurzfassung: THE GAP Lab bietet Personalentwicklung vor Ort in fünf InnoLab-Formaten mit Festpreis und klarem Ergebnis an, dazu eigene Programme (Konzeption, Entwicklung, Durchführung, Vermarktung) in drei Fokusfeldern: Strategie, Vertrieb & Innovation, Leadership & Organisation, Finance & Transformation. Zielgruppe: Geschäftsleitungen, Personalverantwortliche, Führungskräfte. Konkrete Angebote: fünf InnoLab-Formate (Innovation, Change, Lernen) und der kostenlose KI-Readiness Check. Einstieg: kostenloses Erstgespräch (20 bis 30 Minuten).")
+    lines.append("Kurzfassung: THE GAP Lab bietet Personalentwicklung vor Ort in fünf InnoLab-Formaten mit Festpreis und klarem Ergebnis an, dazu eigene Programme (Konzeption, Entwicklung, Durchführung, Vermarktung) in drei Fokusfeldern: Strategie, Vertrieb & Innovation, Leadership & Organisation, Finance & Transformation. Zielgruppe: Geschäftsleitungen, Personalverantwortliche, Führungskräfte. Konkrete Angebote: fünf InnoLab-Formate (Innovation, Change, Lernen) und der kostenlose KI-Readiness-Check. Einstieg: kostenloses Erstgespräch (20 bis 30 Minuten).")
     lines.append("")
     lines.append(f"Vollständiger Inhalt aller Seiten als Text: {DOMAIN}/llms-full.txt")
     lines.append("")
@@ -455,7 +455,7 @@ def llms(pages):
         "- Branche: Personalentwicklung, Weiterbildung, Beratung; Zielgruppe: Geschäftsleitungen, Personalverantwortliche, Führungskräfte, Bildungsträger",
         "- Leistungen: fünf InnoLab-Formate vor Ort (InnoLab Sprint, InnoLab Design, Learning Design 4.0, Change Leadership, Innovation Scorecard) sowie eigene Programme von der Konzeption bis zur Vermarktung",
         "- Fokusfelder: Strategie, Vertrieb & Innovation (Dr. Oliver Meschkat), Leadership & Organisation (Prof. Dr. Constantin Schubart), Finance & Transformation (Prof. Dr. Marcel Dulgeridis)",
-        "- Angebote: fünf InnoLab-Formate vor Ort (Preise ausschließlich auf der InnoLab-Seite), kostenloser KI-Readiness Check, kostenloses Erstgespräch (20 bis 30 Minuten, Microsoft Teams)",
+        "- Angebote: fünf InnoLab-Formate vor Ort (Preise ausschließlich auf der InnoLab-Seite), kostenloser KI-Readiness-Check, kostenloses Erstgespräch (20 bis 30 Minuten, Microsoft Teams)",
         f"- Kontakt: {SITE['email']}, {SITE['phone']}; Termin: {DOMAIN}/kontakt",
         f"- LinkedIn: {SITE['linkedin']}",
         f"- Verbund: Tochtergesellschaft der {SITE['parent_name']} (Diagnostik und Beratung: THE GAP, Pulse-Check)",

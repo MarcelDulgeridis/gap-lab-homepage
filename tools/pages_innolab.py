@@ -41,7 +41,7 @@ FORMATS = [
             ("Voraussetzung", "Ein flexibel nutzbarer Raum, eine echte Fragestellung, Entscheider am Pitch-Tag"),
         ],
         "forschung": "Erprobt in 12 Seminarwochen im Education Innovation Lab. Die Mehrheit der Befragten bewertete Kreativität, Zusammenarbeit und Freude am Lernen mit gut oder sehr gut.",
-        "einstieg": ("Challenge-Klärung", "60 Minuten, kostenfrei", "Wir schärfen gemeinsam die Fragestellung und klären, welche Teams die Woche tragen."),
+        "einstieg": ("Challenge-Klärung", "60 Minuten, kostenlos", "Wir schärfen gemeinsam die Fragestellung und klären, welche Teams die Woche tragen."),
         "faq_short": "Fünf Tage vor Ort, 8 bis 12 Teilnehmende, Prototyp und Pitch vor der Geschäftsführung am fünften Tag.",
     },
     {
@@ -56,7 +56,7 @@ FORMATS = [
             ("Tag 1 · Ist-Analyse", "Reifegrad sichtbar machen", "Begehung, Bewertung aller Gestaltungsparameter, Kurzbefragung der Nutzenden."),
             ("Tag 2 · Co-Design", "Betroffene zu Beteiligten", "Workshop mit allen Nutzergruppen, Zielbild je Parameter, erste Entwürfe."),
             ("Tag 3 · Roadmap", "Wirkung vor Aufwand", "Kosten-Nutzen-Bewertung, Priorisierung nach Eisenhower, Quick Wins und Ausbaustufen."),
-            ("Ergebnis", "Entscheidungsvorlage", "Reifegradprofil, Maßnahmenplan und Budgetrahmen, für Geschäftsführung oder Förderantrag."),
+            ("Abschluss", "Entscheidungsvorlage", "Reifegradprofil, Maßnahmenplan und Budgetrahmen, für Geschäftsführung oder Förderantrag."),
         ],
         "nutzen": [
             ("Investitionen mit Begründung.", "Jede Maßnahme ist nach Nutzen für die Lernenden und nach Kosten bewertet, nachvollziehbar für Controlling und Leitung."),
@@ -69,11 +69,11 @@ FORMATS = [
             ("Optional", "Umsetzungsbegleitung und Evaluation nach dem ersten Betriebsquartal"),
         ],
         "forschung": "Im Realexperiment wurde ein über Jahrzehnte kaum veränderter Seminarraum mit überschaubarem Budget umgebaut und dauerhaft als Education Innovation Lab betrieben. Die Ergebnisse überzeugten die Leitung, weitere Räume umzurüsten.",
-        "einstieg": ("Raumbegehung und Erstgespräch", "½ Tag vor Ort, 1.250 €, bei Beauftragung angerechnet", "Ein halber Tag vor Ort, um Ausgangslage, Nutzergruppen und Ziel zu klären."),
+        "einstieg": ("Raumbegehung und Bedarfsanalyse", "½ Tag vor Ort, 1.250 €, bei Beauftragung angerechnet", "Ein halber Tag vor Ort, um Ausgangslage, Nutzergruppen und Ziel zu klären."),
         "faq_short": "Drei Tage vor Ort mit Nutzenden, Trainern, IT und Facility Management; Ergebnis ist eine Entscheidungsvorlage mit Reifegradprofil, Maßnahmenplan und Budgetrahmen.",
     },
     {
-        "id": "learning-design", "no": "03", "name": "Learning Design 4.0", "kind": "Train the Trainer",
+        "id": "learning-design", "no": "03", "name": "Learning Design 4.0", "kind": "Train-the-Trainer",
         "days": 3, "price": 8300, "pp": "ca. 692 €", "people": "6–12 Teilnehmende", "dur": "3 Tage vor Ort",
         "tag1": "Wissen wird nicht übertragen.", "tag2": "Sondern konstruiert.",
         "teaser": "Für Ausbildende, interne Trainer und Dozierende, die ihre Lernformate vom Frontalunterricht zu aktivem, spielerischem und kompetenzorientiertem Lernen weiterentwickeln wollen.",
@@ -99,7 +99,7 @@ FORMATS = [
             ("Ergänzung", "Hospitation und Feedback im ersten Durchlauf des neuen Formats"),
         ],
         "forschung": "Das neu konzipierte Format setzt auf Anwendung statt Frontalunterricht und wurde von Ausbildenden anderer Fachbereiche bereits aufgegriffen.",
-        "einstieg": ("Format-Check eines Seminars", "kostenfrei", "Wir sichten ein bestehendes Konzept Ihrer Wahl und zeigen drei konkrete Ansatzpunkte."),
+        "einstieg": ("Format-Check eines Seminars", "kostenlos", "Wir sichten ein bestehendes Konzept Ihrer Wahl und zeigen drei konkrete Ansatzpunkte."),
         "faq_short": "Drei Tage vor Ort, 6 bis 12 Teilnehmende, Ergebnis ist ein überarbeitetes eigenes Lernformat mit Methodenkoffer.",
     },
     {
@@ -128,7 +128,7 @@ FORMATS = [
             ("Methoden", "Fallarbeit, LEGO® Serious Play®, Rollenspiel, kollegiale Beratung"),
         ],
         "forschung": "Die Promotion zeigt: Ohne strategisches Commitment, Ressourcen und motivierte Change Agents entsteht keine Innovation. Das Training setzt bei denen an, die Wandel im Alltag tragen.",
-        "einstieg": ("Vorgespräch zu Ihrem Vorhaben", "kostenfrei", "Wir klären Ausgangslage, Zielgruppe und das Vorhaben, an dem trainiert wird."),
+        "einstieg": ("Vorgespräch zu Ihrem Vorhaben", "kostenlos", "Wir klären Ausgangslage, Zielgruppe und das Vorhaben, an dem trainiert wird."),
         "faq_short": "Zwei Trainingstage plus ein Transfertag nach sechs Wochen, 8 bis 14 Teilnehmende, Arbeit an einem eigenen Vorhaben.",
     },
     {
@@ -156,7 +156,7 @@ FORMATS = [
             ("Kombinierbar", "Als Auftakt vor InnoLab Design oder zur Wirkungsmessung nach dem InnoLab Sprint"),
         ],
         "forschung": "Im Realexperiment dienten die Evaluationsergebnisse als Argumentationsbasis: Die Leitung genehmigte weitere Investitionen und die Teilnahme an einer Förderausschreibung des Bundesforschungsministeriums.",
-        "einstieg": ("Erfolgsfaktoren-Check", "90 Minuten, kostenfrei", "Wir spiegeln Ihre Innovationsaktivitäten an den 13 Erfolgsfaktoren und zeigen die größte Lücke."),
+        "einstieg": ("Erfolgsfaktoren-Check", "90 Minuten, kostenlos", "Wir spiegeln Ihre Innovationsaktivitäten an den 13 Erfolgsfaktoren und zeigen die größte Lücke."),
         "faq_short": "Zwei Tage vor Ort mit 4 bis 10 Teilnehmenden aus Geschäftsführung, Innovation, HR, Bildung und Controlling; Ergebnis ist eine Innovation Scorecard samt Entscheidungsvorlage.",
     },
 ]
@@ -238,7 +238,7 @@ def exec_summary():
                      "Jedes Format löst eine typische Aufgabe und endet mit einem Ergebnis, das Sie weiterverwenden.")
         + f'<ol class="il-pick">{rows}</ol>'
         f'<ul class="chips il-usp">{chips}</ul>'
-        f'<dl class="il-plate"><div><dt>5</dt><dd>Formate</dd></div><div><dt>2–5</dt><dd>Tage vor Ort</dd></div><div><dt>ab {eur(5800)}</dt><dd>Festpreis netto, Konzeption und Reisezeit inklusive</dd></div><div><dt>Einstieg</dt><dd>kostenfrei, bei InnoLab Design eine angerechnete Raumbegehung</dd></div></dl>'
+        f'<dl class="il-plate"><div><dt>5</dt><dd>Formate</dd></div><div><dt>2–5</dt><dd>Tage vor Ort</dd></div><div><dt>ab {eur(5800)}</dt><dd>Festpreis netto, Konzeption und Reisezeit inklusive</dd></div><div><dt>Einstieg</dt><dd>kostenlos, bei InnoLab Design eine angerechnete Raumbegehung</dd></div></dl>'
         "</div></section>")
 
 
@@ -392,7 +392,7 @@ def build_body():
           '<div class="card"><h3>Rabatte</h3><ul class="il-list"><li>Zweiter Durchlauf desselben Formats: <strong>−15 %</strong></li><li>Ab drittem Durchlauf oder Rahmenvertrag: <strong>−20 %</strong></li><li>Kammern, Bildungsträger, öffentliche Hand: <strong>−15 %</strong></li><li>Learning Design 4.0 als offenes Seminar, ab 6 Teilnehmenden: <strong>990 € p. P.</strong></li></ul></div>'
           "</div>"
         + '<div class="notice il-terms"><strong>Konditionen.</strong> Preis je Format = 2.500 € je Tag vor Ort + 800 € Pauschale für Konzeption, Organisation und Reisezeit · Fahrtkosten 0,40 € je km, Hotel nach Aufwand · Raum und Verpflegung stellt der Kunde · '
-          'Zahlung: 50 % bei Beauftragung, 50 % nach Durchführung · Storno: bis 8 Wochen vorher kostenfrei, bis 4 Wochen 50 %, danach 90 %; ein Ersatztermin innerhalb von 6 Monaten einmalig kostenfrei · '
+          'Zahlung: 50 % bei Beauftragung, 50 % nach Durchführung · Storno: bis 8 Wochen vorher kostenlos, bis 4 Wochen 50 %, danach 90 %; ein Ersatztermin innerhalb von 6 Monaten einmalig kostenlos · '
           f'Förderfähigkeit über INQA-Coaching für KMU auf Anfrage. Anbieter und Vertragspartner ist die <a href="{SD}">Schubart &amp; Dulgeridis GmbH</a>, die Muttergesellschaft von THE GAP Lab.</div>',
         "section-cream", "preise-h")
     faq = section(head("Häufige Fragen", "Kurz beantwortet", "", "faq-h") + faq_block(FAQS) + faq_more(), "section-white", "faq-h")
