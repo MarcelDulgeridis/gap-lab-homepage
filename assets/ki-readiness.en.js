@@ -6,7 +6,7 @@
       supabaseKey: "sb_publishable_FKbVgnP943mmN9LxQ4KNNQ_DOEKcF9u",
       table: "ki_check_leads",
       assessment: "ki-readiness-check",
-      contactUrl: "/kontakt",
+      contactUrl: "/en/contact",
       teamMax: 10,
       teamMinGroup: 5,
       // Öffentliche Adresse dieser Seite (für den Teilen-Link). Leer = aktuelle Adresse.
@@ -21,7 +21,7 @@
       { id: "usecases", no: "02", label: "Use Cases",
         prompt: "We have concrete AI use cases, prioritised by benefit, effort and risk.",
         why: "If you pilot everything at once, you cannot prove anything in the end.",
-        action: "Assess five candidates on a benefit–feasibility matrix and launch exactly one pilot with a success criterion." },
+        action: "Assess five candidates on a benefit/feasibility matrix and launch exactly one pilot with a success criterion." },
       { id: "data", no: "03", label: "Data & Systems",
         prompt: "Documents and data are structured, our systems are integrated and access rights are clearly defined.",
         why: "AI is only as good as the data it is allowed to access.",
@@ -33,7 +33,7 @@
       { id: "skills", no: "05", label: "Skills",
         prompt: "Employees can use AI safely and check results for accuracy. Training and points of contact are in place.",
         why: "The EU AI Act requires AI literacy. Without it, the risk of misuse increases.",
-        action: "Set up short role-based training using real work situations and appoint an AI champion in each team." },
+        action: "Set up short role-based training using real work situations and appoint an AI contact person in each team." },
       { id: "leadership", no: "06", label: "Leadership & Change",
         prompt: "Leadership visibly supports AI, involves employees and addresses concerns openly.",
         why: "Without visible leadership, every AI initiative loses momentum after the kick-off.",
@@ -54,9 +54,9 @@
     var OFFERS = {
       essential: { eyebrow: "Next sensible step", name: "Essential management baseline",
         reason: "Your foundation is solid. A structured management baseline with a 90-day path makes progress measurable before you scale." },
-      professional: { eyebrow: "Multi-perspective view recommended", name: "THE GAP Professional",
+      professional: { eyebrow: "Mehrere Perspektiven empfohlen", name: "THE GAP Professional",
         reason: "Your result hinges on how your team really thinks. Professional measures management and employee perspectives separately and anonymously, and reveals the real gap." },
-      executive: { eyebrow: "Expert validation recommended", name: "Executive Review",
+      executive: { eyebrow: "Expertenvalidierung empfohlen", name: "Executive Review",
         reason: "The signal is clear. Before investing further in AI, the starting position, priorities and risks should be validated together." },
       diagnostic: { eyebrow: "Root-cause analysis recommended", name: "Dual Perspective Diagnostic",
         reason: "The signal is critical. Causes, differences in perspective, risks and economic exposure should be examined rigorously, not estimated." }
@@ -187,14 +187,14 @@
       $("teamLive").hidden = !(code && joined);
       if (!(code && joined)) return;
       $("teamLink").value = teamUrl(code);
-      $("teamMailBtn").href = "mailto:?subject=" + encodeURIComponent("Our AI team picture: 3 minutes, anonymous") +
-        "&body=" + encodeURIComponent(teamInviteText() + "\n\n" + teamUrl(code) + "\n\nNo names or email addresses are stored. The team picture only shows averages, and only once there are 5 responses.");
+      $("teamMailBtn").href = "mailto:?subject=" + encodeURIComponent("Our AI team snapshot: 3 minutes, anonymous") +
+        "&body=" + encodeURIComponent(teamInviteText() + "\n\n" + teamUrl(code) + "\n\nNo names or email addresses are stored. The team snapshot only shows averages, and only once there are 5 responses.");
       var d = teamData || { count: 1, max: CONFIG.teamMax, ready: false };
       var left = Math.max(0, CONFIG.teamMinGroup - d.count);
-      $("teamTitle").textContent = d.ready ? "Your team snapshot" : "" + left + (left === 1 ? " response" : " responses") + " to go until the team picture";
+      $("teamTitle").textContent = d.ready ? "Your team snapshot" : "" + left + (left === 1 ? " response" : " responses") + " to go until the team snapshot";
       $("teamCopy").textContent = d.ready
         ? "Anonymous average of " + d.published_n + " responses. The snapshot is updated at 5, 8 and 10 responses so that no individual response can be traced back."
-        : "Share the link with your team, in Teams, Slack or by email. As soon as 5 people have responded, everyone sees the anonymous team snapshot.";
+        : "Share the link with your team, for example in Microsoft Teams, Slack or by email. As soon as 5 people have responded, everyone sees the anonymous team snapshot.";
       var bars = "";
       for (var i = 0; i < CONFIG.teamMax; i++) bars += '<i class="' + (i < d.count ? "on" : "") + (i === CONFIG.teamMinGroup - 1 ? " min" : "") + '"></i>';
       $("teamProgress").innerHTML = bars;
@@ -225,7 +225,7 @@
     function shareTeam() {
       var url = teamUrl(teamCode());
       var text = teamInviteText();
-      if (navigator.share) { navigator.share({ title: "AI team picture · THE GAP", text: text, url: url }).catch(function () {}); return; }
+      if (navigator.share) { navigator.share({ title: "AI team snapshot by THE GAP", text: text, url: url }).catch(function () {}); return; }
       copyTeam();
     }
     function copyTeam() {
@@ -242,8 +242,8 @@
     }
     function inviteText() {
       return VS
-        ? "I have taken the AI Readiness Check too. Use this link to see our comparison:"
-        : "I have just taken the AI Readiness Check by THE GAP (3 minutes). Will you take it too? Afterwards we can see where we assess our organisation differently:";
+        ? "I have taken the AI Readiness Check too. This link shows our comparison:"
+        : "I have just taken the AI Readiness Check by THE GAP (3 minutes). Would you like to take it too? Afterwards we can see where we assess our organisation differently:";
     }
 
     function result() {
@@ -360,13 +360,13 @@
       var them = Math.round(rows.reduce(function (a, x) { return a + x.them; }, 0) / rows.length);
       var diff = Math.round(rows.reduce(function (a, x) { return a + x.d; }, 0) / rows.length);
       var top = rows.slice().sort(function (a, b) { return b.d - a.d; })[0];
-      $("compareTitle").textContent = diff < 10 ? "You see your organisation very similarly" : diff < 25 ? "You see your organisation differently" : "You see two different organisations";
+      $("compareTitle").textContent = diff < 10 ? "You both see your organisation very similarly" : diff < 25 ? "You and your colleague see your organisation differently" : "You see two different organisations";
       $("cmpMe").textContent = r.score;
       $("cmpThem").textContent = them;
       $("cmpDiff").textContent = diff;
       $("compareText").textContent = top.d === 0
         ? "You do not differ on any signal. It gets interesting when you include employees without a leadership role."
-        : "You are furthest apart on “" + top.label + "“ (" + top.d + " points). Even two people see the same organisation differently. With 50 or 500 employees, this difference becomes a management issue.";
+        : "You are furthest apart on “" + top.label + "” (" + top.d + " points). Even two people see the same organisation differently. With 50 or 500 employees, this difference becomes a management issue.";
       $("compareRows").innerHTML = rows.map(function (x) {
         return '<div class="row' + (x === top && x.d ? " hot" : "") + '"><span class="row-label">' + x.label + '<small>You ' + x.me + ' · Colleague ' + x.them + '</small></span>' +
           '<span class="bars"><span class="bar self"><i data-w="' + x.me + '"></i></span><span class="bar them"><i data-w="' + x.them + '"></i></span></span>' +
@@ -416,10 +416,10 @@
       var done = n === SIGNALS.length;
       var when = state.doneAt ? new Date(state.doneAt).toLocaleDateString("en-GB", { day: "numeric", month: "long" }) : "";
       box.innerHTML = '<span aria-hidden="true">↺</span><div class="return__text">' +
-        (done ? "You have already completed the check" + (when ? " (" + when + ")" : "") + "." : "You have answered " + n + " of 8 signals.") +
+        (done ? "You have already completed the check" + (when ? " (" + when + ")" : "") + "." : "You have answered " + n + " of 8 statements.") +
         '</div><div class="foot-actions return__actions">' +
         '<button class="k-btn k-btn-navy" type="button" data-act="open">' + (done ? "View result" : "Continue") + '</button>' +
-        '<button class="k-btn k-btn-line" type="button" data-act="reset">' + "Start over" + '</button></div>';
+        '<button class="k-btn k-btn-line" type="button" data-act="reset">' + "Start again" + '</button></div>';
     }
 
     function resetAll() {
@@ -477,7 +477,7 @@
     function share() {
       var url = inviteUrl(), text = inviteText();
       if (navigator.share) {
-        navigator.share({ title: "AI Readiness Check · THE GAP", text: text, url: url }).catch(function () {});
+        navigator.share({ title: "AI Readiness Check by THE GAP", text: text, url: url }).catch(function () {});
         return;
       }
       if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -535,7 +535,7 @@
         console.warn("[THE GAP] Lead insert failed:", err);
         btn.disabled = false;
         btn.innerHTML = 'Try again <span aria-hidden="true">→</span>';
-        leadError("Saving did not work. Please try again or contact us directly.");
+        leadError("Saving did not work. Please try again or write to us directly.");
       }
       if (!CONFIG.supabaseUrl || !CONFIG.supabaseKey) { queueLocally(payload, "supabase-not-configured"); done(); return; }
       fetch(CONFIG.supabaseUrl.replace(/\/+$/, "") + "/rest/v1/" + CONFIG.table, {

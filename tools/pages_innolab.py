@@ -17,7 +17,7 @@ def eur(n):
 FORMATS = [
     {
         "id": "sprint", "no": "01", "name": "InnoLab Sprint", "kind": "Innovationswoche",
-        "days": 5, "price": 13300, "pp": "ca. 1.108 €", "people": "8–12 Teilnehmende", "dur": "5 Tage vor Ort",
+        "days": 5, "price": 13300, "pp": "ca. 1.108 €", "people": "8–12 Teilnehmende", "dur": "5 Tage vor Ort",
         "tag1": "Ideen entstehen nicht im Meeting.", "tag2": "Sondern am Prototyp.",
         "teaser": "Fünf Tage, in denen Ihre Teams eine echte Fragestellung bis zum präsentationsfähigen Prototyp entwickeln.",
         "intro": "Design Thinking gibt den Prozess vor, LEGO® Serious Play® macht Ideen greifbar, OKR setzt das Ziel. Wissensinputs bleiben kurz, der Großteil der Zeit gehört der Anwendung. Am fünften Tag pitchen die Teams vor Ihrer Geschäftsführung.",
@@ -69,12 +69,12 @@ FORMATS = [
             ("Optional", "Umsetzungsbegleitung und Evaluation nach dem ersten Betriebsquartal"),
         ],
         "forschung": "Im Realexperiment wurde ein über Jahrzehnte kaum veränderter Seminarraum mit überschaubarem Budget umgebaut und dauerhaft als Education Innovation Lab betrieben. Die Ergebnisse überzeugten die Leitung, weitere Räume umzurüsten.",
-        "einstieg": ("Raumbegehung und Bedarfsanalyse", "½ Tag vor Ort, 1.250 €, bei Beauftragung angerechnet", "Ein halber Tag vor Ort, um Ausgangslage, Nutzergruppen und Ziel zu klären."),
+        "einstieg": ("Raumbegehung und Bedarfsanalyse", "½ Tag vor Ort, 1.250 € netto, bei Beauftragung angerechnet", "Ein halber Tag vor Ort, um Ausgangslage, Nutzergruppen und Ziel zu klären."),
         "faq_short": "Drei Tage vor Ort mit Nutzenden, Trainern, IT und Facility Management; Ergebnis ist eine Entscheidungsvorlage mit Reifegradprofil, Maßnahmenplan und Budgetrahmen.",
     },
     {
         "id": "learning-design", "no": "03", "name": "Learning Design 4.0", "kind": "Train-the-Trainer",
-        "days": 3, "price": 8300, "pp": "ca. 692 €", "people": "6–12 Teilnehmende", "dur": "3 Tage vor Ort",
+        "days": 3, "price": 8300, "pp": "ca. 692 €", "people": "6–12 Teilnehmende", "dur": "3 Tage vor Ort",
         "tag1": "Wissen wird nicht übertragen.", "tag2": "Sondern konstruiert.",
         "teaser": "Für Ausbildende, interne Trainer und Dozierende, die ihre Lernformate vom Frontalunterricht zu aktivem, spielerischem und kompetenzorientiertem Lernen weiterentwickeln wollen.",
         "intro": "Die Teilnehmenden erleben jede Methode zuerst selbst und übertragen sie dann auf ein eigenes Seminar. Am Ende steht ein überarbeitetes Lernformat, das im nächsten Durchlauf eingesetzt werden kann.",
@@ -104,7 +104,7 @@ FORMATS = [
     },
     {
         "id": "change-leadership", "no": "04", "name": "Change Leadership", "kind": "Führungskräftetraining",
-        "days": 3, "price": 8300, "pp": "ca. 692 €", "people": "8–14 Teilnehmende", "dur": "2 + 1 Tage vor Ort",
+        "days": 3, "price": 8300, "pp": "ca. 692 €", "people": "8–14 Teilnehmende", "dur": "2 + 1 Tage vor Ort",
         "tag1": "Wandel scheitert selten am Konzept.", "tag2": "Sondern an dem, was er Menschen abverlangt.",
         "teaser": "Für Führungskräfte und Change Agents, die Innovationen nicht nur beschließen, sondern im Team zum Tragen bringen.",
         "intro": "Das Training verbindet Innovations- und Change-Management: Widerstände erkennen und einordnen, Veränderung verständlich kommunizieren, eine Fehlerkultur etablieren. Ein Transfertag nach sechs Wochen sichert die Umsetzung am eigenen Vorhaben.",

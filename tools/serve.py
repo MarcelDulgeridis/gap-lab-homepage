@@ -21,7 +21,13 @@ class H(http.server.SimpleHTTPRequestHandler):
             full = os.path.join(ROOT, cand)
             if os.path.isfile(full):
                 return full
+        self._not_found = True  # wie Vercel: Fehlerseite mit Status 404
         return os.path.join(ROOT, "404.html")
+
+    def send_response(self, code, message=None):
+        if code == 200 and getattr(self, "_not_found", False):
+            code = 404
+        super().send_response(code, message)
 
     def end_headers(self):
         for k, v in HEADERS:

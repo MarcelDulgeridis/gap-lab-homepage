@@ -500,3 +500,24 @@ main .kic [class*="card"], main .kic [class*="panel"], main .kic [class*="box"] 
   .breadcrumb a { padding-inline: var(--space-xs); margin-inline: calc(-1 * var(--space-xs)); }
   .board__head a, .breadcrumb a, .tafel__fmt a, .preise tbody th a, .themen h3 a, .netz__name a, .schluss__go a:not(.btn), .facts a { padding-block: var(--space-sm); }
 }
+
+/* Fehlerseite: englischer Hinweis (eine 404-Seite für beide Sprachen) */
+.hero__en { color: var(--color-on-night-muted); }
+.hero__en a { color: var(--color-on-night); text-decoration: underline; text-underline-offset: .2em; }
+
+/* Sehr schmale Geräte (zugeklappte Faltgeräte, 280 px): Kopfzeile passt ohne Überlauf */
+@media (max-width: 19.5rem) {
+  .wm { font-size: var(--text-md); }
+  .mast__toggle { padding-inline: var(--space-sm); }
+}
+
+/* Übersetzungshinweis der englischen Rechtsseiten steht im dunklen Kopfbereich */
+.page-hero .x-legal-note, .hero .x-legal-note { background: var(--color-night-2); color: var(--color-on-night-muted); border-left-color: var(--color-accent-night); }
+.page-hero .x-legal-note a, .hero .x-legal-note a { color: var(--color-on-night); }
+
+/* KI-Check: Fokusrahmen je nach Untergrund (hell: dunkles Violett, dunkel: helles Violett), mindestens 3:1 */
+main .kic :focus-visible, main .kic .opt input:focus-visible + label { outline-color: var(--color-focus); }
+main .kic :is(.dark, .gap-demo, .get-card.full, .final-card, .panel, .prio > div, .teamx, .offer) :focus-visible,
+main .kic :is(.panel, .teamx) .opt input:focus-visible + label { outline-color: var(--color-focus-night); }
+main .kic .field input:focus, main .kic .field select:focus { box-shadow: none; }
+main .kic .field input:focus-visible, main .kic .field select:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }

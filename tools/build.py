@@ -135,7 +135,7 @@ def faq_node(page_url, faqs, node_id=None):
         "mainEntity": [
             {
                 "@type": "Question",
-                "name": q,
+                "name": html.unescape(q),
                 "acceptedAnswer": {"@type": "Answer", "text": strip_tags(a)},
             }
             for q, a in faqs
@@ -187,13 +187,13 @@ def graph_for(page):
     if page["path"] == "/":
         graph.append({
             "@type": "HowTo", "@id": url + "#vorgehen", "name": "So läuft die Zusammenarbeit mit THE GAP Lab ab",
-            "description": "Vier Schritte vom kostenlosen Erstgespräch bis zur Auswertung einer Maßnahme der Personalentwicklung.",
+            "description": "Vier Schritte vom kostenlosen Erstgespräch bis zum Transfer in den Arbeitsalltag.",
             "inLanguage": "de-DE",
             "step": [
                 {"@type": "HowToStep", "position": 1, "name": "Erstgespräch", "text": "Anlass, Ziel und Zielgruppe klären (20 bis 30 Minuten, kostenlos). Ergebnis: klarer Auftrag.", "url": url + "#ablauf"},
-                {"@type": "HowToStep", "position": 2, "name": "Konzept", "text": "Ziele, Inhalte, Format und Erfolgskriterien festlegen. Ergebnis: abgestimmtes Konzept.", "url": url + "#ablauf"},
-                {"@type": "HowToStep", "position": 3, "name": "Umsetzung", "text": "Entwicklung und Durchführung entlang der Fokusfelder. Ergebnis: durchgeführte Maßnahme.", "url": url + "#ablauf"},
-                {"@type": "HowToStep", "position": 4, "name": "Auswertung", "text": "Wirkung prüfen und nächste Schritte klären. Ergebnis: Wirkung und nächste Schritte.", "url": url + "#ablauf"},
+                {"@type": "HowToStep", "position": 2, "name": "Konzept", "text": "Ziele, Inhalte, Format und Erfolgskriterien festlegen. Ergebnis: ein Angebot mit klarem Leistungsumfang.", "url": url + "#ablauf"},
+                {"@type": "HowToStep", "position": 3, "name": "Vor Ort", "text": "Durchführung bei Ihnen, mit Ihren Teams und Ihrer Fragestellung. Ergebnis: durchgeführte Maßnahme.", "url": url + "#ablauf"},
+                {"@type": "HowToStep", "position": 4, "name": "Transfer", "text": "Wirkung prüfen und nächste Schritte festlegen. Ergebnis: Wirkung und nächste Schritte.", "url": url + "#ablauf"},
             ],
         })
         graph.append({
@@ -489,14 +489,27 @@ def llms_full(pages):
     out = [f"# {SITE['brand']} ({SITE['legal_name']}): vollständiger Inhalt als Text", "",
            f"> {SITE['llms_summary']}", "", f"Stand: {max(p.get('modified', SITE['modified']) for p in pages)}. Quelle: {DOMAIN}", ""]
     for p in pages:
-        if not p.get("sitemap", True) or p["path"] in ("/ki-readiness",):
+        if not p.get("sitemap", True):
+            continue
+        if p["path"] == "/ki-readiness":
+            # Werkzeug: Bedienelemente und Beispielzahlen sind kein Inhalt, daher kuratierte Textfassung
+            steps = re.findall(r'<li><h3 class="h-m">(.*?)</h3><p>(.*?)</p></li>', p["body"])
+            out += [f"## {p['title']}", f"URL: {url_of(p['path'])}", "", p["description"],
+                    "So funktioniert der Check: " + " ".join(f"{i}. {html.unescape(h)}: {html.unescape(t)}" for i, (h, t) in enumerate(steps, 1)),
+                    "Das Ergebnis berechnet der Browser; die Antworten verlassen das Gerät nicht. Die vollständige Auswertung mit 90-Tage-Plan ist kostenlos und wird mit der E-Mail-Adresse direkt auf der Seite freigeschaltet."]
+            out += [f"Frage: {html.unescape(q)} Antwort: {html.unescape(re.sub(r'<[^>]+>', '', a))}" for q, a in p.get("faqs", [])]
+            out.append("")
             continue
         out += [f"## {p['title']}", f"URL: {url_of(p['path'])}", ""]
         body = re.sub(r"<(script|style)[^>]*>.*?</\1>", "", p["body"], flags=re.S)
         # Bedienelemente (Schalter, Regler, Reiter) sind kein Inhalt: für KI-Textfassung entfernen
         body = re.sub(r"<(button|output|label)\b[^>]*>.*?</\1>", "", body, flags=re.S)
         body = re.sub(r"<input\b[^>]*>", "", body)
-        body = re.sub(r"</(p|li|h[1-6]|div|section|dt|dd|tr|article|summary|span|strong|small|b|em|a)>\s*(?=<(?:p|li|h[1-6]|div|section|dt|dd|tr|article|details|summary|span|strong|small|b|em|a)\b)", " ", body)
+        # Überschriften als eigene Markdown-Zeilen, damit die Gliederung erhalten bleibt
+        body = re.sub(r"<h([2-4])\b[^>]*>(.*?)</h\1>", lambda m: "¶" + "#" * (int(m.group(1)) + 1) + " " + m.group(2) + "¶", body, flags=re.S)
+        body = re.sub(r"</t[hd]>\s*(?=<t[hd]\b)", " | ", body)  # Tabellenzellen: eine Zeile je Tabellenzeile
+        body = re.sub(r"<caption\b[^>]*>.*?</caption>", "", body, flags=re.S)
+        body = re.sub(r"</(p|li|h[1-6]|div|section|dt|dd|article|summary|span|strong|small|b|em|a)>\s*(?=<(?:p|li|h[1-6]|div|section|dt|dd|article|details|summary|span|strong|small|b|em|a)\b)", " ", body)
         body = re.sub(r"</(p|li|h[1-6]|div|section|dt|dd|tr|article|summary|details|ul|ol|dl)>", "¶", body)
         text = html.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", body))).replace("\u00ad", "").replace("\u00a0", " ")
         out += [t.strip() for t in text.split("¶") if t.strip()]

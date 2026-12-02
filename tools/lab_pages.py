@@ -41,7 +41,7 @@ def tafel(link_prefix="/innolab#", gruppe=False, art=False):
             "<tr>"
             f'<td class="tafel__wenn">{esc(wenn)}</td>'
             f'<td class="tafel__fmt"><a href="{link_prefix}{fid}">{esc(f["name"])}</a>' + (f'<small>{esc(f["kind"])}</small>' if art else "") + '</td>'
-            f'<td class="tafel__tage"><b>{tage(f)}</b><span>Tage</span></td>'
+            f'<td class="tafel__tage"><b>{tage(f)}</b> <span>Tage</span></td>'
             + (f'<td class="tafel__wer" data-label="Gruppe">{esc(wer)}</td>' if gruppe else "") +
             f'<td class="tafel__ziel">{esc(ziel)}</td>'
             "</tr>"
@@ -139,8 +139,8 @@ def home():
       <p>Weiterbildung wirkt erst, wenn sie im Alltag weiterläuft.</p>
     </div>
     <dl class="usp">
-      <div><dt>Zwei Professoren für Betriebswirtschaft</dt><dd>Lehre an der IU Internationalen Hochschule.</dd></div>
-      <div><dt>Promoviert zu Innovation Labs</dt><dd>Oliver Meschkat, Trainer und Berater seit 2010.</dd></div>
+      <div><dt>Zwei Professoren für Betriebswirtschaftslehre</dt><dd>Lehre an der IU Internationalen Hochschule.</dd></div>
+      <div><dt>Promoviert zu Innovation Labs</dt><dd>Dr. Oliver Meschkat, Trainer und Berater seit 2010.</dd></div>
       <div><dt>Im Realexperiment erprobt</dt><dd>12 Seminarwochen im Education Innovation Lab.</dd></div>
       <div><dt>Im Verbund mit Schubart &amp; Dulgeridis</dt><dd>Diagnostik bei der Muttergesellschaft, Programme bei uns.</dd></div>
     </dl>
@@ -295,7 +295,7 @@ def preise():
       <thead><tr><th scope="col">Format</th><th scope="col">Vor Ort</th><th scope="col" class="num">Festpreis</th><th scope="col" class="num">Pro Person*</th></tr></thead>
       <tbody>{rows}</tbody>
     </table></div>
-    <p class="note">Je Tag 2.500 € plus 800 € Pauschale, zuzüglich Fahrtkosten und Hotel. * Bei 12 Teilnehmenden.</p>
+    <p class="note">2.500&nbsp;€ je Tag plus einmalig 800&nbsp;€ Pauschale je Format, zuzüglich Fahrtkosten und Hotel. * Bei 12 Teilnehmenden.</p>
     <ul class="buendel" aria-label="Bündel">{bund}</ul>
   </div>
 </section>
@@ -363,7 +363,7 @@ def formate():
         "schema_type": "CollectionPage", "schema_nodes": innolab_schema(),
         "og_image": "/assets/img/og-innolab.jpg", "og_alt": "THE GAP Lab: fünf InnoLab-Formate vor Ort mit Festpreis.",
         "seo_topics": ["Innovation", "Veränderungsmanagement", "Personalentwicklung"],
-        "seo_keywords": "InnoLab, Innovationsworkshop, Design Thinking, Train the Trainer, Change Leadership, Innovation Scorecard",
+        "seo_keywords": "InnoLab, Innovationsworkshop, Design Thinking, Train-the-Trainer, Change Leadership, Innovation Scorecard",
     }
 
 
@@ -426,7 +426,7 @@ def fokusfelder():
 
 <section class="board board--quiet" aria-labelledby="netz2-title">
   <div class="container">
-    <h2 class="visually-hidden" id="netz2-title">Die Linien im Überblick.</h2>
+    <h2 class="visually-hidden" id="netz2-title">Die Fokusfelder im Zusammenspiel.</h2>
     <p class="statement statement--ink">Wirkung entsteht, wo Strategie, Führung und Zahlen auf derselben Linie liegen.</p>
   </div>
 </section>
@@ -545,6 +545,10 @@ def kontakt():
 def fehler():
     body = hero("Diese Seite gibt es nicht.", "Der Link ist veraltet, oder die Adresse wurde falsch eingegeben.",
                 '<a class="btn btn--go" href="/">Zur Startseite</a><a class="btn" href="/innolab">Zu den Formaten</a>', "f404")
+    # Vercel kennt nur eine Fehlerseite: englischer Hinweis für Besucher der /en-Seiten
+    body = body.replace('</div>\n    </div>\n  </div>\n</section>',
+                        '</div>\n      <p class="hero__en" lang="en" data-keep>Page not found. <a href="/en" hreflang="en">Go to the English home page</a></p>\n    </div>\n  </div>\n</section>', 1)
+    assert 'hero__en' in body
     return {
         "path": "/404", "short": "Seite nicht gefunden", "title": "Seite nicht gefunden | THE GAP Lab",
         "description": "Diese Seite existiert nicht oder wurde verschoben. Weiter zur Startseite, zu den fünf Formaten oder zum kostenlosen Erstgespräch bei THE GAP Lab.",

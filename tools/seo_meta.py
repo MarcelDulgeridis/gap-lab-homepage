@@ -74,7 +74,7 @@ META = {
     },
     "/ki-readiness": {
         "title": "KI-Readiness-Check kostenlos: KI-Gap in 3 Min. | THE GAP Lab",
-        "description": "Kostenloser KI-Readiness-Check als Selbsttest: in 3 Minuten acht Signale, Management- und Mitarbeitendensicht und Ihr KI-Gap, ohne Login, mit Sofortergebnis.",
+        "description": "Kostenloser KI-Readiness-Check: acht Signale in drei Minuten, Management- und Mitarbeitendensicht, Ihr KI-Gap. Ohne Anmeldung, mit Sofortergebnis.",
         "keywords": "KI-Readiness-Check, KI-Reifegrad, KI-Gap, KI-Strategie, Schatten-KI, Selbsttest",
         "topics": ["Künstliche Intelligenz"],
     },

@@ -31,15 +31,15 @@ SITE = {
     "org_description": (
         "The Gap Lab GmbH (THE GAP Lab) mit Sitz in Altdorf bei Nürnberg bietet Personalentwicklung in fünf "
         "Workshop-Formaten bei Kunden vor Ort an, an deren echter Aufgabe und zum Festpreis. Themen aus drei Fokusfeldern: "
-        "Strategie, Vertrieb & Innovation, Leadership & Organisation sowie Finance & Transformation. "
+        "„Strategie, Vertrieb & Innovation“, „Leadership & Organisation“ und „Finance & Transformation“. "
         "Tochtergesellschaft der Schubart & Dulgeridis GmbH."
     ),
     "llms_summary": (
         "THE GAP Lab ist die Marke der The Gap Lab GmbH (Altdorf bei Nürnberg, HRB 46649, Amtsgericht Nürnberg). "
         "Was: Personalentwicklung in fünf Workshop-Formaten (InnoLab) bei Kunden vor Ort, zum Festpreis. "
         "Wie: an einer echten Aufgabe des Unternehmens, mit festem Ablauf und Ergebnis, Themen aus drei Fokusfeldern: "
-        "Strategie, Vertrieb & Innovation, Leadership & Organisation, Finance & Transformation. "
-        "Warum: drei Partner aus Hochschule und Praxis, zwei Professoren für Betriebswirtschaft, Formate im "
+        "„Strategie, Vertrieb & Innovation“, „Leadership & Organisation“ und „Finance & Transformation“. "
+        "Warum: drei Partner aus Hochschule und Praxis, zwei Professoren für Betriebswirtschaftslehre, Formate im "
         "Realexperiment erprobt (12 Seminarwochen im Education Innovation Lab). "
         "Tochtergesellschaft der Schubart & Dulgeridis GmbH."
     ),
@@ -62,10 +62,10 @@ PARTNERS = {
         "name": "Prof. Dr. Constantin Schubart",
         "role": "Geschäftsführer",
         "focus": "Leadership & Organisation",
-        "job_title": "Geschäftsführer, Leadership & Organisation",
+        "job_title": "Geschäftsführer für Leadership & Organisation",
         "short_bio": "Professor für BWL an der IU Internationalen Hochschule. Rollen im Zusammenspiel von Strategie, Kultur und Führung.",
         "long_bio": "Professor für Betriebswirtschaftslehre an der IU Internationalen Hochschule. Betrachtet Rollen im Zusammenspiel von Strategie, Kultur und Führung.",
-        "schema_desc": "Professor für Betriebswirtschaftslehre an der IU Internationalen Hochschule und Geschäftsführer der The Gap Lab GmbH. Fokus: Leadership und Organisation.",
+        "schema_desc": "Professor für Betriebswirtschaftslehre an der IU Internationalen Hochschule und Geschäftsführer der The Gap Lab GmbH. Fokus: Leadership & Organisation.",
         "img": "/assets/img/portrait-constantin-schubart.webp",
         "sd_url": "https://www.schubart-dulgeridis.de/ueber-uns#constantin-schubart",
         "linkedin": "https://www.linkedin.com/in/constantin-schubart-384ab517/",
@@ -80,7 +80,7 @@ PARTNERS = {
         "name": "Dr. Oliver Meschkat",
         "role": "Partner",
         "focus": "Strategie, Vertrieb & Innovation",
-        "job_title": "Partner, Strategie, Vertrieb & Innovation",
+        "job_title": "Partner für Strategie, Vertrieb & Innovation",
         "short_bio": "Marketing- und Sales-Management, Personalentwicklung, Innovations- und Change-Management.",
         "long_bio": "Marketing- und Sales-Management, Personalentwicklung, Innovations- und Change-Management. Trainer und Berater seit 2010 zu Leadership, Teambuilding, Verhandlungsführung, Verkaufstraining, Konfliktmanagement, strategischem Management, Rhetorik, Moderation und Kommunikation.",
         "schema_desc": "Partner der The Gap Lab GmbH für Marketing- und Sales-Management, Personalentwicklung sowie Innovations- und Change-Management. Trainer und Berater seit 2010.",
@@ -98,7 +98,7 @@ PARTNERS = {
         "name": "Prof. Dr. Marcel Dulgeridis",
         "role": "Partner",
         "focus": "Finance & Transformation",
-        "job_title": "Partner, Finance & Transformation",
+        "job_title": "Partner für Finance & Transformation",
         "short_bio": "Professor für BWL an der IU Internationalen Hochschule. Schwerpunkt Rechnungswesen und Finanzberichterstattung.",
         "long_bio": "Professor für Betriebswirtschaftslehre an der IU Internationalen Hochschule (Campus Regensburg). Schwerpunkt Rechnungswesen und Finanzberichterstattung.",
         "schema_desc": "Professor für Betriebswirtschaftslehre an der IU Internationalen Hochschule mit Schwerpunkt Rechnungswesen und Finanzberichterstattung. Partner der The Gap Lab GmbH.",

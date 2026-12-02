@@ -33,7 +33,7 @@
       { id: "skills", no: "05", label: "Kompetenzen",
         prompt: "Mitarbeitende können KI sicher anwenden und Ergebnisse fachlich prüfen. Es gibt Schulungen und Ansprechpersonen.",
         why: "Die EU-KI-Verordnung verlangt KI-Kompetenz. Ohne sie steigt das Risiko von Fehlanwendung.",
-        action: "Rollenbasierte Kurzschulung an echten Arbeitssituationen aufsetzen und je Team eine:n KI-Multiplikator:in benennen." },
+        action: "Rollenbasierte Kurzschulung an echten Arbeitssituationen aufsetzen und je Team eine KI-Ansprechperson benennen." },
       { id: "leadership", no: "06", label: "Führung & Change",
         prompt: "Die Führung unterstützt KI sichtbar, bindet Mitarbeitende ein und adressiert Sorgen offen.",
         why: "Ohne sichtbare Führung verliert jede KI-Initiative nach dem Kick-off an Dynamik.",
@@ -54,9 +54,9 @@
     var OFFERS = {
       essential: { eyebrow: "Nächster sinnvoller Schritt", name: "Essential Management-Baseline",
         reason: "Ihre Basis ist tragfähig. Eine strukturierte Management-Baseline mit 90-Tage-Pfad macht Fortschritt messbar, bevor Sie skalieren." },
-      professional: { eyebrow: "Mehrperspektive empfohlen", name: "THE GAP Professional",
+      professional: { eyebrow: "Mehrere Perspektiven empfohlen", name: "THE GAP Professional",
         reason: "Ihr Ergebnis hängt an der Frage, wie Ihr Team wirklich denkt. Professional misst Management- und Mitarbeitendensicht getrennt und anonym und macht den echten Gap sichtbar." },
-      executive: { eyebrow: "Expert Validation empfohlen", name: "Executive Review",
+      executive: { eyebrow: "Expertenvalidierung empfohlen", name: "Executive Review",
         reason: "Das Signal ist deutlich. Bevor weiter in KI investiert wird, sollten Ausgangsbild, Prioritäten und Risiken gemeinsam validiert werden." },
       diagnostic: { eyebrow: "Ursachenklärung empfohlen", name: "Dual Perspective Diagnostic",
         reason: "Das Signal ist kritisch. Ursachen, Perspektivdifferenzen, Risiken und wirtschaftliches Exposure sollten belastbar geprüft werden, nicht geschätzt." }
@@ -194,7 +194,7 @@
       $("teamTitle").textContent = d.ready ? "Ihr Teambild" : "Noch " + left + (left === 1 ? " Antwort" : " Antworten") + " bis zum Teambild";
       $("teamCopy").textContent = d.ready
         ? "Anonymer Durchschnitt aus " + d.published_n + " Antworten. Das Bild wird bei 5, 8 und 10 Antworten aktualisiert, damit sich keine einzelne Antwort zurückrechnen lässt."
-        : "Teilen Sie den Link mit Ihrem Team, in Teams, Slack oder per E-Mail. Sobald 5 Personen geantwortet haben, sehen alle das anonyme Teambild.";
+        : "Teilen Sie den Link mit Ihrem Team, etwa in Microsoft Teams, Slack oder per E-Mail. Sobald 5 Personen geantwortet haben, sehen alle das anonyme Teambild.";
       var bars = "";
       for (var i = 0; i < CONFIG.teamMax; i++) bars += '<i class="' + (i < d.count ? "on" : "") + (i === CONFIG.teamMinGroup - 1 ? " min" : "") + '"></i>';
       $("teamProgress").innerHTML = bars;
@@ -225,7 +225,7 @@
     function shareTeam() {
       var url = teamUrl(teamCode());
       var text = teamInviteText();
-      if (navigator.share) { navigator.share({ title: "KI-Teambild · THE GAP", text: text, url: url }).catch(function () {}); return; }
+      if (navigator.share) { navigator.share({ title: "KI-Teambild von THE GAP", text: text, url: url }).catch(function () {}); return; }
       copyTeam();
     }
     function copyTeam() {
@@ -242,8 +242,8 @@
     }
     function inviteText() {
       return VS
-        ? "Ich habe den KI-Readiness-Check auch gemacht. Über diesen Link siehst du unseren Vergleich:"
-        : "Ich habe gerade den KI-Readiness-Check von THE GAP gemacht (3 Minuten). Machst du ihn auch? Danach sehen wir, wo wir unsere Organisation unterschiedlich einschätzen:";
+        ? "Ich habe den KI-Readiness-Check auch gemacht. Über diesen Link ist unser Vergleich zu sehen:"
+        : "Ich habe gerade den KI-Readiness-Check von THE GAP gemacht (3 Minuten). Lust, ihn auch zu machen? Danach sehen wir, wo wir unsere Organisation unterschiedlich einschätzen:";
     }
 
     function result() {
@@ -319,7 +319,7 @@
       renderCompare(r);
       renderTeam();
       if (teamCode() && state.teamJoined && state.teamJoined[teamCode()] && !teamData) loadTeam();
-      $("mailBtn").href = "mailto:?subject=" + encodeURIComponent("KI-Readiness-Check: wollen wir uns vergleichen?") +
+      $("mailBtn").href = "mailto:?subject=" + encodeURIComponent("KI-Readiness-Check: Wollen wir uns vergleichen?") +
         "&body=" + encodeURIComponent(inviteText() + "\n\n" + inviteUrl());
 
       $("gateWrap").hidden = state.unlocked;
@@ -353,7 +353,7 @@
       $("shareTitle").firstChild.nodeValue = VS ? "Vergleich zurückschicken" : "Liegen Sie richtig mit Ihrem Team?";
       $("shareText").textContent = VS
         ? "Schicken Sie den Link an die Person zurück, die Sie eingeladen hat. Dann sieht sie denselben Vergleich."
-        : "Schicken Sie den Check an eine Kollegin oder einen Kollegen. Nach drei Minuten sehen beide, wo Ihre Einschätzungen auseinanderliegen. Nur Ihre acht Antwortwerte reisen im Link mit, sonst nichts.";
+        : "Schicken Sie den Check an eine Kollegin oder einen Kollegen. Nach drei Minuten sehen beide, wo ihre Einschätzungen auseinanderliegen. Nur Ihre acht Antwortwerte reisen im Link mit, sonst nichts.";
       $("shareBtn").innerHTML = (VS ? "Vergleich zurückschicken" : "Kollegin oder Kollegen einladen") + ' <span aria-hidden="true">→</span>';
       if (!VS) return;
       var rows = r.rows.map(function (x) { var t = VS.answers[x.id] * 25; return { label: x.label, me: x.self, them: t, d: Math.abs(x.self - t) }; });
@@ -416,7 +416,7 @@
       var done = n === SIGNALS.length;
       var when = state.doneAt ? new Date(state.doneAt).toLocaleDateString("de-DE", { day: "numeric", month: "long" }) : "";
       box.innerHTML = '<span aria-hidden="true">↺</span><div class="return__text">' +
-        (done ? "Sie haben den Check bereits gemacht" + (when ? " (" + when + ")" : "") + "." : "Sie haben " + n + " von 8 Signalen beantwortet.") +
+        (done ? "Sie haben den Check bereits gemacht" + (when ? " (" + when + ")" : "") + "." : "Sie haben " + n + " von 8 Aussagen bewertet.") +
         '</div><div class="foot-actions return__actions">' +
         '<button class="k-btn k-btn-navy" type="button" data-act="open">' + (done ? "Ergebnis ansehen" : "Fortsetzen") + '</button>' +
         '<button class="k-btn k-btn-line" type="button" data-act="reset">' + "Neu starten" + '</button></div>';
@@ -477,7 +477,7 @@
     function share() {
       var url = inviteUrl(), text = inviteText();
       if (navigator.share) {
-        navigator.share({ title: "KI-Readiness-Check · THE GAP", text: text, url: url }).catch(function () {});
+        navigator.share({ title: "KI-Readiness-Check von THE GAP", text: text, url: url }).catch(function () {});
         return;
       }
       if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -499,7 +499,7 @@
     function saveLead(e) {
       e.preventDefault();
       var email = $("email").value.trim().toLowerCase();
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { leadError("Bitte eine gültige E-Mail-Adresse angeben."); $("email").focus(); return; }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { leadError("Bitte geben Sie eine gültige E-Mail-Adresse an."); $("email").focus(); return; }
       if (!$("consent").checked) { leadError("Bitte bestätigen Sie Ihr Einverständnis, damit wir die Auswertung speichern dürfen."); return; }
       leadError("");
 
@@ -535,7 +535,7 @@
         console.warn("[THE GAP] Lead-Insert fehlgeschlagen:", err);
         btn.disabled = false;
         btn.innerHTML = 'Erneut versuchen <span aria-hidden="true">→</span>';
-        leadError("Das Speichern hat nicht funktioniert. Bitte erneut versuchen oder schreiben Sie uns direkt.");
+        leadError("Das Speichern hat nicht funktioniert. Bitte versuchen Sie es erneut, oder schreiben Sie uns direkt.");
       }
       if (!CONFIG.supabaseUrl || !CONFIG.supabaseKey) { queueLocally(payload, "supabase-not-configured"); done(); return; }
       fetch(CONFIG.supabaseUrl.replace(/\/+$/, "") + "/rest/v1/" + CONFIG.table, {

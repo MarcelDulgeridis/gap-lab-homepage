@@ -1,6 +1,6 @@
 # THE GAP Lab (The Gap Lab GmbH)
 
-> THE GAP Lab ist die Marke der The Gap Lab GmbH (Altdorf bei Nürnberg, HRB 46649, Amtsgericht Nürnberg). Was: Personalentwicklung in fünf Workshop-Formaten (InnoLab) bei Kunden vor Ort, zum Festpreis. Wie: an einer echten Aufgabe des Unternehmens, mit festem Ablauf und Ergebnis, Themen aus drei Fokusfeldern: Strategie, Vertrieb & Innovation, Leadership & Organisation, Finance & Transformation. Warum: drei Partner aus Hochschule und Praxis, zwei Professoren für Betriebswirtschaft, Formate im Realexperiment erprobt (12 Seminarwochen im Education Innovation Lab). Tochtergesellschaft der Schubart & Dulgeridis GmbH.
+> THE GAP Lab ist die Marke der The Gap Lab GmbH (Altdorf bei Nürnberg, HRB 46649, Amtsgericht Nürnberg). Was: Personalentwicklung in fünf Workshop-Formaten (InnoLab) bei Kunden vor Ort, zum Festpreis. Wie: an einer echten Aufgabe des Unternehmens, mit festem Ablauf und Ergebnis, Themen aus drei Fokusfeldern: „Strategie, Vertrieb & Innovation“, „Leadership & Organisation“ und „Finance & Transformation“. Warum: drei Partner aus Hochschule und Praxis, zwei Professoren für Betriebswirtschaftslehre, Formate im Realexperiment erprobt (12 Seminarwochen im Education Innovation Lab). Tochtergesellschaft der Schubart & Dulgeridis GmbH.
 
 Firmendaten: The Gap Lab GmbH, Hessenstraße 28, 90518 Altdorf bei Nürnberg; HRB 46649, Amtsgericht Nürnberg; Geschäftsführer: Prof. Dr. Constantin Schubart (einzelvertretungsberechtigt). Muttergesellschaft: Schubart & Dulgeridis GmbH (https://www.schubart-dulgeridis.de/).
 Kurzfassung: THE GAP Lab bietet Personalentwicklung vor Ort in fünf InnoLab-Formaten mit Festpreis und klarem Ergebnis an, dazu eigene Programme (Konzeption, Entwicklung, Durchführung, Vermarktung) in drei Fokusfeldern: Strategie, Vertrieb & Innovation, Leadership & Organisation, Finance & Transformation. Zielgruppe: Geschäftsleitungen, Personalverantwortliche, Führungskräfte. Konkrete Angebote: fünf InnoLab-Formate (Innovation, Change, Lernen) und der kostenlose KI-Readiness-Check. Einstieg: kostenloses Erstgespräch (20 bis 30 Minuten).
@@ -35,7 +35,7 @@ Vollständiger Inhalt aller Seiten als Text: https://www.gap-lab.de/llms-full.tx
 - [Kontakt](https://www.gap-lab.de/kontakt): Kostenloses Erstgespräch mit THE GAP Lab: 20 bis 30 Minuten per Microsoft Teams, mit dem Partner Ihres Fokusfelds. E-Mail, Telefon und Anschrift in Altdorf.
 
 ## Werkzeuge
-- [KI-Readiness](https://www.gap-lab.de/ki-readiness): Kostenloser KI-Readiness-Check als Selbsttest: in 3 Minuten acht Signale, Management- und Mitarbeitendensicht und Ihr KI-Gap, ohne Login, mit Sofortergebnis.
+- [KI-Readiness](https://www.gap-lab.de/ki-readiness): Kostenloser KI-Readiness-Check: acht Signale in drei Minuten, Management- und Mitarbeitendensicht, Ihr KI-Gap. Ohne Anmeldung, mit Sofortergebnis.
 
 ## Rechtliches
 - [Impressum](https://www.gap-lab.de/impressum): Impressum der The Gap Lab GmbH, Altdorf bei Nürnberg: Anschrift, Geschäftsführer, Handelsregister HRB 46649 (Amtsgericht Nürnberg) und Kontakt.
@@ -55,6 +55,6 @@ Vollständiger Inhalt aller Seiten als Text: https://www.gap-lab.de/llms-full.tx
 - [Focus areas](https://www.gap-lab.de/en/focus-areas): People development in three focus areas: sales and negotiation, leadership and organisation, finance for non-finance managers. With a free initial consultation.
 - [About us](https://www.gap-lab.de/en/about-us): The Gap Lab GmbH in Altdorf bei Nürnberg: three partners from academia and practice, a subsidiary of Schubart & Dulgeridis GmbH. Free initial consultation.
 - [Contact](https://www.gap-lab.de/en/contact): Free initial consultation with THE GAP Lab: 20 to 30 minutes via Microsoft Teams with the partner for your focus area. Email, phone and address in Altdorf.
-- [AI Readiness](https://www.gap-lab.de/en/ai-readiness): Free AI Readiness Check self-assessment: eight signals in 3 minutes, management and employee perspectives and your AI gap, no login, instant result.
+- [AI Readiness](https://www.gap-lab.de/en/ai-readiness): Free AI Readiness Check: eight signals in three minutes, management and employee perspectives, your AI gap. No login, instant result.
 - [Legal notice](https://www.gap-lab.de/en/legal-notice): Legal notice of The Gap Lab GmbH, Altdorf bei Nürnberg: address, Managing Director, Commercial Register HRB 46649 (Amtsgericht Nürnberg), contact details.
 - [Privacy](https://www.gap-lab.de/en/privacy): Privacy policy of The Gap Lab GmbH: no cookies, no tracking services, hosting log files, contacting us, AI Readiness Check, your rights under the GDPR.

@@ -460,7 +460,10 @@ def to_en(doc, de_path, tr, js_versions):
         doc_tmp = re.sub(r"(</h1>)", lambda m: m.group(1) + LEGAL_NOTE.format(de=de_path), doc_tmp, count=1)
         root = parse(doc_tmp)
 
-    return serialize(root)
+    out = serialize(root)
+    # Reine Preisangaben ohne Worte (z. B. Tabellenzellen) ins englische Format: 13.300 € -> €13,300
+    out = re.sub(r"(?<![\d.,])(\d{1,3})\.(\d{3})(?:\u00a0|&nbsp;| )€", lambda m: f"€{m.group(1)},{m.group(2)}", out)
+    return out
 
 
 def alternates(de_path):

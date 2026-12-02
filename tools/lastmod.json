@@ -1,15 +1,15 @@
 {
  "/": {
   "date": "2026-12-02",
-  "hash": "b511d2cc38de"
+  "hash": "e3ebb0480cd0"
  },
  "/404": {
   "date": "2026-12-02",
-  "hash": "67aed397f11f"
+  "hash": "3d167c70109f"
  },
  "/datenschutz": {
   "date": "2026-12-02",
-  "hash": "95fd4164bf64"
+  "hash": "bfb61c8589ae"
  },
  "/faq": {
   "date": "2026-11-10",
@@ -17,7 +17,7 @@
  },
  "/fokusfelder": {
   "date": "2026-12-02",
-  "hash": "d222d9f3e2e6"
+  "hash": "37bb5d74f1b5"
  },
  "/fokusfelder/finance-transformation": {
   "date": "2026-11-10",
@@ -41,11 +41,11 @@
  },
  "/innolab": {
   "date": "2026-12-02",
-  "hash": "e33ca0ccedb7"
+  "hash": "a100acf1b641"
  },
  "/ki-readiness": {
   "date": "2026-12-02",
-  "hash": "dff69e2b9eaa"
+  "hash": "d2c47bb98c1a"
  },
  "/kontakt": {
   "date": "2026-12-02",
@@ -57,6 +57,6 @@
  },
  "/ueber-uns": {
   "date": "2026-12-02",
-  "hash": "8013a6a37ece"
+  "hash": "46f161d3f306"
  }
 }
