@@ -29,14 +29,18 @@ SITE = {
     "modified": "2026-12-02",
     "modified_de": "2. Dezember 2026",
     "org_description": (
-        "The Gap Lab GmbH (THE GAP Lab) mit Sitz in Altdorf bei Nürnberg konzipiert, entwickelt, führt durch und "
-        "vermarktet Maßnahmen der Personalentwicklung. Schwerpunkte: Strategie, Vertrieb & Innovation, "
-        "Leadership & Organisation sowie Finance & Transformation. Tochtergesellschaft der Schubart & Dulgeridis GmbH."
+        "The Gap Lab GmbH (THE GAP Lab) mit Sitz in Altdorf bei Nürnberg bietet Personalentwicklung in fünf "
+        "Workshop-Formaten bei Kunden vor Ort an, an deren echter Aufgabe und zum Festpreis. Themen aus drei Fokusfeldern: "
+        "Strategie, Vertrieb & Innovation, Leadership & Organisation sowie Finance & Transformation. "
+        "Tochtergesellschaft der Schubart & Dulgeridis GmbH."
     ),
     "llms_summary": (
         "THE GAP Lab ist die Marke der The Gap Lab GmbH (Altdorf bei Nürnberg, HRB 46649, Amtsgericht Nürnberg). "
-        "Die Gesellschaft konzipiert, entwickelt, führt durch und vermarktet Maßnahmen der Personalentwicklung "
-        "mit drei Fokusfeldern: Strategie, Vertrieb & Innovation, Leadership & Organisation, Finance & Transformation. "
+        "Was: Personalentwicklung in fünf Workshop-Formaten (InnoLab) bei Kunden vor Ort, zum Festpreis. "
+        "Wie: an einer echten Aufgabe des Unternehmens, mit festem Ablauf und Ergebnis, Themen aus drei Fokusfeldern: "
+        "Strategie, Vertrieb & Innovation, Leadership & Organisation, Finance & Transformation. "
+        "Warum: drei Partner aus Hochschule und Praxis, zwei Professoren für Betriebswirtschaft, Formate im "
+        "Realexperiment erprobt (12 Seminarwochen im Education Innovation Lab). "
         "Tochtergesellschaft der Schubart & Dulgeridis GmbH."
     ),
     "knows_about": [

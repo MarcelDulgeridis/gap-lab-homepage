@@ -490,3 +490,13 @@ main .kic [class*="card"], main .kic [class*="panel"], main .kic [class*="box"] 
 .page-hero .breadcrumb li { color: var(--color-on-night-muted); }
 .mast .mast__links a:not(.btn):focus-visible, .mast .mast__links .btn:focus-visible, .mast .lang a:focus-visible, .mast .wm:focus-visible, .mast .mast__toggle:focus-visible,
 .hero .btn:focus-visible, .page-hero .breadcrumb a:focus-visible { outline-color: var(--color-focus-night); }
+
+/* ---------- Touch: Tippflächen mindestens 44px, ohne das Layout zu verschieben ---------- */
+@media (pointer: coarse) {
+  .letter__nav a, .team__links a { min-height: 44px; }
+  .team__links a { display: inline-flex; align-items: center; }
+  .wm { padding-block: var(--space-sm); }
+  .lang a, .lang span { min-height: 44px; }
+  .breadcrumb a { padding-inline: var(--space-xs); margin-inline: calc(-1 * var(--space-xs)); }
+  .board__head a, .breadcrumb a, .tafel__fmt a, .preise tbody th a, .themen h3 a, .netz__name a, .schluss__go a:not(.btn), .facts a { padding-block: var(--space-sm); }
+}

@@ -90,7 +90,7 @@ def org_node():
         "parentOrganization": {"@id": SITE["parent_id"]},
         "employee": [person_node(k, full=False) for k in PARTNERS],
         "knowsAbout": SITE["knows_about"],
-        "slogan": "Personalentwicklung, die im Arbeitsalltag ankommt.",
+        "slogan": "Personalentwicklung, die im Alltag ankommt.",
         "areaServed": {"@type": "Country", "name": "Deutschland"},
         "sameAs": [SITE["parent_url"], SITE["linkedin"]],
         "alternateName": ["The Gap Lab", "The Gap Lab GmbH"],
@@ -323,7 +323,7 @@ def render(page):
 <meta name="twitter:title" content="{esc(page.get("og_title", title))}">
 <meta name="twitter:description" content="{esc(desc)}">
 <meta name="twitter:image" content="{og_img}">
-<meta name="theme-color" content="#0f0c18">
+<meta name="theme-color" content="#090811">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
