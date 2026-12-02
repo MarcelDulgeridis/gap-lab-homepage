@@ -542,3 +542,19 @@ main .kic .field input:focus-visible, main .kic .field select:focus-visible { ou
   .duo__half { padding-inline-end: 0; }
   .duo__half + .duo__half { margin-top: var(--space-lg); padding: var(--space-lg) 0 0; border-left: 0; border-top: var(--rule-hair) solid var(--color-night-rule); }
 }
+
+/* Startseite, Hero: Lücken-Grafik im Logo-Motiv (zwei Balken, dazwischen das Lab-Quadrat) */
+.gapline { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: start; gap: var(--space-lg); margin: var(--space-xl) 0 0; padding: 0; }
+.gapline__side { display: grid; gap: var(--space-sm); }
+.gapline__side--r { text-align: right; }
+.gapline__bar { display: block; height: 8px; background: var(--color-on-night); }
+.gapline b { font: 500 var(--text-lg)/1.2 var(--font-display); }
+.gapline__side b { color: var(--color-on-night); }
+.gapline__lab { display: grid; justify-items: center; gap: var(--space-sm); margin-top: calc(-1 * var(--space-xs)); padding-inline: var(--space-lg); text-align: center; }
+.gapline__sq { display: block; width: 24px; height: 24px; background: var(--color-accent-fill-night); }
+.gapline__lab b { color: var(--color-accent-night); white-space: nowrap; }
+@media (max-width: 40rem) {
+  .gapline { gap: var(--space-sm); }
+  .gapline__lab { padding-inline: var(--space-xs); }
+  .gapline b { font-size: var(--text-md); }
+}

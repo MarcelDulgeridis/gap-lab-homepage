@@ -117,13 +117,18 @@ def home():
     body = f"""
 <section class="hero" aria-labelledby="hero-title">
   <div class="container hero__grid">
-    <h1 id="hero-title">Personal&shy;entwicklung, die im Alltag ankommt.</h1>
+    <h1 id="hero-title">Wir schließen die Lücke zwischen Beschluss und Alltag.</h1>
     <div class="hero__side">
-      <p class="lead">Fünf Workshop-Formate bei Ihnen vor Ort: an Ihrer echten Aufgabe, zum Festpreis.</p>
+      <p class="lead">Personalentwicklung in fünf Workshop-Formaten: bei Ihnen vor Ort, an Ihrer echten Aufgabe, zum Festpreis.</p>
       <div class="actions">
         <a class="btn btn--go" href="/kontakt">Erstgespräch buchen</a>
       </div>
     </div>
+    <figure class="gapline" aria-label="Zwischen dem, was beschlossen wird, und dem, was im Arbeitsalltag gelebt wird, liegt eine Lücke. THE GAP Lab schließt sie.">
+      <div class="gapline__side"><span class="gapline__bar" aria-hidden="true"></span><b>Beschlossen</b></div>
+      <div class="gapline__lab"><span class="gapline__sq" aria-hidden="true"></span><b>THE GAP Lab</b></div>
+      <div class="gapline__side gapline__side--r"><span class="gapline__bar" aria-hidden="true"></span><b>Gelebt</b></div>
+    </figure>
   </div>
 </section>
 {branchen_partner()}
@@ -198,10 +203,10 @@ def home():
     return {
         "path": "/", "short": "Start",
         "title": "Personalentwicklung & Workshops in Nürnberg | THE GAP Lab",
-        "description": "Personalentwicklung aus Altdorf bei Nürnberg: fünf Workshop-Formate vor Ort, Themen von Vertrieb bis Finance, zum Festpreis. Kostenloses Erstgespräch.",
+        "description": "Personalentwicklung aus Altdorf bei Nürnberg: Wir schließen die Lücke zwischen Beschluss und Alltag, mit fünf Workshop-Formaten vor Ort zum Festpreis.",
         "body": body, "priority": "1.0", "changefreq": "weekly", "llms_group": "Start",
         "og_image": "/assets/img/og-verbindet.jpg",
-        "og_alt": "THE GAP Lab: Personalentwicklung, die im Alltag ankommt. Fünf Formate vor Ort, zum Festpreis.",
+        "og_alt": "THE GAP Lab: Wir schließen die Lücke zwischen Beschluss und Alltag. Fünf Formate vor Ort, zum Festpreis.",
         "seo_topics": ["Personalentwicklung", "Innovation", "Führung"],
         "seo_keywords": "Personalentwicklung, Workshops, Führungskräfteentwicklung, Vertriebstraining, Verhandlungstraining, Finance für Nicht-Finanzer, Nürnberg",
     }

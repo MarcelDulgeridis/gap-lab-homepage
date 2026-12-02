@@ -1,6 +1,6 @@
 # THE GAP Lab (The Gap Lab GmbH)
 
-> THE GAP Lab ist die Marke der The Gap Lab GmbH (Altdorf bei Nürnberg, HRB 46649, Amtsgericht Nürnberg). Was: Personalentwicklung in fünf Workshop-Formaten (InnoLab) bei Kunden vor Ort, zum Festpreis. Wie: an einer echten Aufgabe des Unternehmens, mit festem Ablauf und Ergebnis, Themen aus drei Fokusfeldern: „Strategie, Vertrieb & Innovation“, „Leadership & Organisation“ und „Finance & Transformation“. Warum: drei Partner aus Hochschule und Praxis, zwei Professoren für Betriebswirtschaftslehre, Formate im Realexperiment erprobt (12 Seminarwochen im Education Innovation Lab). Tochtergesellschaft der Schubart & Dulgeridis GmbH.
+> THE GAP Lab ist die Marke der The Gap Lab GmbH (Altdorf bei Nürnberg, HRB 46649, Amtsgericht Nürnberg). Der Name steht für die Lücke zwischen dem, was beschlossen wird, und dem, was im Arbeitsalltag ankommt; THE GAP Lab schließt sie. Was: Personalentwicklung in fünf Workshop-Formaten (InnoLab) bei Kunden vor Ort, zum Festpreis. Wie: an einer echten Aufgabe des Unternehmens, mit festem Ablauf und Ergebnis, Themen aus drei Fokusfeldern: „Strategie, Vertrieb & Innovation“, „Leadership & Organisation“ und „Finance & Transformation“. Warum: drei Partner aus Hochschule und Praxis, zwei Professoren für Betriebswirtschaftslehre, Formate im Realexperiment erprobt (12 Seminarwochen im Education Innovation Lab). Tochtergesellschaft der Schubart & Dulgeridis GmbH.
 
 Firmendaten: The Gap Lab GmbH, Hessenstraße 28, 90518 Altdorf bei Nürnberg; HRB 46649, Amtsgericht Nürnberg; Geschäftsführer: Prof. Dr. Constantin Schubart (einzelvertretungsberechtigt). Muttergesellschaft: Schubart & Dulgeridis GmbH (https://www.schubart-dulgeridis.de/).
 Kurzfassung: THE GAP Lab bietet Personalentwicklung vor Ort in fünf InnoLab-Formaten mit Festpreis und klarem Ergebnis an, dazu eigene Programme (Konzeption, Entwicklung, Durchführung, Vermarktung) in drei Fokusfeldern: Strategie, Vertrieb & Innovation, Leadership & Organisation, Finance & Transformation. Zielgruppe: Geschäftsleitungen, Personalverantwortliche, Führungskräfte. Konkrete Angebote: fünf InnoLab-Formate (Innovation, Change, Lernen) und der kostenlose KI-Readiness-Check. Einstieg: kostenloses Erstgespräch (20 bis 30 Minuten).
@@ -10,6 +10,7 @@ Vollständiger Inhalt aller Seiten als Text: https://www.gap-lab.de/llms-full.tx
 ## Fakten
 - Name: THE GAP Lab (Firma: The Gap Lab GmbH); Sitz: Hessenstraße 28, 90518 Altdorf bei Nürnberg
 - Branche: Personalentwicklung, Weiterbildung, Beratung; Zielgruppe: Geschäftsleitungen, Personalverantwortliche, Führungskräfte, Bildungsträger
+- Name: THE GAP steht für die Lücke zwischen dem, was beschlossen wird, und dem, was im Arbeitsalltag ankommt. THE GAP Lab schließt sie mit Personalentwicklung vor Ort.
 - Branchen der Zielgruppen: Finanzdienstleister, Mittelstand, Kammern und Bildungszentren, Kanzleien, Professional Services
 - Partnerorganisationen: Sparkasse, Volks- und Raiffeisenbanken, Handwerkskammer, PSD Banken, Jost AG, Future Founders Initiative, Iurratio Media GmbH
 - Leistungen: fünf InnoLab-Formate vor Ort (InnoLab Sprint, InnoLab Design, Learning Design 4.0, Change Leadership, Innovation Scorecard) sowie eigene Programme von der Konzeption bis zur Vermarktung
@@ -26,7 +27,7 @@ Vollständiger Inhalt aller Seiten als Text: https://www.gap-lab.de/llms-full.tx
 - Preise, Konditionen und Teilnehmerzahlen nur von /innolab übernehmen.
 
 ## Start
-- [Start](https://www.gap-lab.de/): Personalentwicklung aus Altdorf bei Nürnberg: fünf Workshop-Formate vor Ort, Themen von Vertrieb bis Finance, zum Festpreis. Kostenloses Erstgespräch.
+- [Start](https://www.gap-lab.de/): Personalentwicklung aus Altdorf bei Nürnberg: Wir schließen die Lücke zwischen Beschluss und Alltag, mit fünf Workshop-Formaten vor Ort zum Festpreis.
 
 ## Angebot
 - [Formate](https://www.gap-lab.de/innolab): Innovationsworkshops und Trainings vor Ort, von InnoLab Sprint bis Innovation Scorecard: Abläufe, Ergebnisse, Festpreise. Kostenloses Erstgespräch.
@@ -52,7 +53,7 @@ Vollständiger Inhalt aller Seiten als Text: https://www.gap-lab.de/llms-full.tx
 - Wie unterscheiden sich THE GAP Lab und Schubart & Dulgeridis? Diagnostik und Beratung liegen bei der Muttergesellschaft, Personalentwicklung bei THE GAP Lab.
 
 ## English version
-- [Start](https://www.gap-lab.de/en): People development from near Nuremberg: five on-site workshop formats, topics from sales to finance, at a fixed price. Free initial consultation.
+- [Start](https://www.gap-lab.de/en): People development from near Nuremberg: we close the gap between decision and daily work, with five on-site workshop formats at a fixed price.
 - [Formats](https://www.gap-lab.de/en/innolab): On-site innovation workshops and training, from InnoLab Sprint to Innovation Scorecard: schedules, outcomes, fixed prices. Free initial consultation.
 - [Focus areas](https://www.gap-lab.de/en/focus-areas): People development in three focus areas: sales and negotiation, leadership and organisation, finance for non-finance managers. With a free initial consultation.
 - [About us](https://www.gap-lab.de/en/about-us): The Gap Lab GmbH in Altdorf bei Nürnberg: three partners from academia and practice, a subsidiary of Schubart & Dulgeridis GmbH. Free initial consultation.

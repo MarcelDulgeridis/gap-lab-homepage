@@ -36,6 +36,7 @@ SITE = {
     ),
     "llms_summary": (
         "THE GAP Lab ist die Marke der The Gap Lab GmbH (Altdorf bei Nürnberg, HRB 46649, Amtsgericht Nürnberg). "
+        "Der Name steht für die Lücke zwischen dem, was beschlossen wird, und dem, was im Arbeitsalltag ankommt; THE GAP Lab schließt sie. "
         "Was: Personalentwicklung in fünf Workshop-Formaten (InnoLab) bei Kunden vor Ort, zum Festpreis. "
         "Wie: an einer echten Aufgabe des Unternehmens, mit festem Ablauf und Ergebnis, Themen aus drei Fokusfeldern: "
         "„Strategie, Vertrieb & Innovation“, „Leadership & Organisation“ und „Finance & Transformation“. "

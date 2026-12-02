@@ -90,7 +90,7 @@ def org_node():
         "parentOrganization": {"@id": SITE["parent_id"]},
         "employee": [person_node(k, full=False) for k in PARTNERS],
         "knowsAbout": SITE["knows_about"],
-        "slogan": "Personalentwicklung, die im Alltag ankommt.",
+        "slogan": "Wir schließen die Lücke zwischen Beschluss und Alltag.",
         "areaServed": {"@type": "Country", "name": "Deutschland"},
         "sameAs": [SITE["parent_url"], SITE["linkedin"]],
         "alternateName": ["The Gap Lab", "The Gap Lab GmbH"],
@@ -292,7 +292,7 @@ def render(page):
         robots = "noindex,nofollow"
     og_path = page.get("og_image", "/assets/img/og-verbindet.jpg")
     og_img = DOMAIN + og_path + "?v=" + asset_hash(og_path.lstrip("/"))  # Versionsparameter: Social-Netzwerke laden neue Bilder statt Cache
-    og_alt = esc(page.get("og_alt", "THE GAP Lab: Personalentwicklung, die im Alltag ankommt."))
+    og_alt = esc(page.get("og_alt", "THE GAP Lab: Wir schließen die Lücke zwischen Beschluss und Alltag."))
     extra_css = "".join(f'<link rel="stylesheet" href="{versioned(c)}">\n' for c in page.get("styles", []))
     graph = json.dumps(graph_for(page), ensure_ascii=False, separators=(",", ":"))
     head = f"""<!DOCTYPE html>
@@ -453,6 +453,7 @@ def llms(pages):
         "## Fakten",
         f"- Name: {SITE['brand']} (Firma: {SITE['legal_name']}); Sitz: {SITE['street']}, {SITE['zip']} {SITE['city']}",
         "- Branche: Personalentwicklung, Weiterbildung, Beratung; Zielgruppe: Geschäftsleitungen, Personalverantwortliche, Führungskräfte, Bildungsträger",
+        "- Name: THE GAP steht für die Lücke zwischen dem, was beschlossen wird, und dem, was im Arbeitsalltag ankommt. THE GAP Lab schließt sie mit Personalentwicklung vor Ort.",
         "- Branchen der Zielgruppen: " + ", ".join(BRANCHEN),
         "- Partnerorganisationen: " + ", ".join(n for n, _ in PARTNER_ORGS),
         "- Leistungen: fünf InnoLab-Formate vor Ort (InnoLab Sprint, InnoLab Design, Learning Design 4.0, Change Leadership, Innovation Scorecard) sowie eigene Programme von der Konzeption bis zur Vermarktung",
