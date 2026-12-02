@@ -14,7 +14,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(__file__))
 
-from siteinfo import SITE, PARTNERS, NAV, FOOTER_LINKS  # noqa: E402
+from siteinfo import SITE, PARTNERS, NAV, FOOTER_LINKS, BRANCHEN, PARTNER_ORGS  # noqa: E402
 from helpers import esc, strip_tags, url_of, ARROW  # noqa: E402
 from schema_nodes import person_node  # noqa: E402
 import lab_pages  # noqa: E402
@@ -453,6 +453,8 @@ def llms(pages):
         "## Fakten",
         f"- Name: {SITE['brand']} (Firma: {SITE['legal_name']}); Sitz: {SITE['street']}, {SITE['zip']} {SITE['city']}",
         "- Branche: Personalentwicklung, Weiterbildung, Beratung; Zielgruppe: Geschäftsleitungen, Personalverantwortliche, Führungskräfte, Bildungsträger",
+        "- Branchen der Zielgruppen: " + ", ".join(BRANCHEN),
+        "- Partnerorganisationen: " + ", ".join(n for n, _ in PARTNER_ORGS),
         "- Leistungen: fünf InnoLab-Formate vor Ort (InnoLab Sprint, InnoLab Design, Learning Design 4.0, Change Leadership, Innovation Scorecard) sowie eigene Programme von der Konzeption bis zur Vermarktung",
         "- Fokusfelder: Strategie, Vertrieb & Innovation (Dr. Oliver Meschkat), Leadership & Organisation (Prof. Dr. Constantin Schubart), Finance & Transformation (Prof. Dr. Marcel Dulgeridis)",
         "- Themen: Strategie und Zielbild, Vertrieb und Verhandlung, Innovation und Change, Rhetorik und Moderation; Rollen und Entscheidungswege, Führungskultur, Führungsgespräche, Veränderung führen; Finance für Nicht-Finanzer, Kennzahlen, Business Cases, Transformation wirtschaftlich planen",
