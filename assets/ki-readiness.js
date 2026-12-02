@@ -298,7 +298,7 @@
         : "";
       $("backBtn").disabled = state.step === 0;
       $("nextBtn").disabled = !complete(q);
-      $("nextBtn").innerHTML = (state.step === SIGNALS.length - 1 ? "Ergebnis anzeigen" : "Weiter") + ' <span aria-hidden="true">→</span>';
+      $("nextBtn").textContent = state.step === SIGNALS.length - 1 ? "Ergebnis anzeigen" : "Weiter";
       if (focus) $("qTitle").focus({ preventScroll: true });
     }
 
@@ -340,7 +340,7 @@
       $("offerEyebrow").textContent = r.offer.eyebrow;
       $("offerName").textContent = r.offer.name;
       $("offerReason").textContent = r.offer.reason;
-      $("offerBtn").innerHTML = "Ergebnis besprechen " + '<span aria-hidden="true">↗</span>';
+      $("offerBtn").textContent = "Ergebnis besprechen";
       requestAnimationFrame(function () {
         requestAnimationFrame(function () {
           Array.prototype.forEach.call(document.querySelectorAll(".bar i"), function (el) { el.style.width = el.getAttribute("data-w") + "%"; });
@@ -354,7 +354,7 @@
       $("shareText").textContent = VS
         ? "Schicken Sie den Link an die Person zurück, die Sie eingeladen hat. Dann sieht sie denselben Vergleich."
         : "Schicken Sie den Check an eine Kollegin oder einen Kollegen. Nach drei Minuten sehen beide, wo ihre Einschätzungen auseinanderliegen. Nur Ihre acht Antwortwerte reisen im Link mit, sonst nichts.";
-      $("shareBtn").innerHTML = (VS ? "Vergleich zurückschicken" : "Kollegin oder Kollegen einladen") + ' <span aria-hidden="true">→</span>';
+      $("shareBtn").textContent = VS ? "Vergleich zurückschicken" : "Kollegin oder Kollegen einladen";
       if (!VS) return;
       var rows = r.rows.map(function (x) { var t = VS.answers[x.id] * 25; return { label: x.label, me: x.self, them: t, d: Math.abs(x.self - t) }; });
       var them = Math.round(rows.reduce(function (a, x) { return a + x.them; }, 0) / rows.length);
@@ -534,7 +534,7 @@
         queueLocally(payload, String(err && err.message || err));
         console.warn("[THE GAP] Lead-Insert fehlgeschlagen:", err);
         btn.disabled = false;
-        btn.innerHTML = 'Erneut versuchen <span aria-hidden="true">→</span>';
+        btn.textContent = "Erneut versuchen";
         leadError("Das Speichern hat nicht funktioniert. Bitte versuchen Sie es erneut, oder schreiben Sie uns direkt.");
       }
       if (!CONFIG.supabaseUrl || !CONFIG.supabaseKey) { queueLocally(payload, "supabase-not-configured"); done(); return; }

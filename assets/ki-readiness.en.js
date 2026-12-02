@@ -298,7 +298,7 @@
         : "";
       $("backBtn").disabled = state.step === 0;
       $("nextBtn").disabled = !complete(q);
-      $("nextBtn").innerHTML = (state.step === SIGNALS.length - 1 ? "Show result" : "Next") + ' <span aria-hidden="true">→</span>';
+      $("nextBtn").textContent = state.step === SIGNALS.length - 1 ? "Show result" : "Next";
       if (focus) $("qTitle").focus({ preventScroll: true });
     }
 
@@ -340,7 +340,7 @@
       $("offerEyebrow").textContent = r.offer.eyebrow;
       $("offerName").textContent = r.offer.name;
       $("offerReason").textContent = r.offer.reason;
-      $("offerBtn").innerHTML = "Discuss the result " + '<span aria-hidden="true">↗</span>';
+      $("offerBtn").textContent = "Discuss the result";
       requestAnimationFrame(function () {
         requestAnimationFrame(function () {
           Array.prototype.forEach.call(document.querySelectorAll(".bar i"), function (el) { el.style.width = el.getAttribute("data-w") + "%"; });
@@ -354,7 +354,7 @@
       $("shareText").textContent = VS
         ? "Send the link back to the person who invited you. They will then see the same comparison."
         : "Send the check to a colleague. After three minutes, you will both see where your assessments differ. Only your eight answer values travel with the link, nothing else.";
-      $("shareBtn").innerHTML = (VS ? "Send comparison back" : "Invite a colleague") + ' <span aria-hidden="true">→</span>';
+      $("shareBtn").textContent = VS ? "Send comparison back" : "Invite a colleague";
       if (!VS) return;
       var rows = r.rows.map(function (x) { var t = VS.answers[x.id] * 25; return { label: x.label, me: x.self, them: t, d: Math.abs(x.self - t) }; });
       var them = Math.round(rows.reduce(function (a, x) { return a + x.them; }, 0) / rows.length);
@@ -534,7 +534,7 @@
         queueLocally(payload, String(err && err.message || err));
         console.warn("[THE GAP] Lead insert failed:", err);
         btn.disabled = false;
-        btn.innerHTML = 'Try again <span aria-hidden="true">→</span>';
+        btn.textContent = "Try again";
         leadError("Saving did not work. Please try again or write to us directly.");
       }
       if (!CONFIG.supabaseUrl || !CONFIG.supabaseKey) { queueLocally(payload, "supabase-not-configured"); done(); return; }

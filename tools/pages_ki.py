@@ -19,10 +19,11 @@ def _read(name):
 
 def ki_readiness():
     faqs = [(q, f"<p>{esc(a)}</p>") for q, a in json.loads(_read("ki_readiness_faq.json"))]
-    faq_html = '<div class="k-faq">' + "".join(
-        f"<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>"
+    faq_html = '<div class="fragen__list">' + "".join(
+        f"<details><summary>{esc(q)}</summary><div><p>{esc(a)}</p></div></details>"
         for q, a in json.loads(_read("ki_readiness_faq.json"))
-    ) + "</div>"
+    ) + ('<p class="ki-more">Mehr von THE GAP Lab: <a href="/innolab">die fünf Formate</a>, '
+         '<a href="/fokusfelder">die Fokusfelder</a> und <a href="/kontakt">das Erstgespräch</a>.</p></div>')
     body = _read("ki_readiness_body.html").replace("{{FAQ}}", faq_html)
     return {
         "path": "/ki-readiness", "short": "KI-Readiness",
@@ -41,7 +42,7 @@ def ki_readiness():
             "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"},
             "provider": {"@id": "https://www.gap-lab.de/#organization"},
         }],
-        "body": '<div class="kic">' + body + "</div>",
+        "body": body,
     }
 
 
