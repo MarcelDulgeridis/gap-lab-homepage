@@ -51,10 +51,10 @@ Vollständiger Inhalt aller Seiten als Text: https://www.gap-lab.de/llms-full.tx
 
 ## English version
 - [Start](https://www.gap-lab.de/en): People development from near Nuremberg: five on-site workshop formats, topics from sales to finance, at a fixed price. Free initial consultation.
-- [Formate](https://www.gap-lab.de/en/innolab): On-site innovation workshops and training, from InnoLab Sprint to Innovation Scorecard: schedules, outcomes, fixed prices. Free initial consultation.
-- [Fokusfelder](https://www.gap-lab.de/en/focus-areas): People development in three focus areas: sales and negotiation, leadership and organisation, finance for non-finance managers. With a free initial consultation.
-- [Über uns](https://www.gap-lab.de/en/about-us): The Gap Lab GmbH in Altdorf bei Nürnberg: three partners from academia and practice, a subsidiary of Schubart & Dulgeridis GmbH. Free initial consultation.
-- [Kontakt](https://www.gap-lab.de/en/contact): Free initial consultation with THE GAP Lab: 20 to 30 minutes via Microsoft Teams with the partner for your focus area. Email, phone and address in Altdorf.
-- [KI-Readiness](https://www.gap-lab.de/en/ai-readiness): Free AI Readiness Check self-assessment: eight signals in 3 minutes, management and employee perspectives and your AI gap, no login, instant result.
-- [Impressum](https://www.gap-lab.de/en/legal-notice): Legal notice of The Gap Lab GmbH, Altdorf bei Nürnberg: address, Managing Director, Commercial Register HRB 46649 (Amtsgericht Nürnberg), contact details.
-- [Datenschutz](https://www.gap-lab.de/en/privacy): Privacy policy of The Gap Lab GmbH: no cookies, no tracking services, hosting log files, contacting us, AI Readiness Check, your rights under the GDPR.
+- [Formats](https://www.gap-lab.de/en/innolab): On-site innovation workshops and training, from InnoLab Sprint to Innovation Scorecard: schedules, outcomes, fixed prices. Free initial consultation.
+- [Focus areas](https://www.gap-lab.de/en/focus-areas): People development in three focus areas: sales and negotiation, leadership and organisation, finance for non-finance managers. With a free initial consultation.
+- [About us](https://www.gap-lab.de/en/about-us): The Gap Lab GmbH in Altdorf bei Nürnberg: three partners from academia and practice, a subsidiary of Schubart & Dulgeridis GmbH. Free initial consultation.
+- [Contact](https://www.gap-lab.de/en/contact): Free initial consultation with THE GAP Lab: 20 to 30 minutes via Microsoft Teams with the partner for your focus area. Email, phone and address in Altdorf.
+- [AI Readiness](https://www.gap-lab.de/en/ai-readiness): Free AI Readiness Check self-assessment: eight signals in 3 minutes, management and employee perspectives and your AI gap, no login, instant result.
+- [Legal notice](https://www.gap-lab.de/en/legal-notice): Legal notice of The Gap Lab GmbH, Altdorf bei Nürnberg: address, Managing Director, Commercial Register HRB 46649 (Amtsgericht Nürnberg), contact details.
+- [Privacy](https://www.gap-lab.de/en/privacy): Privacy policy of The Gap Lab GmbH: no cookies, no tracking services, hosting log files, contacting us, AI Readiness Check, your rights under the GDPR.

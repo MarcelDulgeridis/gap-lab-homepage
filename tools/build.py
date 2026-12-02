@@ -539,7 +539,7 @@ def main():
     write("sitemap.xml", sitemap(pages))
     write("robots.txt", robots())
     lines = llms(pages).rstrip("\n") + "\n\n## English version\n" + "".join(
-        f"- [{p['short']}]({DOMAIN}{e}): {d}\n" for p, e, d in en_pages)
+        f"- [{tr.cat.get(p['short'], p['short'])}]({DOMAIN}{e}): {d}\n" for p, e, d in en_pages)
     write("llms.txt", lines)
     write("llms-full.txt", llms_full(pages))
     miss = tr.missing
