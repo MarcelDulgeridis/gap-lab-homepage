@@ -813,7 +813,7 @@
  "Keine Treffer. Schreiben Sie uns an <g0>info@schubart-dulgeridis.de</g0> oder buchen Sie ein <g1>Erstgespräch</g1>.": "No results. Write to us at <g0>info@schubart-dulgeridis.de</g0> or book an <g1>initial consultation</g1>.",
  "Kennzahl": "Key figure",
  "Kennzahlen": "Key figures",
- "Kennzahlen deuten": "Interpret key figures",
+ "Kennzahlen deuten": "Interpreting key figures",
  "Kennzahlen<g0>Finance & Transformation</g0>": "Key figures<g0>Finance & Transformation</g0>",
  "Klare Pakete. Klare Preise.": "Clear packages. Clear prices.",
  "Klarheit statt Informationsflut.": "Clarity, not information overload.",
@@ -1310,7 +1310,7 @@
  "Zur Muttergesellschaft <x0/>": "Go to the parent company <x0/>",
  "Zurücksetzen": "Reset",
  "Zusammenarbeit <g0>3</g0>": "Working together <g0>3</g0>",
- "Zusammenarbeit im Team": "Collaboration within the team",
+ "Zusammenarbeit im Team": "Teamwork",
  "Zusammenarbeit.": "Working together.",
  "Zusatzmodule": "Add-on modules",
  "Zusätzlicher Trainer- oder Beratertag: <g0>2.500 €</g0>": "Additional trainer or consultant day: <g0>€2,500</g0>",
@@ -1886,5 +1886,14 @@
  "Oliver Meschkat, Trainer und Berater seit 2010.": "Oliver Meschkat, trainer and consultant since 2010.",
  "12 Seminarwochen im Education Innovation Lab.": "12 seminar weeks in the Education Innovation Lab.",
  "Diagnostik bei der Mutter, Entwicklung bei uns.": "Diagnostics at the parent, development with us.",
- "Diagnostik bei der Muttergesellschaft, Programme bei uns.": "Diagnostics at the parent company, programmes with us."
+ "Diagnostik bei der Muttergesellschaft, Programme bei uns.": "Diagnostics at the parent company, programmes with us.",
+ "Die Themen, die wir abdecken.": "The topics we cover.",
+ "Mögliche Inhalte für Ihr Format oder Ihr eigenes Programm.": "Possible content for your format or your own programme.",
+ "Strategie und Zielbild": "Strategy and target picture",
+ "Vertrieb und Verkaufstraining": "Sales and sales training",
+ "Entscheidungswege": "Decision paths",
+ "Jahresabschluss lesen": "Reading annual accounts",
+ "Wirtschaftlichkeit bewerten": "Assessing economic viability",
+ "Budgets und Investitionen": "Budgets and investments",
+ "Finanzielle Wirkung von Veränderung": "Financial impact of change"
 }

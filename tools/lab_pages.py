@@ -68,6 +68,28 @@ def netz():
     return '<ul class="netz">' + "".join(lis) + "</ul>"
 
 
+THEMEN = {
+    "oliver-meschkat": ["Strategie und Zielbild", "Vertrieb und Verkaufstraining", "Verhandlungsführung", "Rhetorik und Moderation", "Innovationsmanagement", "Change-Management"],
+    "constantin-schubart": ["Rollenklarheit", "Entscheidungswege", "Führungskultur", "Führungsgespräche", "Umgang mit Veränderung", "Zusammenarbeit im Team"],
+    "marcel-dulgeridis": ["Jahresabschluss lesen", "Kennzahlen deuten", "Wirtschaftlichkeit bewerten", "Business Case", "Budgets und Investitionen", "Finanzielle Wirkung von Veränderung"],
+}
+
+
+def themen():
+    cols = []
+    for _code, anchor, name, _t, pk in LINIEN:
+        p = PARTNERS[pk]
+        lis = "".join(f"<li>{esc(t)}</li>" for t in THEMEN[pk])
+        cols.append(
+            '<div class="themen__col">'
+            f'<h3><a href="/fokusfelder#{anchor}">{name}</a></h3>'
+            f'<ul>{lis}</ul>'
+            f'<a class="themen__wer" href="/ueber-uns#{pk}"><img src="{esc(p["img"])}" alt="" width="96" height="96" loading="lazy" decoding="async"><span>{esc(p["name"])}</span></a>'
+            "</div>"
+        )
+    return '<div class="themen">' + "".join(cols) + "</div>"
+
+
 HALTE = [
     ("Erstgespräch", "Per Microsoft Teams, mit dem Partner Ihres Fokusfelds."),
     ("Konzept", "Ein Angebot mit klarem Leistungsumfang."),
@@ -105,6 +127,18 @@ def home():
   </div>
 </section>
 
+
+
+<section class="sec" id="themen" aria-labelledby="themen-title">
+  <div class="container">
+    <div class="sec__head">
+      <h2 id="themen-title">Die Themen, die wir abdecken.</h2>
+      <p>Mögliche Inhalte für Ihr Format oder Ihr eigenes Programm.</p>
+    </div>
+    {themen()}
+  </div>
+</section>
+
 <section class="sec" id="unterschied" aria-labelledby="unterschied-title">
   <div class="container">
     <div class="sec__head">
@@ -117,16 +151,6 @@ def home():
       <div><dt>Im Realexperiment erprobt</dt><dd>12 Seminarwochen im Education Innovation Lab.</dd></div>
       <div><dt>Im Verbund mit Schubart &amp; Dulgeridis</dt><dd>Diagnostik bei der Muttergesellschaft, Programme bei uns.</dd></div>
     </dl>
-  </div>
-</section>
-
-<section class="sec" aria-labelledby="netz-title">
-  <div class="container">
-    <div class="sec__head sec__head--netz">
-      <h2 id="netz-title">Drei Fokusfelder, drei Partner.</h2>
-      <p>Neben den fünf Formaten entwickelt jeder Partner eigene Programme in seinem Fokusfeld.</p>
-    </div>
-    {netz()}
   </div>
 </section>
 
@@ -439,7 +463,7 @@ def ueber_uns():
 </li>""")
     body = (
         hero("Drei Partner, eine GmbH.", "Die The Gap Lab GmbH mit Sitz in Altdorf bei Nürnberg ist eine Tochter der Schubart &amp; Dulgeridis GmbH.",
-             '<a class="btn btn--go" href="/kontakt">Erstgespräch buchen</a><a class="btn" href="#firma">Firmendaten</a>')
+             '<a class="btn btn--go" href="/kontakt">Erstgespräch buchen</a><a class="btn" href="/innolab">Zu den Formaten</a>')
         + f"""
 <section class="sec sec--s" aria-labelledby="team-title">
   <div class="container">
@@ -462,18 +486,6 @@ def ueber_uns():
   </div>
 </section>
 
-<section class="sec" id="firma" aria-labelledby="firma-title">
-  <div class="container side">
-    <div class="sec__head"><h2 id="firma-title">Firmendaten.</h2></div>
-    <dl class="facts facts--wide">
-      <div><dt>Firma</dt><dd>{esc(SITE["legal_name"])}, Marke THE GAP Lab</dd></div>
-      <div><dt>Sitz</dt><dd>{esc(SITE["street"])}, {esc(SITE["zip"])} {esc(SITE["city"])}</dd></div>
-      <div><dt>Register</dt><dd>{esc(SITE["hrb"])}, {esc(SITE["court"])}, eingetragen am 23. September 2026</dd></div>
-      <div><dt>Geschäftsführung</dt><dd>Prof. Dr. Constantin Schubart</dd></div>
-      <div><dt>Muttergesellschaft</dt><dd><a href="{SITE["parent_url"]}">Schubart &amp; Dulgeridis GmbH</a></dd></div>
-    </dl>
-  </div>
-</section>
 """
         + schluss("Sprechen Sie direkt mit dem Partner Ihres Fokusfelds.")
     )
