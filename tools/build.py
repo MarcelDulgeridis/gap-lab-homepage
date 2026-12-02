@@ -323,12 +323,12 @@ def render(page):
 <meta name="twitter:title" content="{esc(page.get("og_title", title))}">
 <meta name="twitter:description" content="{esc(desc)}">
 <meta name="twitter:image" content="{og_img}">
-<meta name="theme-color" content="#0f1319">
+<meta name="theme-color" content="#0f0c18">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="preload" href="/assets/fonts/chivo-mono-latin-800.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/chivo-mono-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/outfit-latin-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/onest-latin-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/lab.build.css?v={CSS_V}">
 {extra_css}<link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt">
 <script src="/assets/lab.js?v={JS_V}"></script>

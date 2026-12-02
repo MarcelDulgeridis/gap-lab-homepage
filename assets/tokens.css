@@ -9,20 +9,23 @@
   --color-error: oklch(52% 0.19 27); --color-success: oklch(50% 0.12 150);
   --container: 1440px; --gutter: 64px; --gap-columns: 32px; --section-gap-s: 120px; --section-gap: 144px; --section-gap-l: 176px;
   --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200; --z-sticky-nav: 300; --z-modal: 400; --z-toast: 500; --z-tooltip: 600;
-  --color-paper: oklch(95.5% 0.006 250); --color-paper-2: oklch(91% 0.009 250); --color-paper-3: oklch(99.5% 0.005 250);
-  --color-ink: oklch(16% 0.014 262); --color-ink-2: oklch(29% 0.014 262); --color-muted: oklch(47% 0.016 260);
-  --color-rule: oklch(80% 0.011 250); --color-ink-rule: oklch(34% 0.014 262);
-  --color-accent: oklch(51% 0.22 264); --color-accent-2: oklch(87% 0.19 125); --color-accent-ink: oklch(99.5% 0.003 250); --color-focus: oklch(51% 0.22 264);
-  --font-display: "Chivo Mono", ui-monospace, monospace; --font-body: var(--font-display); --font-outlier: var(--font-body);
-  --radius-card: 0; --radius-pill: 999px; --rule-hair: 1px; --rule-bar: 2px;
-  --shadow-card: 0 24px 40px -24px oklch(8% 0.01 260 / 0.6);
-  --tracking-display: -0.03em; --display-weight: 800;
-  /* THE GAP Lab: Liniennetz der drei Fokusfelder (nur als kleine Quadrate neben ihren Namen) */
-  --line-s: oklch(62% 0.2 33); --line-l: oklch(60% 0.15 160); --line-f: oklch(55% 0.18 305);
-  --color-on-accent-rule: oklch(75% 0.12 264);
-  --color-on-ink-muted: oklch(76% 0.012 255);
+  /* Ultraviolet im Original-Violett, eckig statt rund; erster Bildschirm im Farbweg night, Inhalte in lavender */
+  --color-paper: oklch(95.5% 0.018 300); --color-paper-2: oklch(92% 0.03 300); --color-paper-3: oklch(98.5% 0.008 300);
+  --color-ink: oklch(18% 0.02 300); --color-ink-2: oklch(29% 0.03 300); --color-muted: oklch(45% 0.05 300);
+  --color-rule: oklch(84% 0.04 300); --color-rule-2: oklch(68% 0.08 295);
+  --color-accent: oklch(50% 0.25 290); --color-accent-deep: oklch(43% 0.22 290); --color-accent-soft: oklch(86% 0.08 295);
+  --color-accent-ink: oklch(97.5% 0.01 300); --color-focus: oklch(50% 0.25 290);
+  --color-night: oklch(14% 0.02 290); --color-night-2: oklch(18.5% 0.028 290); --color-night-rule: oklch(29% 0.04 290);
+  --color-on-night: oklch(93% 0.035 300); --color-on-night-muted: oklch(77% 0.05 300);
+  --color-accent-night: oklch(75% 0.15 295); --color-accent-fill-night: oklch(56% 0.25 290); --color-focus-night: oklch(72% 0.17 292);
+  --color-on-accent-rule: oklch(72% 0.14 292);
+  --font-display: "Outfit", ui-sans-serif, system-ui, sans-serif; --font-body: "Onest", ui-sans-serif, system-ui, sans-serif;
+  --font-outlier: var(--font-display);
+  --radius-card: 0; --radius-pill: 0; --rule-hair: 1px; --rule-ctl: 1.5px;
+  --shadow-card: 0 1px 2px oklch(19% 0.025 165 / 0.06);
+  --tracking-display: -0.03em; --display-weight: 500;
 }
 
-@font-face { font-family: "Chivo Mono"; font-style: normal; font-weight: 400; font-display: swap; src: url("/assets/fonts/chivo-mono-latin-400.woff2") format("woff2"); }
-@font-face { font-family: "Chivo Mono"; font-style: normal; font-weight: 500; font-display: swap; src: url("/assets/fonts/chivo-mono-latin-500.woff2") format("woff2"); }
-@font-face { font-family: "Chivo Mono"; font-style: normal; font-weight: 800; font-display: swap; src: url("/assets/fonts/chivo-mono-latin-800.woff2") format("woff2"); }
+@font-face { font-family: "Outfit"; font-style: normal; font-weight: 300; font-display: swap; src: url("/assets/fonts/outfit-latin-300.woff2") format("woff2"); }
+@font-face { font-family: "Outfit"; font-style: normal; font-weight: 500; font-display: swap; src: url("/assets/fonts/outfit-latin-500.woff2") format("woff2"); }
+@font-face { font-family: "Onest"; font-style: normal; font-weight: 400; font-display: swap; src: url("/assets/fonts/onest-latin-400.woff2") format("woff2"); }

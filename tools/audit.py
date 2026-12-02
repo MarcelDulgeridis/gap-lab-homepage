@@ -136,13 +136,14 @@ def contrast(a, b):
     la, lb = sorted((lum_oklch(TOK[a]), lum_oklch(TOK[b])), reverse=True)
     return (la + 0.05) / (lb + 0.05)
 
-# Wayfind-Paare, wie sie auf der Seite vorkommen (Text 4.5:1, große Ziffern 3:1)
+# Farbpaare, wie sie auf der Seite vorkommen (Text 4.5:1)
 for fg, bg, need in [
     ("color-ink", "color-paper", 4.5), ("color-ink-2", "color-paper", 4.5), ("color-muted", "color-paper", 4.5),
-    ("color-muted", "color-paper-2", 4.5), ("color-ink", "color-paper-3", 4.5), ("color-accent", "color-paper", 4.5),
-    ("color-accent-ink", "color-accent", 4.5), ("color-paper", "color-ink", 4.5), ("color-on-ink-muted", "color-ink", 4.5),
-    ("color-on-ink-muted", "color-ink-2", 4.5), ("color-accent-2", "color-ink", 4.5), ("color-accent-2", "color-ink-2", 4.5),
-    ("color-paper", "color-ink-2", 4.5),
+    ("color-muted", "color-paper-2", 4.5), ("color-ink-2", "color-paper-2", 4.5), ("color-accent", "color-paper", 4.5),
+    ("color-accent-ink", "color-accent", 4.5), ("color-accent-ink", "color-accent-deep", 4.5), ("color-accent-deep", "color-accent-ink", 4.5),
+    ("color-on-night", "color-night", 4.5), ("color-on-night-muted", "color-night", 4.5), ("color-on-night-muted", "color-night-2", 4.5),
+    ("color-accent-night", "color-night", 4.5), ("color-accent-night", "color-night-2", 4.5), ("color-ink", "color-accent-soft", 4.5),
+    ("color-accent-ink", "color-accent-fill-night", 4.5), ("color-focus-night", "color-night", 3), ("color-focus", "color-paper", 3),
 ]:
     c = contrast(fg, bg)
     if c < need: errors.append(f"Kontrast {fg} auf {bg}: {c:.2f} < {need}")

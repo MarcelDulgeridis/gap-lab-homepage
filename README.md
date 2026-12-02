@@ -20,23 +20,24 @@ assets/                site.css, site.js, Schriften (lokal, kein Google-Fonts-Ab
 vercel.json            Clean URLs, Security-Header (CSP, HSTS …), Caching
 ```
 
-## Fassung 3 (Dezember 2026): Wayfind
+## Fassung 3 (Dezember 2026): Ultraviolet, eckig
 
 Neubau, maximal reduziert: Start, Formate (/innolab), Fokusfelder, Über uns, Kontakt, KI-Readiness Check, Impressum,
-Datenschutz, 404 sowie die englische Fassung. Gestaltung nach dem Hallmark-Skill, Theme **Wayfind** (helles kühles Grau,
-fast schwarze Tinte, Chivo Mono durchgehend, eckige 2-px-Rahmen, Cobalt für die Hauptaktion, Limette für Zahlen auf Tinte,
-drei Fokusfelder als Linien mit eigener Farbe). Signatur: die fünf Formate als Abfahrtstafel.
+Datenschutz, 404 sowie die englische Fassung. Gestaltung nach dem Hallmark-Skill, Theme **Ultraviolet** auf Wunsch angepasst:
+Original-Violett, aber durchgehend eckig (keine Pillen, keine runden Boxen); erster Bildschirm dunkel (Farbweg night),
+Inhalte darunter auf hellem Lavendel, ein violettes Farbfeld für den KI-Check. Überschriften, Navigation und Schaltflächen
+in Outfit und kleingeschrieben, Fließtext in Onest, Ziffern in Outfit 300. Signatur: die fünf Formate als Tafel.
 
 * Seiten: `tools/lab_pages.py` (alle Texte, Tafel, Liniennetz, Formatwahl, Preise, Fragen). Formatdaten und Preise
   kommen weiter aus `tools/pages_innolab.py`, Firmen- und Personendaten aus `tools/siteinfo.py`.
 * Kopf (Masthead mit DE | EN), Fuß (Briefschluss) und Seitengerüst: `tools/build.py`.
 * Gestaltung: `assets/lab.css` (Hallmark-Stempel in den ersten Zeilen) mit `assets/tokens.css` und `assets/base.css`;
   ausgeliefert wird die beim Build zusammengeführte `assets/lab.build.css`. Skript: `assets/lab.js` (Menü, Formatwahl).
-* Schrift: Chivo Mono 400/500/800, lokal unter `assets/fonts/` (SIL Open Font License).
+* Schriften: Outfit 300/500 und Onest 400, lokal unter `assets/fonts/` (SIL Open Font License).
 * KI-Readiness Check: Markup und Skript wie bisher (`tools/pages_ki.py`, `assets/ki-readiness.*`), Farben und Schrift
   über die Wayfind-Tokens (Abschnitt am Ende von `lab.css`).
 * Weggefallene Adressen leiten per 301 weiter (`vercel.json`): /leistungen, /faq, /glossar, /fokusfelder/*, /en/services usw.
-* Social-Bilder: `python3 tools/make_og_v3.py` (deutsch und englisch, Wayfind-Look).
+* Social-Bilder: `python3 tools/make_og_v3.py` (deutsch und englisch, im Look der Seite).
 * Notizen zum Neubau und Hallmark-Protokoll: `.hallmark/plan.md`, `.hallmark/log.json` (nicht im Deployment).
 * Die Module `pages_core.py`, `pages_fokus.py`, `pages_glossar.py`, `v2*.py`, `visuals.py` stammen aus Fassung 2 und werden
   nicht mehr gebaut (`pages_legal.py` liefert weiter Impressum und Datenschutz).

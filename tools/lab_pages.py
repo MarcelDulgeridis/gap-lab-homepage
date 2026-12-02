@@ -448,7 +448,7 @@ def ueber_uns():
 </section>
 
 <section class="sec" id="firma" aria-labelledby="firma-title">
-  <div class="container">
+  <div class="container side">
     <div class="sec__head"><h2 id="firma-title">Firmendaten.</h2></div>
     <dl class="facts facts--wide">
       <div><dt>Firma</dt><dd>{esc(SITE["legal_name"])}, Marke THE GAP Lab</dd></div>
@@ -497,7 +497,7 @@ def kontakt():
 </section>
 
 <section class="board" aria-labelledby="direkt-title">
-  <div class="container">
+  <div class="container side">
     <div class="board__head"><h2 id="direkt-title">Direkt erreichbar.</h2></div>
     <dl class="facts facts--ink">
       <div><dt>E-Mail</dt><dd>{MAIL_A}</dd></div>

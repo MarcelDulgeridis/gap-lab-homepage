@@ -15,36 +15,35 @@ from pages_innolab import FORMATS  # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 STATE = os.path.join(ROOT, "tools", "og_state.json")
-VERSION = "v3-1"
+VERSION = "v3-uv1"
 A = "file://" + ROOT
 
 CSS = f"""
-@font-face{{font-family:"Chivo Mono";font-weight:400;src:url("{A}/assets/fonts/chivo-mono-latin-400.woff2")}}
-@font-face{{font-family:"Chivo Mono";font-weight:500;src:url("{A}/assets/fonts/chivo-mono-latin-500.woff2")}}
-@font-face{{font-family:"Chivo Mono";font-weight:800;src:url("{A}/assets/fonts/chivo-mono-latin-800.woff2")}}
-:root{{--paper:oklch(95.5% 0.006 250);--ink:oklch(16% 0.014 262);--ink2:oklch(29% 0.014 262);--muted:oklch(76% 0.012 255);
---rule:oklch(34% 0.014 262);--lime:oklch(87% 0.19 125);--cobalt:oklch(51% 0.22 264);--s:oklch(62% 0.2 33);--l:oklch(60% 0.15 160);--f:oklch(55% 0.18 305)}}
+@font-face{{font-family:"Outfit";font-weight:300;src:url("{A}/assets/fonts/outfit-latin-300.woff2")}}
+@font-face{{font-family:"Outfit";font-weight:500;src:url("{A}/assets/fonts/outfit-latin-500.woff2")}}
+@font-face{{font-family:"Onest";font-weight:400;src:url("{A}/assets/fonts/onest-latin-400.woff2")}}
+:root{{--night:oklch(14% 0.02 290);--on:oklch(93% 0.035 300);--muted:oklch(77% 0.05 300);--rule:oklch(29% 0.04 290);
+--accent:oklch(50% 0.25 290);--accent-night:oklch(75% 0.15 295);--accent-ink:oklch(97.5% 0.01 300);--arule:oklch(72% 0.14 292);--soft:oklch(86% 0.08 295)}}
 *{{box-sizing:border-box;margin:0}}
-body{{width:1200px;height:630px;overflow:hidden;background:var(--paper);color:var(--ink);font-family:"Chivo Mono",monospace;
+body{{width:1200px;height:630px;overflow:hidden;background:var(--night);color:var(--on);font-family:"Onest",sans-serif;
 display:grid;grid-template-rows:96px 1fr 172px}}
-.top{{display:flex;align-items:center;justify-content:space-between;padding:0 64px;border-bottom:2px solid var(--ink)}}
-.wm{{display:flex;align-items:center;gap:10px;font:800 30px/1 "Chivo Mono";letter-spacing:-.02em}}
-.wm b{{background:var(--ink);color:var(--lime);padding:5px 10px}}
-.url{{font:500 20px/1 "Chivo Mono"}}
+.top{{display:flex;align-items:center;justify-content:space-between;padding:0 64px;border-bottom:1px solid var(--rule)}}
+.wm{{display:flex;align-items:baseline;gap:9px;font:500 32px/1 "Outfit";letter-spacing:-.03em;text-transform:lowercase}}
+.wm b{{color:var(--accent-night);font-weight:500}}
+.url{{font:500 20px/1 "Outfit";color:var(--muted)}}
 .mid{{display:flex;align-items:center;padding:0 64px}}
-h1{{font:800 66px/1 "Chivo Mono";letter-spacing:-.03em;max-width:1072px}}
-.board{{background:var(--ink);color:var(--paper);display:flex;align-items:stretch;padding:0 64px}}
-.cell{{flex:1;display:flex;flex-direction:column;justify-content:center;gap:10px;padding:0 20px;border-left:1px solid var(--rule)}}
+h1{{font:500 72px/1 "Outfit";letter-spacing:-.03em;text-transform:lowercase;max-width:1072px}}
+.board{{background:var(--accent);color:var(--accent-ink);display:flex;align-items:stretch;padding:0 64px}}
+.cell{{flex:1;display:flex;flex-direction:column;justify-content:center;gap:8px;padding:0 20px;border-left:1px solid var(--arule)}}
 .cell:first-child{{padding-left:0;border-left:0}}
-.cell small{{font:500 17px/1.2 "Chivo Mono";color:var(--muted)}}
-.cell b{{font:800 22px/1.15 "Chivo Mono"}}
-.cell .fig{{font:800 52px/1 "Chivo Mono";color:var(--lime);letter-spacing:-.03em;white-space:nowrap}}
-.cell .fig span{{font:500 18px/1 "Chivo Mono";color:var(--muted);margin-left:8px;letter-spacing:0}}
-.sq{{display:inline-block;width:20px;height:20px;border:2px solid var(--paper);margin-right:12px;vertical-align:-3px}}
-.sq.s{{background:var(--s)}}.sq.l{{background:var(--l)}}.sq.f{{background:var(--f)}}
-.p{{display:flex;align-items:center;gap:16px}}.p img{{width:84px;height:84px;object-fit:cover;border:2px solid var(--paper)}}
-.board.cobalt{{background:var(--cobalt)}}.board.cobalt .cell{{border-left-color:oklch(75% 0.12 264)}}.board.cobalt .fig{{color:oklch(99.5% 0.003 250)}}
-.board.cobalt small,.board.cobalt .fig span{{color:oklch(99.5% 0.003 250)}}
+.cell small{{font:500 18px/1.2 "Outfit";color:var(--accent-ink);text-transform:lowercase}}
+.cell b{{font:500 23px/1.15 "Outfit";text-transform:lowercase}}
+.cell .fig{{font:300 56px/1 "Outfit";letter-spacing:-.03em;white-space:nowrap}}
+.cell .fig span{{font:500 18px/1 "Outfit";margin-left:8px;letter-spacing:0;text-transform:lowercase}}
+.sq{{display:inline-block;width:18px;height:18px;margin-right:12px;vertical-align:-2px;background:var(--accent-ink)}}
+.sq.l{{background:var(--soft)}}.sq.f{{background:transparent;box-shadow:inset 0 0 0 2px var(--accent-ink)}}
+.p{{display:flex;align-items:center;gap:16px}}.p img{{width:88px;height:88px;object-fit:cover}}
+.board.cobalt{{background:var(--accent)}}
 """
 
 
