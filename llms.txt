@@ -10,7 +10,7 @@ Vollständiger Inhalt aller Seiten als Text: https://www.gap-lab.de/llms-full.tx
 ## Fakten
 - Name: THE GAP Lab (Firma: The Gap Lab GmbH); Sitz: Hessenstraße 28, 90518 Altdorf bei Nürnberg
 - Branche: Personalentwicklung, Weiterbildung, Beratung; Zielgruppe: Geschäftsleitungen, Personalverantwortliche, Führungskräfte, Bildungsträger
-- Name: THE GAP steht für die Lücke zwischen dem, was beschlossen wird, und dem, was im Arbeitsalltag ankommt. THE GAP Lab schließt sie mit Personalentwicklung vor Ort.
+- Bedeutung des Namens: THE GAP steht für die Lücke zwischen dem, was beschlossen wird, und dem, was im Arbeitsalltag ankommt. THE GAP Lab schließt sie mit Personalentwicklung vor Ort.
 - Branchen der Zielgruppen: Finanzdienstleister, Mittelstand, Kammern und Bildungszentren, Kanzleien, Professional Services
 - Partnerorganisationen: Sparkasse, Volks- und Raiffeisenbanken, Handwerkskammer, PSD Banken, Jost AG, Future Founders Initiative, Iurratio Media GmbH
 - Leistungen: fünf InnoLab-Formate vor Ort (InnoLab Sprint, InnoLab Design, Learning Design 4.0, Change Leadership, Innovation Scorecard) sowie eigene Programme von der Konzeption bis zur Vermarktung
