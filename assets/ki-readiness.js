@@ -220,7 +220,7 @@
       });
     }
     function teamInviteText() {
-      return "Ich habe für unser Team einen anonymen KI-Readiness-Check angelegt (3 Minuten, ohne Login). Ab 5 Antworten sehen wir gemeinsam, wo wir stehen:";
+      return "Ich habe für unser Team einen anonymen KI-Readiness-Check angelegt (3 Minuten, ohne Anmeldung). Ab 5 Antworten sehen wir gemeinsam, wo wir stehen:";
     }
     function shareTeam() {
       var url = teamUrl(teamCode());

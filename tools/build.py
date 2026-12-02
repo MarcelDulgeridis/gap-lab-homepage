@@ -508,6 +508,10 @@ def llms_full(pages):
         # Bedienelemente (Schalter, Regler, Reiter) sind kein Inhalt: für KI-Textfassung entfernen
         body = re.sub(r"<(button|output|label)\b[^>]*>.*?</\1>", "", body, flags=re.S)
         body = re.sub(r"<input\b[^>]*>", "", body)
+        # Grafiken mit Beschreibung (aria-label) als Satz statt loser Beschriftungen
+        body = re.sub(r'<figure\b[^>]*aria-label="([^"]+)"[^>]*>.*?</figure>', r"<p>\1</p>", body, flags=re.S)
+        # Einfache Listen: Einträge mit Semikolon trennen, damit die Grenzen erkennbar bleiben
+        body = re.sub(r"<li>([^<]{1,160})</li>\s*(?=<li>[^<]{1,160}</li>)", r"<li>\1;</li>", body)
         # Überschriften als eigene Markdown-Zeilen, damit die Gliederung erhalten bleibt
         body = re.sub(r"<h([2-4])\b[^>]*>(.*?)</h\1>", lambda m: "¶" + "#" * (int(m.group(1)) + 1) + " " + m.group(2) + "¶", body, flags=re.S)
         body = re.sub(r"</t[hd]>\s*(?=<t[hd]\b)", " | ", body)  # Tabellenzellen: eine Zeile je Tabellenzeile

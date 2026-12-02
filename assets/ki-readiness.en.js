@@ -54,9 +54,9 @@
     var OFFERS = {
       essential: { eyebrow: "Next sensible step", name: "Essential management baseline",
         reason: "Your foundation is solid. A structured management baseline with a 90-day path makes progress measurable before you scale." },
-      professional: { eyebrow: "Mehrere Perspektiven empfohlen", name: "THE GAP Professional",
+      professional: { eyebrow: "Multiple perspectives recommended", name: "THE GAP Professional",
         reason: "Your result hinges on how your team really thinks. Professional measures management and employee perspectives separately and anonymously, and reveals the real gap." },
-      executive: { eyebrow: "Expertenvalidierung empfohlen", name: "Executive Review",
+      executive: { eyebrow: "Expert validation recommended", name: "Executive Review",
         reason: "The signal is clear. Before investing further in AI, the starting position, priorities and risks should be validated together." },
       diagnostic: { eyebrow: "Root-cause analysis recommended", name: "Dual Perspective Diagnostic",
         reason: "The signal is critical. Causes, differences in perspective, risks and economic exposure should be examined rigorously, not estimated." }
@@ -220,7 +220,7 @@
       });
     }
     function teamInviteText() {
-      return "I have set up an anonymous AI Readiness Check for our team (3 minutes, no login). Once there are 5 responses, we can see together where we stand:";
+      return "I have set up an anonymous AI Readiness Check for our team (3 minutes, no sign-up). Once there are 5 responses, we can see together where we stand:";
     }
     function shareTeam() {
       var url = teamUrl(teamCode());

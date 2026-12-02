@@ -8,11 +8,11 @@ Stand: 2026-12-02. Quelle: https://www.gap-lab.de
 URL: https://www.gap-lab.de/
 
 Wir schließen die Lücke zwischen Beschluss und Alltag. Personalentwicklung in fünf Workshop-Formaten: bei Ihnen vor Ort, an Ihrer echten Aufgabe, zum Festpreis. Erstgespräch buchen
-Beschlossen THE GAP Lab Gelebt
+Zwischen dem, was beschlossen wird, und dem, was im Arbeitsalltag gelebt wird, liegt eine Lücke. THE GAP Lab schließt sie.
 ### Branchen.
-Finanzdienstleister Mittelstand Kammern und Bildungszentren Kanzleien Professional Services
+Finanzdienstleister; Mittelstand; Kammern und Bildungszentren; Kanzleien; Professional Services
 ### Partner.
-Sparkasse Volks- und Raiffeisenbanken Handwerkskammer PSD Banken Jost AG Future Founders Initiative Iurratio Media GmbH
+Sparkasse; Volks- und Raiffeisenbanken; Handwerkskammer; PSD Banken; Jost AG; Future Founders Initiative; Iurratio Media GmbH
 ### Die fünf Formate.
 Abläufe und Preise
 Ausgangslage | Format | Vor Ort | Ergebnis
@@ -24,11 +24,11 @@ Innovation bleibt unbelegt. | Innovation Scorecard | 2 Tage | Scorecard und Ents
 ### Die Themen, die wir abdecken.
 Mögliche Inhalte für Ihr Format oder Ihr eigenes Programm.
 #### Strategie, Vertrieb & Innovation
-Strategie und Zielbild Vertrieb und Verhandlung Innovation und Change Rhetorik und Moderation
+Strategie und Zielbild; Vertrieb und Verhandlung; Innovation und Change; Rhetorik und Moderation
 #### Leadership & Organisation
-Rollen und Entscheidungswege Führungskultur Führungsgespräche Veränderung führen
+Rollen und Entscheidungswege; Führungskultur; Führungsgespräche; Veränderung führen
 #### Finance & Transformation
-Finance für Nicht-Finanzer Kennzahlen, die steuern Business Cases, die tragen Transformation wirtschaftlich planen
+Finance für Nicht-Finanzer; Kennzahlen, die steuern; Business Cases, die tragen; Transformation wirtschaftlich planen
 ### Aus Hochschule und Praxis.
 Weiterbildung wirkt erst, wenn sie im Alltag weiterläuft.
 Zwei Professoren für Betriebswirtschaftslehre Lehre an der IU Internationalen Hochschule.
@@ -195,7 +195,7 @@ Kostenloser KI-Readiness-Check: acht Signale in drei Minuten, Management- und Mi
 So funktioniert der Check: 
 Das Ergebnis berechnet der Browser; die Antworten verlassen das Gerät nicht. Die vollständige Auswertung mit 90-Tage-Plan ist kostenlos und wird mit der E-Mail-Adresse direkt auf der Seite freigeschaltet.
 Frage: Für wen ist der Check gedacht? Antwort: Für Geschäftsführung, Partner, Transformation Office, HR und IT in Kanzleien, bei Professional-Services- und Finanzdienstleistern sowie im Mittelstand, also überall dort, wo KI mehr sein soll als ein Tooltest.
-Frage: Was passiert mit meinen Antworten? Antwort: Ihre Antworten bleiben in Ihrem Browser. Nur wenn Sie die vollständige Auswertung freischalten, speichern wir E-Mail-Adresse, Organisation, gegebenenfalls Ihre Rolle, Ihre Antwortwerte und das Ergebnis, um Ihnen eine Einordnung anzubieten. Kein Newsletter, Widerruf jederzeit. Laden Sie eine Kollegin oder einen Kollegen zum Vergleich ein, enthält der Link nur Ihre acht Antwortwerte, keinen Namen und keine E-Mail-Adresse. Beim Teambild werden nur die acht Antwortwerte gespeichert, ohne Namen und E-Mail, in der EU. Sichtbar ist nur der Durchschnitt ab 5 Antworten; nach 90 Tagen wird alles automatisch gelöscht.
+Frage: Was passiert mit meinen Antworten? Antwort: Ihre Antworten bleiben in Ihrem Browser. Nur wenn Sie die vollständige Auswertung freischalten, speichern wir E-Mail-Adresse, Organisation, gegebenenfalls Ihre Rolle, Ihre Antwortwerte und das Ergebnis, um Ihnen eine Einordnung anzubieten. Kein Newsletter, Widerruf jederzeit. Laden Sie eine Kollegin oder einen Kollegen zum Vergleich ein, enthält der Link nur Ihre acht Antwortwerte, keinen Namen und keine E-Mail-Adresse. Beim Teambild werden nur die acht Antwortwerte gespeichert, ohne Namen und E-Mail, in der EU. Sichtbar ist nur der Durchschnitt ab 5 Antworten; nach 90 Tagen werden die Teambild-Daten automatisch gelöscht.
 Frage: Wie belastbar ist das Ergebnis? Antwort: Es ist eine ehrliche Selbsteinschätzung aus einer Perspektive und damit ein Orientierungssignal, keine Zertifizierung. Wie groß der Gap wirklich ist, zeigt erst die echte Befragung von Führung und Mitarbeitenden im vollständigen THE GAP Transformation Intelligence System.
 Frage: Was kostet der Check? Antwort: Nichts. Der Check und die vollständige Auswertung sind kostenlos. Weiterführende Leistungen besprechen wir nur, wenn Sie das möchten.
 
