@@ -521,3 +521,23 @@ main .kic :is(.dark, .gap-demo, .get-card.full, .final-card, .panel, .prio > div
 main .kic :is(.panel, .teamx) .opt input:focus-visible + label { outline-color: var(--color-focus-night); }
 main .kic .field input:focus, main .kic .field select:focus { box-shadow: none; }
 main .kic .field input:focus-visible, main .kic .field select:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+
+/* Startseite: Branchen und Partner, dunkel, mittig geteilt */
+.duo { background: var(--color-night-2); color: var(--color-on-night); border-block: var(--rule-hair) solid var(--color-night-rule); padding-block: var(--space-2xl); }
+.duo__grid { display: grid; grid-template-columns: 1fr 1fr; }
+.duo__half { padding-inline-end: var(--space-xl); }
+.duo__half + .duo__half { padding-inline: var(--space-xl) 0; border-left: var(--rule-hair) solid var(--color-night-rule); }
+.duo h2 { margin: 0 0 var(--space-md); color: var(--color-on-night-muted); font: 500 var(--text-md)/1.2 var(--font-display); letter-spacing: 0; }
+.duo__list { display: flex; flex-wrap: wrap; gap: var(--space-xs) var(--space-lg); margin: 0; padding: 0; list-style: none; }
+.duo__list li { display: inline-flex; align-items: flex-start; gap: var(--space-xs); color: var(--color-on-night); font: 300 var(--text-lg)/1.3 var(--font-display); }
+.duo__list li::before { content: ""; flex: none; width: 6px; height: 6px; margin-top: .55em; background: var(--color-accent-night); }
+.duo__list a { color: inherit; text-decoration: none; }
+.duo__list a:hover { color: var(--color-accent-night); text-decoration: underline; text-underline-offset: .2em; }
+.duo__list a:focus-visible { outline: 2px solid var(--color-focus-night); outline-offset: var(--space-3xs); }
+.duo__list .is-platzhalter { color: var(--color-on-night-muted); }
+.hero + .duo + .board { border-top: 0; }
+@media (max-width: 48rem) {
+  .duo__grid { grid-template-columns: 1fr; }
+  .duo__half { padding-inline-end: 0; }
+  .duo__half + .duo__half { margin-top: var(--space-lg); padding: var(--space-lg) 0 0; border-left: 0; border-top: var(--rule-hair) solid var(--color-night-rule); }
+}

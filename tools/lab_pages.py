@@ -1,7 +1,7 @@
 """THE GAP Lab, Fassung 3 (Dezember 2026): reduzierte Seiten im Wayfind-Look.
 Alle Fakten stammen aus siteinfo.py (Register, Partner) und pages_innolab.py (Formate, Preise, Stand September 2026).
 Nichts erfinden: keine Kundenlogos, Zitate oder Kennzahlen, die nicht belegt sind. Preise nur auf /innolab."""
-from siteinfo import SITE, PARTNERS
+from siteinfo import SITE, PARTNERS, BRANCHEN, PARTNER_ORGS
 from helpers import esc, url_of
 from pages_innolab import FORMATS, BUNDLES, eur, schema_nodes as innolab_schema
 from schema_nodes import person_node
@@ -46,7 +46,7 @@ def tafel(link_prefix="/innolab#", gruppe=False, art=False):
             f'<td class="tafel__ziel">{esc(ziel)}</td>'
             "</tr>"
         )
-    cap = "Die fünf InnoLab-Formate: Ausgangslage, Format, Tage vor Ort, " + ("Gruppe und Ergebnis" if gruppe else "Ergebnis")
+    cap = "Die fünf InnoLab-Formate: Ausgangslage, Format, Tage vor Ort, Gruppe und Ergebnis" if gruppe else "Die fünf InnoLab-Formate im Überblick"
     return (f'<table class="tafel"><caption class="visually-hidden">{cap}</caption>'
             '<thead><tr><th scope="col">Ausgangslage</th><th scope="col">Format</th><th scope="col">Vor Ort</th>'
             + ('<th scope="col">Gruppe</th>' if gruppe else "") + '<th scope="col">Ergebnis</th></tr></thead><tbody>'
@@ -96,6 +96,23 @@ def halte():
 
 
 # ------------------------------------------------------------------ Startseite
+def branchen_partner():
+    """Kleine dunkle Sektion unter dem Hero: links Branchen, rechts Partnerorganisationen, mittig geteilt."""
+    links = "".join(f"<li>{esc(b)}</li>" for b in BRANCHEN)
+    if PARTNER_ORGS:
+        rechts = "".join(f'<li><a href="{esc(u)}">{esc(n)}</a></li>' if u else f"<li>{esc(n)}</li>" for n, u in PARTNER_ORGS)
+    else:
+        rechts = '<li class="is-platzhalter">Partner folgt</li>' * 3  # PLATZHALTER, siehe siteinfo.PARTNER_ORGS
+    return f"""
+<section class="duo" aria-label="Branchen und Partner">
+  <div class="container duo__grid">
+    <div class="duo__half"><h2>Branchen.</h2><ul class="duo__list">{links}</ul></div>
+    <div class="duo__half"><h2>Partner.</h2><ul class="duo__list">{rechts}</ul></div>
+  </div>
+</section>
+"""
+
+
 def home():
     body = f"""
 <section class="hero" aria-labelledby="hero-title">
@@ -109,7 +126,7 @@ def home():
     </div>
   </div>
 </section>
-
+{branchen_partner()}
 <section class="board" id="formate" aria-labelledby="formate-title">
   <div class="container">
     <div class="board__head">

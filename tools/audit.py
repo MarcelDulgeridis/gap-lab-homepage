@@ -67,6 +67,7 @@ for f in sorted(files):
         try: json.loads(m.group(1))
         except Exception as e: errors.append(f"{rel}: JSON-LD ungültig {e}")
     if p.styleattr: errors.append(f"{rel}: {p.styleattr} style-Attribute (CSP)")
+    if "is-platzhalter" in txt: errors.append(f"{rel}: Platzhalter auf der Seite (Partnerorganisationen in siteinfo.PARTNER_ORGS fehlen)")
     if p.inline_scripts: errors.append(f"{rel}: Inline-Skript (CSP)")
     for img in p.imgs:
         if "alt" not in img: errors.append(f"{rel}: img ohne alt")

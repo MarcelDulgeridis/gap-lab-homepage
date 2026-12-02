@@ -57,6 +57,13 @@ SITE = {
     ],
 }
 
+# Startseite, Sektion „Branchen und Partner“.
+# Branchen: nur Zielgruppen, die bereits auf der Website stehen (KI-Check-FAQ, InnoLab-Formate).
+BRANCHEN = ["Mittelstand", "Kanzleien", "Professional Services", "Finanzdienstleister", "Bildungszentren und Kammern"]
+# Partnerorganisationen als (Name, URL oder None). Nur belegte, freigegebene Partnerschaften eintragen.
+# Solange die Liste leer ist, zeigt die Startseite Platzhalter und tools/audit.py meldet einen Fehler.
+PARTNER_ORGS = []
+
 PARTNERS = {
     "constantin-schubart": {
         "name": "Prof. Dr. Constantin Schubart",

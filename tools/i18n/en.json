@@ -1753,7 +1753,7 @@
  "Personalentwicklung vor Ort: fünf Workshop-Formate an Ihrer echten Aufgabe, mit festem Ergebnis und Festpreis. Kostenloses Erstgespräch in 20 bis 30 Minuten.": "On-site people development: five workshop formats on your real task, with a set outcome and a fixed price. Free initial consultation, 20 to 30 minutes.",
  "THE GAP Lab: Personalentwicklung, die im Alltag ankommt. Fünf Formate vor Ort, zum Festpreis.": "THE GAP Lab: people development that takes hold in everyday work. Five on-site formats at a fixed price.",
  "Personalentwicklung, die im Alltag ankommt.": "People development that takes hold in everyday work.",
- "Fünf Workshop-Formate bei Ihnen vor Ort: an Ihrer echten Aufgabe, zum Festpreis.": "Five workshop formats at your premises, built around your real task, at a fixed price.",
+ "Fünf Workshop-Formate bei Ihnen vor Ort: an Ihrer echten Aufgabe, zum Festpreis.": "Five on-site workshop formats, built around your real task, at a fixed price.",
  "Was uns unterscheidet.": "What sets us apart.",
  "Weiterbildung wirkt erst, wenn sie im Alltag weiterläuft. Darauf ist jedes Format gebaut.": "Training only works once it carries on in everyday work. Every format is built for that.",
  "An Ihrer echten Aufgabe": "On your real task",
@@ -1974,5 +1974,17 @@
  "<g0>Ohne Namen und E-Mail</g0><g1>Sichtbar nur als Durchschnitt ab 5 Antworten</g1><g2>Daten in der EU</g2><g3>Automatisch gelöscht nach 90 Tagen</g3>": "<g0>No name or email</g0><g1>Visible only as an average, once there are 5 responses</g1><g2>Data stored in the EU</g2><g3>Automatically deleted after 90 days</g3>",
  "Auf der Seite <g0>KI-Readiness-Check</g0> bewerten Sie acht Aussagen. Das Ergebnis berechnet Ihr Browser selbst; die Antworten verlassen dabei Ihr Gerät nicht.": "On the <g0>AI Readiness Check</g0> page, you rate eight statements. Your browser calculates the result itself; your answers do not leave your device.",
  "js:“ (": "” (",
- "Kostenloser KI-Readiness-Check: acht Signale in drei Minuten, Management- und Mitarbeitendensicht, Ihr KI-Gap. Ohne Anmeldung, mit Sofortergebnis.": "Free AI Readiness Check: eight signals in three minutes, management and employee perspectives, your AI gap. No login, instant result."
+ "Kostenloser KI-Readiness-Check: acht Signale in drei Minuten, Management- und Mitarbeitendensicht, Ihr KI-Gap. Ohne Anmeldung, mit Sofortergebnis.": "Free AI Readiness Check: eight signals in three minutes, management and employee perspectives, your AI gap. No login, instant result.",
+ "Branchen und Partner": "Industries and partners",
+ "Für wen wir arbeiten.": "Who we work for.",
+ "Mittelstand": "Mid-sized companies",
+ "Kanzleien": "Law and tax firms",
+ "Professional Services": "Professional services",
+ "Finanzdienstleister": "Financial services",
+ "Bildungszentren und Kammern": "Training centres and chambers",
+ "Unsere Partner.": "Our partners.",
+ "Partner folgt": "Partner to follow",
+ "Branchen.": "Industries.",
+ "Partner.": "Partners.",
+ "Die fünf InnoLab-Formate im Überblick": "The five InnoLab formats at a glance"
 }
