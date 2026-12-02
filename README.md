@@ -20,16 +20,26 @@ assets/                site.css, site.js, Schriften (lokal, kein Google-Fonts-Ab
 vercel.json            Clean URLs, Security-Header (CSP, HSTS …), Caching
 ```
 
-## Redesign v2 (live seit 10. November 2026)
+## Fassung 3 (Dezember 2026): Wayfind
 
-Das Redesign ist Standard: `python3 tools/build.py` erzeugt alle Seiten im neuen Design.
-Gestaltung: `assets/v2.css`, `assets/v2.js`, `tools/v2.py` (Icons, Seitenkopf-Visuals, schwebende Leiste) und
-`tools/v2_home.py` (Startseite: Brücken-Hero, Leitung mit Lecks, Stufen-Etagen, Fokus-Perspektiven, InnoLab vorher/nachher
-und Zeitraster, KI-Cockpit, Zeitleiste, Begriffs-Explorer). Alle Inhalte stammen aus den bestehenden Modulen, Preise nur auf /innolab.
+Neubau, maximal reduziert: Start, Formate (/innolab), Fokusfelder, Über uns, Kontakt, KI-Readiness Check, Impressum,
+Datenschutz, 404 sowie die englische Fassung. Gestaltung nach dem Hallmark-Skill, Theme **Wayfind** (helles kühles Grau,
+fast schwarze Tinte, Chivo Mono durchgehend, eckige 2-px-Rahmen, Cobalt für die Hauptaktion, Limette für Zahlen auf Tinte,
+drei Fokusfelder als Linien mit eigener Farbe). Signatur: die fünf Formate als Abfahrtstafel.
 
-* `python3 tools/build.py --preview` erzeugt zusätzlich eine Vorschau unter `preview/` (`noindex`), z. B. für neue Entwürfe.
-* `python3 tools/build.py --legacy` erzeugt das alte Design (nur zum Vergleich, nicht deployen).
-* `python3 tools/make_og_v2.py` erzeugt die Social-Bilder (1200x630) im neuen Design, plattformunabhängig (Node + Playwright). Texte aus `tools/seo_meta.py`; die og:image-URLs tragen einen Versionsparameter, damit LinkedIn & Co. neue Bilder laden.
+* Seiten: `tools/lab_pages.py` (alle Texte, Tafel, Liniennetz, Formatwahl, Preise, Fragen). Formatdaten und Preise
+  kommen weiter aus `tools/pages_innolab.py`, Firmen- und Personendaten aus `tools/siteinfo.py`.
+* Kopf (Masthead mit DE | EN), Fuß (Briefschluss) und Seitengerüst: `tools/build.py`.
+* Gestaltung: `assets/lab.css` (Hallmark-Stempel in den ersten Zeilen) mit `assets/tokens.css` und `assets/base.css`;
+  ausgeliefert wird die beim Build zusammengeführte `assets/lab.build.css`. Skript: `assets/lab.js` (Menü, Formatwahl).
+* Schrift: Chivo Mono 400/500/800, lokal unter `assets/fonts/` (SIL Open Font License).
+* KI-Readiness Check: Markup und Skript wie bisher (`tools/pages_ki.py`, `assets/ki-readiness.*`), Farben und Schrift
+  über die Wayfind-Tokens (Abschnitt am Ende von `lab.css`).
+* Weggefallene Adressen leiten per 301 weiter (`vercel.json`): /leistungen, /faq, /glossar, /fokusfelder/*, /en/services usw.
+* Social-Bilder: `python3 tools/make_og_v3.py` (deutsch und englisch, Wayfind-Look).
+* Notizen zum Neubau und Hallmark-Protokoll: `.hallmark/plan.md`, `.hallmark/log.json` (nicht im Deployment).
+* Die Module `pages_core.py`, `pages_fokus.py`, `pages_glossar.py`, `v2*.py`, `visuals.py` stammen aus Fassung 2 und werden
+  nicht mehr gebaut (`pages_legal.py` liefert weiter Impressum und Datenschutz).
 
 ## Englische Fassung (/en)
 
@@ -45,7 +55,7 @@ in der Kopfzeile, auf dem Handy im Menü. Die englischen Seiten entstehen beim B
 * Neue oder geänderte deutsche Texte: `python3 tools/build.py --i18n-todo` schreibt die fehlenden Einträge nach `tools/i18n/todo_en.json`
   (wird nicht eingecheckt). Übersetzen, in `en.json` eintragen, neu bauen. Der Build meldet die Zahl fehlender Übersetzungen;
   fehlende Texte bleiben bis dahin deutsch.
-* Social-Bilder: `python3 tools/make_og_v2.py` erzeugt zu jedem Motiv auch die englische Fassung `og-*.en.jpg`.
+* Social-Bilder: `python3 tools/make_og_v3.py` erzeugt zu jedem Motiv auch die englische Fassung `og-*.en.jpg`.
 
 ## Arbeiten
 

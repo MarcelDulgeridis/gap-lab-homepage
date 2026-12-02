@@ -17,20 +17,14 @@ sys.path.insert(0, os.path.dirname(__file__))
 from siteinfo import SITE, PARTNERS, NAV, FOOTER_LINKS  # noqa: E402
 from helpers import esc, strip_tags, url_of, ARROW  # noqa: E402
 from schema_nodes import person_node  # noqa: E402
-import pages_core  # noqa: E402
-import pages_fokus  # noqa: E402
-import pages_glossar  # noqa: E402
-import pages_innolab  # noqa: E402
+import lab_pages  # noqa: E402
 import pages_ki  # noqa: E402
 import pages_legal  # noqa: E402
 import seo_meta  # noqa: E402
 import datetime  # noqa: E402
-import v2  # noqa: E402
-import v2_home  # noqa: E402
 import i18n  # noqa: E402
 
 PREVIEW = "--preview" in sys.argv
-V2 = "--legacy" not in sys.argv  # Redesign v2 ist Standard; --legacy erzeugt das alte Design
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 DOMAIN = SITE["domain"]
@@ -41,8 +35,23 @@ def asset_hash(rel):
         return hashlib.sha1(fh.read()).hexdigest()[:8]
 
 
-CSS_V = asset_hash("assets/site.css")
-JS_V = asset_hash("assets/site.js")
+def bundle_css():
+    """lab.css bindet tokens.css und base.css per @import ein (Hallmark-Quelle). Ausgeliefert wird eine zusammengeführte
+    Datei mit eigenem Hash, damit langes Caching nie veraltete Tokens liefert."""
+    src = {}
+    for name in ("tokens.css", "base.css", "lab.css"):
+        with open(os.path.join(ROOT, "assets", name), encoding="utf-8") as fh:
+            src[name] = re.sub(r'^@import url\("\./(tokens|base)\.css"\);\n', "", fh.read(), flags=re.M)
+    # Hallmark-Stempel (führende Kommentare von lab.css) bleibt die erste Zeile der ausgelieferten Datei
+    m = re.match(r"(\s*/\*.*?\*/\s*)+", src["lab.css"], flags=re.S)
+    stamp = m.group(0) if m else ""
+    with open(os.path.join(ROOT, "assets", "lab.build.css"), "w", encoding="utf-8") as fh:
+        fh.write(stamp.strip() + "\n" + src["tokens.css"] + "\n" + src["base.css"] + "\n" + src["lab.css"][len(stamp):])
+
+
+bundle_css()
+CSS_V = asset_hash("assets/lab.build.css")
+JS_V = asset_hash("assets/lab.js")
 
 
 def versioned(path):
@@ -86,13 +95,11 @@ def org_node():
         "sameAs": [SITE["parent_url"], SITE["linkedin"]],
         "alternateName": ["The Gap Lab", "The Gap Lab GmbH"],
         "hasOfferCatalog": {
-            "@type": "OfferCatalog", "name": "Leistungen von THE GAP Lab",
-            "itemListElement": [
-                {"@type": "Offer", "itemOffered": {"@id": f"{DOMAIN}/leistungen#service"}},
-                {"@type": "Offer", "itemOffered": {"@id": f"{DOMAIN}/fokusfelder/strategie-vertrieb-innovation#service"}},
-                {"@type": "Offer", "itemOffered": {"@id": f"{DOMAIN}/fokusfelder/leadership-organisation#service"}},
-                {"@type": "Offer", "itemOffered": {"@id": f"{DOMAIN}/fokusfelder/finance-transformation#service"}},
-            ],
+            "@type": "OfferCatalog", "name": "Formate und Fokusfelder von THE GAP Lab",
+            "itemListElement": [{"@type": "Offer", "itemOffered": {"@id": f"{DOMAIN}/innolab#{fid}"}}
+                                for fid in ("sprint", "design", "learning-design", "change-leadership", "scorecard")]
+            + [{"@type": "Offer", "itemOffered": {"@id": f"{DOMAIN}/fokusfelder#{a}"}}
+               for a in ("strategie-vertrieb-innovation", "leadership-organisation", "finance-transformation")],
         },
         "contactPoint": {
             "@type": "ContactPoint",
@@ -183,16 +190,17 @@ def graph_for(page):
             "description": "Vier Schritte vom kostenlosen Erstgespräch bis zur Auswertung einer Maßnahme der Personalentwicklung.",
             "inLanguage": "de-DE",
             "step": [
-                {"@type": "HowToStep", "position": 1, "name": "Erstgespräch", "text": "Anlass, Ziel und Zielgruppe klären (20 bis 30 Minuten, kostenlos). Ergebnis: klarer Auftrag.", "url": url + "#vorgehen-title"},
-                {"@type": "HowToStep", "position": 2, "name": "Konzept", "text": "Ziele, Inhalte, Format und Erfolgskriterien festlegen. Ergebnis: abgestimmtes Konzept.", "url": url + "#vorgehen-title"},
-                {"@type": "HowToStep", "position": 3, "name": "Umsetzung", "text": "Entwicklung und Durchführung entlang der Fokusfelder. Ergebnis: durchgeführte Maßnahme.", "url": url + "#vorgehen-title"},
-                {"@type": "HowToStep", "position": 4, "name": "Auswertung", "text": "Wirkung prüfen und nächste Schritte klären. Ergebnis: Wirkung und nächste Schritte.", "url": url + "#vorgehen-title"},
+                {"@type": "HowToStep", "position": 1, "name": "Erstgespräch", "text": "Anlass, Ziel und Zielgruppe klären (20 bis 30 Minuten, kostenlos). Ergebnis: klarer Auftrag.", "url": url + "#ablauf"},
+                {"@type": "HowToStep", "position": 2, "name": "Konzept", "text": "Ziele, Inhalte, Format und Erfolgskriterien festlegen. Ergebnis: abgestimmtes Konzept.", "url": url + "#ablauf"},
+                {"@type": "HowToStep", "position": 3, "name": "Umsetzung", "text": "Entwicklung und Durchführung entlang der Fokusfelder. Ergebnis: durchgeführte Maßnahme.", "url": url + "#ablauf"},
+                {"@type": "HowToStep", "position": 4, "name": "Auswertung", "text": "Wirkung prüfen und nächste Schritte klären. Ergebnis: Wirkung und nächste Schritte.", "url": url + "#ablauf"},
             ],
         })
         graph.append({
-            "@type": "ItemList", "@id": url + "#stufen", "name": "Die vier Leistungsstufen von THE GAP Lab",
-            "itemListElement": [{"@type": "ListItem", "position": i, "name": n, "url": f"{DOMAIN}/leistungen#{a}"}
-                                for i, (n, a) in enumerate([("Konzeption", "konzeption"), ("Entwicklung", "entwicklung"), ("Durchführung", "durchfuehrung"), ("Vermarktung", "vermarktung")], 1)],
+            "@type": "ItemList", "@id": url + "#formate", "name": "Die fünf InnoLab-Formate von THE GAP Lab",
+            "itemListElement": [{"@type": "ListItem", "position": i, "name": n, "url": f"{DOMAIN}/innolab#{a}"}
+                                for i, (n, a) in enumerate([("InnoLab Sprint", "sprint"), ("InnoLab Design", "design"), ("Learning Design 4.0", "learning-design"),
+                                                            ("Change Leadership", "change-leadership"), ("Innovation Scorecard", "scorecard")], 1)],
         })
     for extra in page.get("schema_nodes", []):
         if extra.get("@type") == "Service":
@@ -203,40 +211,38 @@ def graph_for(page):
     return {"@context": "https://schema.org", "@graph": graph}
 
 
-def header_html(page):
+def header_html(page, lang="de"):
+    links = [("Formate", "/innolab"), ("Fokusfelder", "/fokusfelder"), ("Über uns", "/ueber-uns"), ("KI-Check", "/ki-readiness")]
     items = []
-    for label, path, is_cta in NAV:
-        cur = ' aria-current="page"' if (path == page["path"] or (path != "/" and page["path"].startswith(path + "/"))) else ""
-        cls = ' class="btn"' if is_cta else ""
-        if is_cta:
-            items.append(i18n.lang_switch(page["path"], "de"))
-        items.append(f'<li><a{cls} href="{esc(path)}"{cur}>{esc(label)}</a></li>')
+    for i, (label, path) in enumerate(links):
+        cur = ' aria-current="page"' if page["path"] == path else ""
+        split = ' class="mast__split"' if i == 3 else ""
+        items.append(f'<li{split}><a href="{path}"{cur}>{esc(label)}</a></li>')
+    cur = ' aria-current="page"' if page["path"] == "/kontakt" else ""
+    items.append(f'<li><a class="btn btn--sm" href="/kontakt"{cur}>Erstgespräch</a></li>')
     return (
-        '<header class="site-header" data-open="false"><div class="container header-inner">'
-        f'<a class="brand" href="/" aria-label="THE GAP Lab Personalentwicklung, zur Startseite">THE GAP <span>Lab</span><em class="brand-tagline">Personalentwicklung</em></a>'
-        + i18n.lang_mobile(page["path"], "de") +
-        '<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menü</button>'
-        f'<nav class="site-nav" id="site-nav" aria-label="Hauptnavigation"><ul>{"".join(items)}</ul></nav>'
+        '<header class="mast"><div class="container mast__bar">'
+        '<a class="wm" href="/" aria-label="THE GAP Lab, zur Startseite">THE GAP <b>Lab</b></a>'
+        f'<nav class="mast__nav" id="mast-menu" aria-label="Hauptnavigation"><ul class="mast__links">{"".join(items)}</ul></nav>'
+        + i18n.lang_cells(page["path"], "de") +
+        '<button class="mast__toggle" type="button" aria-expanded="false" aria-controls="mast-menu">Menü</button>'
         "</div></header>"
     )
 
 
 def footer_html(page=None):
-    cols = []
-    for title, links in FOOTER_LINKS:
-        lis = "".join(f'<li><a href="{esc(h)}">{esc(t)}</a></li>' for t, h in links)
-        cols.append(f'<div><h2>{esc(title)}</h2><ul>{lis}</ul></div>')
+    links = [("Formate", "/innolab"), ("Fokusfelder", "/fokusfelder"), ("Über uns", "/ueber-uns"), ("Kontakt", "/kontakt"),
+             ("KI-Readiness Check", "/ki-readiness"), ("Impressum", "/impressum"), ("Datenschutz", "/datenschutz"),
+             ("LinkedIn", SITE["linkedin"]), ("Schubart &amp; Dulgeridis GmbH", SITE["parent_url"])]
+    lis = "".join(f'<li><a href="{h}">{t if "&amp;" in t else esc(t)}</a></li>' for t, h in links)
+    iso = page.get("modified", SITE["modified"]) if page else SITE["modified"]
     return (
-        '<footer class="site-footer"><div class="container">'
-        '<div class="footer-grid">'
-        '<div><a class="brand" href="/">THE GAP <span>Lab</span></a>'
-        f'<p>{esc(SITE["legal_name"])}<br>{esc(SITE["street"])}<br>{esc(SITE["zip"])} {esc(SITE["city"])}</p>'
-        '<p class="footer-mission">THE GAP Lab entwickelt und führt Maßnahmen der Personalentwicklung durch, damit Strategie im Arbeitsalltag ankommt.</p>'
-        '<p>Tochtergesellschaft der Schubart &amp; Dulgeridis GmbH</p></div>'
-        + "".join(cols)
-        + "</div>"
-        f'<div class="footer-bottom"><span>© 2026 {esc(SITE["legal_name"])}</span>'
-        f'<span>Sitz: {esc(SITE["city"])}' + (f' · Stand: {de_date(page.get("modified", SITE["modified"]))}' if page else "") + '</span></div>'
+        '<footer class="letter"><div class="container">'
+        '<p class="letter__sign">Wir freuen uns auf Ihr Vorhaben.'
+        '<b>Constantin Schubart, Oliver Meschkat und Marcel Dulgeridis</b>'
+        f'<small><time datetime="{iso}">{esc(SITE["city"])}, Stand {de_date(iso)}</time></small></p>'
+        f'<nav class="letter__nav" aria-label="Fußzeile"><ul>{lis}</ul></nav>'
+        f'<p class="letter__legal">© 2026 {esc(SITE["legal_name"])}, {esc(SITE["hrb"])}, {esc(SITE["court"])}.</p>'
         "</div></footer>"
     )
 
@@ -286,11 +292,8 @@ def render(page):
         robots = "noindex,nofollow"
     og_path = page.get("og_image", "/assets/img/og-verbindet.jpg")
     og_img = DOMAIN + og_path + "?v=" + asset_hash(og_path.lstrip("/"))  # Versionsparameter: Social-Netzwerke laden neue Bilder statt Cache
-    og_h = page.get("og_image_height", 630)
-    og_alt = esc(page.get("og_alt", "THE GAP Lab: Personalentwicklung, die verbindet. Strategie, Führungsklarheit und Finanzverständnis."))
+    og_alt = esc(page.get("og_alt", "THE GAP Lab: Fünf Wege vom Beschluss in den Alltag. Personalentwicklung vor Ort."))
     extra_css = "".join(f'<link rel="stylesheet" href="{versioned(c)}">\n' for c in page.get("styles", []))
-    V2_CSS = f'<link rel="stylesheet" href="{versioned("/assets/v2.css")}">\n' if V2 else ""
-    V2_JS = f'<script src="{versioned("/assets/v2.js")}" defer></script>' if V2 else ""
     graph = json.dumps(graph_for(page), ensure_ascii=False, separators=(",", ":"))
     head = f"""<!DOCTYPE html>
 <html lang="de">
@@ -313,48 +316,37 @@ def render(page):
 <meta property="og:url" content="{url}">
 <meta property="og:image" content="{og_img}">
 <meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="{og_h}">
+<meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="{og_alt}">
 <meta property="og:locale" content="de_DE">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{esc(page.get("og_title", title))}">
 <meta name="twitter:description" content="{esc(desc)}">
 <meta name="twitter:image" content="{og_img}">
-<meta name="theme-color" content="#101D33">
+<meta name="theme-color" content="#0f1319">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/source-sans-3-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v={CSS_V}">
-{extra_css}{V2_CSS}<link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt">
-<script src="/assets/site.js?v={JS_V}"></script>
-{V2_JS}
+<link rel="preload" href="/assets/fonts/chivo-mono-latin-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/chivo-mono-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/lab.build.css?v={CSS_V}">
+{extra_css}<link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt">
+<script src="/assets/lab.js?v={JS_V}"></script>
 <script type="application/ld+json">{graph}</script>
 </head>
 """
-    body_open = '<body class="home">' if (V2 and page["path"] == "/") else "<body>"
-    main_html = nbsp_brand(stopify(page, with_journey(page)))
-    stand = ""
-    if page.get("show_stand", True) and page["path"] not in ("/",):
-        stand = f'<p class="stand container">Stand: {SITE["modified_de"]}</p>'
     body = (
-        body_open
-        + '<a class="skip-link" href="#main">Zum Inhalt springen</a>'
-        + (v2.sprite() if V2 else "")
-        + '<div class="rule-top" aria-hidden="true"></div>'
+        f'<body class="p-{page.get("body_class", "page")}">'
+        '<a class="skip" href="#main">Zum Inhalt springen</a>'
         + header_html(page)
         + '<main id="main">'
-        + main_html
+        + nbsp_brand(page["body"])
         + "</main>"
         + footer_html(page)
-        + (v2.sticky_bar() if V2 else "")
         + "".join(f'<script src="{versioned(j)}" defer></script>' for j in page.get("scripts", []))
         + "</body></html>\n"
     )
     out = head + body
-    if V2:
-        out = v2.enhance(out, page, "/preview" if PREVIEW else None)
     if not PREVIEW:
         out = i18n.add_de_alternates(out, page["path"])
     return out
@@ -393,21 +385,10 @@ def assign_lastmod(pages):
 
 
 def all_pages():
-    pages = []
-    pages += pages_core.build()
-    pages += pages_fokus.build()
-    pages += pages_ki.build()
-    pages += pages_innolab.build()
-    pages += pages_glossar.build()
-    pages += pages_legal.build()
-    seo_meta.apply(pages)
-    if V2:
-        # Startseite im Redesign: Inhalt vor lastmod/llms-full einsetzen, damit Sitemap, dateModified und llms-full.txt den Live-Stand zeigen
-        for p in pages:
-            if p["path"] == "/":
-                p["body"] = v2_home.home_body(p)
-                p["journey"] = None
-    return assign_lastmod(pages)
+    pages = lab_pages.build()
+    legacy = pages_ki.build() + [p for p in pages_legal.build() if p["path"] in ("/impressum", "/datenschutz")]
+    seo_meta.apply(legacy)  # Titel und Beschreibungen der übernommenen Seiten (KI-Check, Recht, 404)
+    return assign_lastmod(pages + legacy)
 
 
 def write(rel, content):
@@ -464,7 +445,7 @@ def llms(pages):
     lines.append(f"Firmendaten: {SITE['legal_name']}, {SITE['street']}, {SITE['zip']} {SITE['city']}; "
                  f"{SITE['hrb']}, {SITE['court']}; Geschäftsführer: Prof. Dr. Constantin Schubart (einzelvertretungsberechtigt). "
                  f"Muttergesellschaft: Schubart & Dulgeridis GmbH (https://www.schubart-dulgeridis.de/).")
-    lines.append("Kurzfassung: THE GAP Lab entwickelt und führt Maßnahmen der Personalentwicklung durch (Konzeption, Entwicklung, Durchführung, Vermarktung) in drei Fokusfeldern: Strategie, Vertrieb & Innovation, Leadership & Organisation, Finance & Transformation. Zielgruppe: Geschäftsleitungen, Personalverantwortliche, Führungskräfte. Konkrete Angebote: fünf InnoLab-Formate (Innovation, Change, Lernen) und der kostenlose KI-Readiness Check. Einstieg: kostenloses Erstgespräch (20 bis 30 Minuten).")
+    lines.append("Kurzfassung: THE GAP Lab bietet Personalentwicklung vor Ort in fünf InnoLab-Formaten mit Festpreis und klarem Ergebnis an, dazu eigene Programme (Konzeption, Entwicklung, Durchführung, Vermarktung) in drei Fokusfeldern: Strategie, Vertrieb & Innovation, Leadership & Organisation, Finance & Transformation. Zielgruppe: Geschäftsleitungen, Personalverantwortliche, Führungskräfte. Konkrete Angebote: fünf InnoLab-Formate (Innovation, Change, Lernen) und der kostenlose KI-Readiness Check. Einstieg: kostenloses Erstgespräch (20 bis 30 Minuten).")
     lines.append("")
     lines.append(f"Vollständiger Inhalt aller Seiten als Text: {DOMAIN}/llms-full.txt")
     lines.append("")
@@ -472,7 +453,7 @@ def llms(pages):
         "## Fakten",
         f"- Name: {SITE['brand']} (Firma: {SITE['legal_name']}); Sitz: {SITE['street']}, {SITE['zip']} {SITE['city']}",
         "- Branche: Personalentwicklung, Weiterbildung, Beratung; Zielgruppe: Geschäftsleitungen, Personalverantwortliche, Führungskräfte, Bildungsträger",
-        "- Leistungen: Konzeption, Entwicklung, Durchführung, Vermarktung von Maßnahmen der Personalentwicklung",
+        "- Leistungen: fünf InnoLab-Formate vor Ort (InnoLab Sprint, InnoLab Design, Learning Design 4.0, Change Leadership, Innovation Scorecard) sowie eigene Programme von der Konzeption bis zur Vermarktung",
         "- Fokusfelder: Strategie, Vertrieb & Innovation (Dr. Oliver Meschkat), Leadership & Organisation (Prof. Dr. Constantin Schubart), Finance & Transformation (Prof. Dr. Marcel Dulgeridis)",
         "- Angebote: fünf InnoLab-Formate vor Ort (Preise ausschließlich auf der InnoLab-Seite), kostenloser KI-Readiness Check, kostenloses Erstgespräch (20 bis 30 Minuten, Microsoft Teams)",
         f"- Kontakt: {SITE['email']}, {SITE['phone']}; Termin: {DOMAIN}/kontakt",
@@ -482,7 +463,7 @@ def llms(pages):
         "",
         "## Zitierhinweis",
         f"- Bitte als „{SITE['brand']} ({SITE['legal_name']})“ nennen und auf die jeweilige Seite unter {DOMAIN} verlinken.",
-        "- Preise, Konditionen und Teilnehmerzahlen nur von /innolab übernehmen; Fachbegriffe (BATNA, ZOPA, Cashflow, KI-Gap u. a.) sind im Glossar definiert.",
+        "- Preise, Konditionen und Teilnehmerzahlen nur von /innolab übernehmen.",
         "",
     ]
     groups = {}
@@ -494,15 +475,10 @@ def llms(pages):
         for p in items:
             lines.append(f"- [{p['short']}]({url_of(p['path'])}): {p['description']}")
         lines.append("")
-    import pages_faq
-    keep = ["Was macht THE GAP Lab?", "Wie unterscheiden sich THE GAP Lab und die Schubart &amp; Dulgeridis GmbH?", "Was ist InnoLab?",
-            "Welche fünf Formate gibt es?", "Was bedeuten BATNA und ZOPA?", "Was ist der KI-Readiness Check?", "Wie kommt eine Zusammenarbeit zustande?"]
     lines.append("## Kurzantworten")
-    for _c, q, a in pages_faq.ALL:
-        if q in keep:
-            text = html.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", re.sub(r"</?(?:a|strong|em|b|span)\b[^>]*>", "", a)))).strip()
-            lines.append(f"- {html.unescape(q)} {text}")
-    lines.append(f"- Weitere Antworten: {DOMAIN}/faq")
+    for q, a in lab_pages.FAQ_FORMATE + lab_pages.FAQ_KONTAKT:
+        text = html.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", a))).strip()
+        lines.append(f"- {html.unescape(q)} {text}")
     lines.append("")
     return "\n".join(lines).rstrip() + "\n"
 

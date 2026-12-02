@@ -56,8 +56,68 @@
   ],
   "redirects": [
     {
+      "source": "/leistungen",
+      "destination": "/innolab#programm",
+      "permanent": true
+    },
+    {
+      "source": "/fokusfelder/strategie-vertrieb-innovation",
+      "destination": "/fokusfelder#strategie-vertrieb-innovation",
+      "permanent": true
+    },
+    {
+      "source": "/fokusfelder/leadership-organisation",
+      "destination": "/fokusfelder#leadership-organisation",
+      "permanent": true
+    },
+    {
+      "source": "/fokusfelder/finance-transformation",
+      "destination": "/fokusfelder#finance-transformation",
+      "permanent": true
+    },
+    {
       "source": "/fokusfelder/verhandlungsfuehrung",
-      "destination": "/fokusfelder/strategie-vertrieb-innovation",
+      "destination": "/fokusfelder#strategie-vertrieb-innovation",
+      "permanent": true
+    },
+    {
+      "source": "/faq",
+      "destination": "/kontakt#fragen",
+      "permanent": true
+    },
+    {
+      "source": "/glossar",
+      "destination": "/fokusfelder",
+      "permanent": true
+    },
+    {
+      "source": "/en/services",
+      "destination": "/en/innolab#programm",
+      "permanent": true
+    },
+    {
+      "source": "/en/focus-areas/strategy-sales-innovation",
+      "destination": "/en/focus-areas#strategie-vertrieb-innovation",
+      "permanent": true
+    },
+    {
+      "source": "/en/focus-areas/leadership-organisation",
+      "destination": "/en/focus-areas#leadership-organisation",
+      "permanent": true
+    },
+    {
+      "source": "/en/focus-areas/finance-transformation",
+      "destination": "/en/focus-areas#finance-transformation",
+      "permanent": true
+    },
+    {
+      "source": "/en/faq",
+      "destination": "/en/contact#fragen",
+      "permanent": true
+    },
+    {
+      "source": "/en/glossary",
+      "destination": "/en/focus-areas",
       "permanent": true
     }
   ]

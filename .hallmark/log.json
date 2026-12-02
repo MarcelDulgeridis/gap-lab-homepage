@@ -1,0 +1,30 @@
+[
+ {
+  "shape": "13 index-first",
+  "theme": "wayfind",
+  "axes": "light/mono/cool",
+  "hero": "Banner",
+  "nav": "masthead",
+  "footer": "letter close",
+  "imagery": "the partners own portraits",
+  "photos": [],
+  "entry": "split head, lead and one action",
+  "fingerprint": "index-first/wayfind/banner/masthead/letter/board",
+  "sections": [
+   "Banner hero",
+   "Table board on ink",
+   "Rows lines with portraits",
+   "Steps route",
+   "Band signal",
+   "Statement close"
+  ],
+  "signature": "the five formats as a departure board on the ink band",
+  "waived": [
+   "64",
+   "49b"
+  ],
+  "prompt": "THE GAP Lab people development, five InnoLab formats, three focus areas, three partners, book an initial consultation",
+  "date": "2026-12-02",
+  "mode": "build"
+ }
+]

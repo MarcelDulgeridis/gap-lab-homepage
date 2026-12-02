@@ -1,0 +1,535 @@
+"""THE GAP Lab, Fassung 3 (Dezember 2026): reduzierte Seiten im Wayfind-Look.
+Alle Fakten stammen aus siteinfo.py (Register, Partner) und pages_innolab.py (Formate, Preise, Stand September 2026).
+Nichts erfinden: keine Kundenlogos, Zitate oder Kennzahlen, die nicht belegt sind. Preise nur auf /innolab."""
+from siteinfo import SITE, PARTNERS
+from helpers import esc, url_of
+from pages_innolab import FORMATS, BUNDLES, eur, schema_nodes as innolab_schema
+from schema_nodes import person_node
+
+FM = {f["id"]: f for f in FORMATS}
+MAIL = SITE["email"]
+TEL = SITE["phone"]
+MAIL_A = f'<a href="mailto:{MAIL}?subject=Anfrage%20THE%20GAP%20Lab">{MAIL}</a>'
+TEL_A = f'<a href="tel:{SITE["phone_e164"]}">{TEL}</a>'
+
+# Ausgangslage, Ergebnis in drei Wörtern, Gruppe ohne Gedankenstrich (Tafel und Formatseite)
+TAFEL = [
+    ("sprint", "Ideen bleiben Folien.", "Prototyp und Pitch", "8 bis 12"),
+    ("design", "Räume bremsen das Lernen.", "Raumkonzept mit Budget", "Projektteam"),
+    ("learning-design", "Seminare vermitteln nur Stoff.", "Neues Lernformat", "6 bis 12"),
+    ("change-leadership", "Wandel stockt im Team.", "Change-Fahrplan", "8 bis 14"),
+    ("scorecard", "Innovation bleibt unbelegt.", "Scorecard und Vorlage", "4 bis 10"),
+]
+
+# Drei Fokusfelder als Linien (Anker auf /fokusfelder)
+LINIEN = [
+    ("s", "strategie-vertrieb-innovation", "Strategie, Vertrieb &amp; Innovation", "Vertrieb, Verhandlung, Innovation und Change", "oliver-meschkat"),
+    ("l", "leadership-organisation", "Leadership &amp; Organisation", "Rollen, Entscheidungswege und Führungskultur", "constantin-schubart"),
+    ("f", "finance-transformation", "Finance &amp; Transformation", "Kennzahlen, Jahresabschluss und Business Case", "marcel-dulgeridis"),
+]
+
+
+def tage(f):
+    return "2 + 1" if f["id"] == "change-leadership" else str(f["days"])
+
+
+def tafel(link_prefix="/innolab#", gruppe=False, art=False):
+    rows = []
+    for fid, wenn, ziel, wer in TAFEL:
+        f = FM[fid]
+        rows.append(
+            "<tr>"
+            f'<td class="tafel__wenn">{esc(wenn)}</td>'
+            f'<td class="tafel__fmt"><a href="{link_prefix}{fid}">{esc(f["name"])}</a>' + (f'<small>{esc(f["kind"])}</small>' if art else "") + '</td>'
+            f'<td class="tafel__tage"><b>{tage(f)}</b><span>Tage</span></td>'
+            + (f'<td class="tafel__wer" data-label="Gruppe">{esc(wer)}</td>' if gruppe else "") +
+            f'<td class="tafel__ziel">{esc(ziel)}</td>'
+            "</tr>"
+        )
+    cap = "Die fünf InnoLab-Formate: Ausgangslage, Format, Tage vor Ort, " + ("Gruppe und Ergebnis" if gruppe else "Ergebnis")
+    return (f'<table class="tafel"><caption class="visually-hidden">{cap}</caption>'
+            '<thead><tr><th scope="col">Ausgangslage</th><th scope="col">Format</th><th scope="col">Vor Ort</th>'
+            + ('<th scope="col">Gruppe</th>' if gruppe else "") + '<th scope="col">Ergebnis</th></tr></thead><tbody>'
+            + "".join(rows) + "</tbody></table>")
+
+
+def netz():
+    lis = []
+    for code, anchor, name, themen, pk in LINIEN:
+        p = PARTNERS[pk]
+        lis.append(
+            "<li>"
+            f'<div class="netz__name"><span class="linie linie--{code}" aria-hidden="true"></span><a href="/fokusfelder#{anchor}">{name}</a></div>'
+            f'<p class="netz__themen">{themen}</p>'
+            f'<a class="netz__wer" href="/ueber-uns#{pk}"><img src="{esc(p["img"])}" alt="" width="144" height="144" loading="lazy" decoding="async">'
+            f'<span>{esc(p["name"])}</span></a>'
+            "</li>"
+        )
+    return '<ul class="netz">' + "".join(lis) + "</ul>"
+
+
+HALTE = [
+    ("Erstgespräch", "Per Microsoft Teams, mit dem Partner Ihres Fokusfelds."),
+    ("Konzept", "Ein Angebot mit klarem Leistungsumfang."),
+    ("Vor Ort", "Bei Ihnen, mit Ihren Teams und Ihrer Fragestellung."),
+    ("Transfer", "Wirkung prüfen, nächste Schritte festlegen."),
+]
+
+
+def halte():
+    return '<ol class="halte">' + "".join(f"<li><h3>{esc(t)}</h3><p>{esc(x)}</p></li>" for t, x in HALTE) + "</ol>"
+
+
+# ------------------------------------------------------------------ Startseite
+def home():
+    body = f"""
+<section class="hero" aria-labelledby="hero-title">
+  <div class="container hero__grid">
+    <h1 id="hero-title">Fünf Wege vom Beschluss in den Alltag.</h1>
+    <div class="hero__side">
+      <p class="lead">Personalentwicklung vor Ort, vom Prototyp bis zur Scorecard.</p>
+      <div class="actions">
+        <a class="btn btn--go" href="/kontakt">Erstgespräch buchen</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="board" id="formate" aria-labelledby="formate-title">
+  <div class="container">
+    <div class="board__head">
+      <h2 id="formate-title">Die fünf Formate.</h2>
+      <a href="/innolab">Abläufe und Preise</a>
+    </div>
+    {tafel()}
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="netz-title">
+  <div class="container">
+    <div class="sec__head sec__head--netz">
+      <h2 id="netz-title">Drei Fokusfelder, drei Partner.</h2>
+      <p>Jedes Fokusfeld hat eine feste Ansprechperson.</p>
+    </div>
+    {netz()}
+  </div>
+</section>
+
+<section class="sec sec--s" id="ablauf" aria-labelledby="ablauf-title">
+  <div class="container">
+    <div class="sec__head">
+      <h2 id="ablauf-title">Vom Erstgespräch zum Transfer.</h2>
+    </div>
+    {halte()}
+  </div>
+</section>
+
+<section class="signal" aria-labelledby="ki-title">
+  <div class="container">
+    <div class="signal__text">
+      <h2 id="ki-title">Ihr KI-Gap in drei Minuten.</h2>
+      <p>Kostenlos, ohne Anmeldung, mit sofortigem Ergebnis.</p>
+      <div class="actions"><a class="btn" href="/ki-readiness">Check starten</a></div>
+    </div>
+    <p class="schild"><b>8</b><span>Aussagen</span><small>aus zwei Perspektiven: Ihre und die Ihres Teams</small></p>
+  </div>
+</section>
+
+<section class="sec schluss" aria-labelledby="schluss-title">
+  <div class="container">
+    <h2 class="visually-hidden" id="schluss-title">Erstgespräch.</h2>
+    <p class="statement">Das Erstgespräch dauert 20 bis 30 Minuten und kostet nichts.</p>
+    <div class="schluss__go">
+      <a class="btn btn--go" href="/kontakt">Termin wählen</a>
+      <p>Oder direkt: {MAIL_A}, {TEL_A}</p>
+    </div>
+  </div>
+</section>
+"""
+    return {
+        "path": "/", "short": "Start",
+        "title": "Personalentwicklung in fünf Formaten | THE GAP Lab",
+        "description": "Personalentwicklung vor Ort: fünf InnoLab-Formate mit klarem Ergebnis, drei Fokusfelder, drei Partner. Kostenloses Erstgespräch in 20 bis 30 Minuten.",
+        "body": body, "priority": "1.0", "changefreq": "weekly", "llms_group": "Start",
+        "og_image": "/assets/img/og-verbindet.jpg",
+        "og_alt": "THE GAP Lab: Fünf Wege vom Beschluss in den Alltag. Personalentwicklung vor Ort.",
+        "seo_topics": ["Personalentwicklung", "Innovation", "Führung"],
+        "seo_keywords": "Personalentwicklung, Workshop, Führungskräfteentwicklung, Innovation, Nürnberg",
+    }
+
+
+# ------------------------------------------------------------------ Bausteine der Unterseiten
+def hero(title, lead, actions, hid="hero-title"):
+    return f"""
+<section class="hero" aria-labelledby="{hid}">
+  <div class="container hero__grid">
+    <h1 id="{hid}">{title}</h1>
+    <div class="hero__side">
+      <p class="lead">{lead}</p>
+      <div class="actions">{actions}</div>
+    </div>
+  </div>
+</section>
+"""
+
+
+def schluss(text, button="Termin wählen", href="/kontakt"):
+    return f"""
+<section class="sec schluss" aria-labelledby="schluss-title">
+  <div class="container">
+    <h2 class="visually-hidden" id="schluss-title">Erstgespräch.</h2>
+    <p class="statement">{text}</p>
+    <div class="schluss__go">
+      <a class="btn btn--go" href="{href}">{button}</a>
+      <p>Oder direkt: {MAIL_A}, {TEL_A}</p>
+    </div>
+  </div>
+</section>
+"""
+
+
+def fragen(faqs, title="Kurz beantwortet.", sid="fragen"):
+    items = "".join(f"<details><summary>{q}</summary><div>{a}</div></details>" for q, a in faqs)
+    return f"""
+<section class="sec" id="{sid}" aria-labelledby="{sid}-title">
+  <div class="container fragen">
+    <h2 id="{sid}-title">{title}</h2>
+    <div class="fragen__list">{items}</div>
+  </div>
+</section>
+"""
+
+
+def switch(label, tabs, panels):
+    t = "".join(
+        f'<button type="button" role="tab" id="tab-{pid}" aria-controls="{pid}" aria-selected="{"true" if i == 0 else "false"}"'
+        f'{"" if i == 0 else " tabindex=" + chr(34) + "-1" + chr(34)}>{name}</button>'
+        for i, (pid, name) in enumerate(tabs))
+    return f'<div class="switch" data-switch><div class="seg" role="tablist" aria-label="{label}">{t}</div>{"".join(panels)}</div>'
+
+
+# ------------------------------------------------------------------ Formate (/innolab)
+TEASER = {
+    "sprint": "Ihre Teams entwickeln in fünf Tagen eine echte Fragestellung bis zum präsentationsfähigen Prototyp.",
+    "design": "Wir analysieren Ihre Räume und entwickeln mit den Nutzenden ein Konzept für ein Innovation Lab.",
+    "learning-design": "Für Ausbildende und interne Trainer: vom Frontalunterricht zu aktivem, kompetenzorientiertem Lernen.",
+    "change-leadership": "Für Führungskräfte und Change Agents, die Innovationen im Team zum Tragen bringen.",
+    "scorecard": "Innovation Labs, Lernformate und Programme strategisch verankern und ihren Erfolg belegen.",
+}
+WER = {fid: wer for fid, _w, _z, wer in TAFEL}
+
+
+def format_panel(f):
+    route = "".join(f"<li><small>{esc(lab.replace(' · ', ': '))}</small><b>{esc(t)}</b></li>" for lab, t, _x in f["ablauf"])
+    facts = {k: v for k, v in f["facts"]}
+    ein, ein_d, _ = f["einstieg"]
+    gruppe = WER[f["id"]] + ("" if WER[f["id"]] == "Projektteam" else " Teilnehmende")
+    return f"""<section class="panel" role="tabpanel" id="{f["id"]}" aria-labelledby="tab-{f["id"]}">
+  <div class="panel__head"><h3>{esc(f["name"])}</h3><p>{esc(f["kind"])}</p></div>
+  <div class="panel__grid">
+    <ol class="route" aria-label="Ablauf">{route}</ol>
+    <dl class="facts">
+      <div><dt>Für wen</dt><dd>{esc(facts["Für wen"])}</dd></div>
+      <div><dt>Ergebnis</dt><dd>{esc(facts["Ergebnis"].replace(" · ", ", "))}</dd></div>
+      <div><dt>Vor Ort</dt><dd>{esc(f["dur"].replace(" vor Ort", ""))}, {esc(gruppe)}</dd></div>
+      <div><dt>Festpreis</dt><dd><b>{eur(f["price"])}</b> netto</dd></div>
+      <div><dt>Einstieg</dt><dd>{esc(ein)}, {esc(ein_d)}</dd></div>
+    </dl>
+  </div>
+</section>"""
+
+
+BUENDEL_KURZ = {"InnoLab Journey": "Innovation Scorecard, InnoLab Design und InnoLab Sprint.",
+                "Change & Learning": "Change Leadership und Learning Design 4.0."}
+
+
+def preise():
+    rows = "".join(
+        f'<tr><th scope="row"><a href="#{f["id"]}">{esc(f["name"])}</a></th><td data-label="Vor Ort">{esc(f["dur"].replace(" vor Ort", ""))}</td>'
+        f'<td class="num" data-label="Festpreis"><b>{eur(f["price"])}</b></td><td class="num" data-label="Pro Person">{esc(f["pp"]) if f["pp"] else "Projektpreis"}</td></tr>'
+        for f in FORMATS)
+    bund = "".join(
+        f"<li><b>{esc(n)}</b><span>{esc(BUENDEL_KURZ[n])}</span><strong>{eur(pr)} <small>statt {eur(was)}</small></strong></li>"
+        for n, _t, pr, was in BUNDLES)
+    return f"""
+<section class="sec" id="preise" aria-labelledby="preise-title">
+  <div class="container">
+    <div class="sec__head">
+      <h2 id="preise-title">Festpreise je Format.</h2>
+      <p>Netto zzgl. gesetzlicher MwSt., Stand September 2026.</p>
+    </div>
+    <div class="table-wrap"><table class="preise">
+      <caption class="visually-hidden">Festpreise der fünf InnoLab-Formate</caption>
+      <thead><tr><th scope="col">Format</th><th scope="col">Vor Ort</th><th scope="col" class="num">Festpreis</th><th scope="col" class="num">Pro Person*</th></tr></thead>
+      <tbody>{rows}</tbody>
+    </table></div>
+    <p class="note">Je Tag 2.500 € plus 800 € Pauschale, zuzüglich Fahrtkosten und Hotel. * Bei 12 Teilnehmenden.</p>
+    <ul class="buendel" aria-label="Bündel">{bund}</ul>
+  </div>
+</section>
+"""
+
+
+PROGRAMM = [
+    ("Konzeption", "Was soll die Maßnahme erreichen, und für wen?"),
+    ("Entwicklung", "Wie wird das Konzept für Teilnehmende praktisch?"),
+    ("Durchführung", "In welchem Format wirkt die Maßnahme am besten?"),
+    ("Vermarktung", "Wie werden Nutzen und Zielgruppe klar?"),
+]
+
+FAQ_FORMATE = [
+    ("Wer führt die Formate durch?",
+     "<p>Dr. Oliver Meschkat, promoviert zur Wirkung von Innovation Labs. Anbieter ist die Schubart &amp; Dulgeridis GmbH.</p>"),
+    ("Sind die Formate förderfähig?",
+     "<p>Eine Förderung über INQA-Coaching für KMU ist auf Anfrage möglich.</p>"),
+    ("Wie beginnt die Zusammenarbeit?",
+     "<p>Mit dem kostenlosen Erstgespräch. Danach folgt der Einstieg des Formats.</p>"),
+]
+
+
+def formate():
+    panels = [format_panel(f) for f in FORMATS]
+    tabs = [(f["id"], esc(f["name"])) for f in FORMATS]
+    prog = "".join(f"<li><b>{esc(n)}</b><span>{esc(q)}</span></li>" for n, q in PROGRAMM)
+    body = (
+        hero("Fünf Formate, bei Ihnen vor Ort.", "Festpreise, klare Abläufe und ein Ergebnis, mit dem Ihr Team weiterarbeitet.",
+             '<a class="btn btn--go" href="/kontakt">Erstgespräch buchen</a><a class="btn" href="#preise">Festpreise</a>')
+        + f"""
+<section class="board" aria-labelledby="formate-title">
+  <div class="container">
+    <div class="board__head"><h2 id="formate-title">Die Tafel.</h2></div>
+    {tafel(link_prefix="#", gruppe=True, art=True)}
+  </div>
+</section>
+
+<section class="sec" id="ablauf" aria-labelledby="ablauf-title">
+  <div class="container">
+    <div class="sec__head"><h2 id="ablauf-title">Ablauf und Ergebnis je Format.</h2></div>
+    {switch("Formate", tabs, panels)}
+  </div>
+</section>
+"""
+        + preise()
+        + f"""
+<section class="sec sec--s band" id="programm" aria-labelledby="programm-title">
+  <div class="container">
+    <div class="sec__head">
+      <h2 id="programm-title">Oder ein eigenes Programm.</h2>
+    </div>
+    <ol class="stufen">{prog}</ol>
+  </div>
+</section>
+"""
+        + fragen(FAQ_FORMATE)
+        + schluss("Welches Format passt, klären wir im Erstgespräch.")
+    )
+    return {
+        "path": "/innolab", "short": "Formate",
+        "title": "InnoLab: fünf Workshop-Formate mit Festpreis | THE GAP Lab",
+        "description": "Fünf InnoLab-Formate vor Ort, von Sprint bis Innovation Scorecard: Abläufe, Ergebnisse und Festpreise. Dazu ein kostenloses Erstgespräch.",
+        "body": body, "priority": "0.9", "llms_group": "Angebot", "faqs": FAQ_FORMATE,
+        "schema_type": "CollectionPage", "schema_nodes": innolab_schema(),
+        "og_image": "/assets/img/og-innolab.jpg", "og_alt": "THE GAP Lab: fünf InnoLab-Formate vor Ort mit Festpreis.",
+        "seo_topics": ["Innovation", "Veränderungsmanagement", "Personalentwicklung"],
+        "seo_keywords": "InnoLab, Innovationsworkshop, Design Thinking, Train the Trainer, Change Leadership, Innovation Scorecard",
+    }
+
+
+# ------------------------------------------------------------------ Fokusfelder
+LINIEN_DETAIL = {
+    "strategie-vertrieb-innovation": (
+        "Strategie, Angebot und Auftritt greifen ineinander.",
+        [("Strategie und Management", "Zielbild, Prioritäten, Entscheidungsvorlagen"),
+         ("Marketing und Vertrieb", "Sales-Management, Verkaufstraining, Angebote"),
+         ("Verhandlung und Kommunikation", "Verhandlungsführung, Rhetorik, Konfliktmanagement"),
+         ("Innovation und Change", "Innovationsmanagement, Change Management, Teambuilding")]),
+    "leadership-organisation": (
+        "Führung als Zusammenspiel aus Strategie, Kultur, Rollen und Entscheidungswegen.",
+        [("Klären", "Rollen, Erwartungen, Entscheidungswege"),
+         ("Anwenden", "Führungsgespräche, Umgang mit Veränderung, Zusammenarbeit"),
+         ("Verankern", "Reflexion an eigenen Führungssituationen")]),
+    "finance-transformation": (
+        "Finanzverständnis macht Entscheidungen wirtschaftlich belastbar.",
+        [("Verstehen", "Jahresabschluss und Berichte lesen, Kennzahlen deuten"),
+         ("Bewerten", "Wirtschaftlichkeit, Business Case, finanzielle Wirkung"),
+         ("Anwenden", "Übung an Fallbeispielen")]),
+}
+
+
+def linie_panel(code, anchor, name, pk):
+    p = PARTNERS[pk]
+    lead, blocks = LINIEN_DETAIL[anchor]
+    dl = "".join(f"<div><dt>{esc(a)}</dt><dd>{esc(b)}</dd></div>" for a, b in blocks)
+    return f"""<section class="panel" role="tabpanel" id="{anchor}" aria-labelledby="tab-{anchor}">
+  <div class="panel__head"><h3><span class="linie linie--{code}" aria-hidden="true"></span>{name}</h3><p>{esc(lead)}</p></div>
+  <div class="panel__grid">
+    <dl class="facts facts--themen">{dl}</dl>
+    <a class="person" href="/ueber-uns#{pk}">
+      <img src="{esc(p["img_sm"])}" alt="" width="160" height="160" loading="lazy" decoding="async">
+      <span><b>{esc(p["name"])}</b><small>Ihr Ansprechpartner</small></span>
+    </a>
+  </div>
+</section>"""
+
+
+def fokusfelder():
+    tabs = [(anchor, f'<span class="linie linie--{code}" aria-hidden="true"></span>{name}') for code, anchor, name, _t, _p in LINIEN]
+    panels = [linie_panel(code, anchor, name, pk) for code, anchor, name, _t, pk in LINIEN]
+    services = [{
+        "@type": "Service", "@id": f"{url_of('/fokusfelder')}#{anchor}", "name": name.replace("&amp;", "&"),
+        "serviceType": "Personalentwicklung", "provider": {"@id": f"{SITE['domain']}/#organization"},
+        "description": LINIEN_DETAIL[anchor][0], "url": f"{url_of('/fokusfelder')}#{anchor}",
+    } for _c, anchor, name, _t, _p in LINIEN]
+    body = (
+        hero("Drei Linien durch Ihre Organisation.", "Strategie und Vertrieb, Führung, Finanzen: jedes Fokusfeld mit eigenem Partner.",
+             '<a class="btn btn--go" href="/kontakt">Erstgespräch buchen</a><a class="btn" href="/innolab">Zu den Formaten</a>')
+        + f"""
+<section class="sec sec--s" aria-labelledby="linien-title">
+  <div class="container">
+    <div class="sec__head"><h2 id="linien-title">Themen und Ansprechpartner.</h2></div>
+    {switch("Fokusfelder", tabs, panels)}
+  </div>
+</section>
+
+<section class="board board--quiet" aria-labelledby="netz2-title">
+  <div class="container">
+    <h2 class="visually-hidden" id="netz2-title">Die Linien im Überblick.</h2>
+    <p class="statement statement--ink">Wirkung entsteht, wo Strategie, Führung und Zahlen auf derselben Linie liegen.</p>
+  </div>
+</section>
+"""
+        + schluss("Mit welcher Linie Sie starten, klären wir im Erstgespräch.")
+    )
+    return {
+        "path": "/fokusfelder", "short": "Fokusfelder",
+        "title": "Fokusfelder: Strategie, Führung, Finance | THE GAP Lab",
+        "description": "Drei Fokusfelder der Personalentwicklung: Strategie und Vertrieb, Leadership, Finance. Jedes mit festem Partner und kostenlosem Erstgespräch.",
+        "body": body, "priority": "0.8", "llms_group": "Angebot", "schema_type": "CollectionPage", "schema_nodes": services,
+        "og_image": "/assets/img/og-fokusfelder.jpg", "og_alt": "THE GAP Lab: drei Fokusfelder der Personalentwicklung.",
+        "seo_topics": ["Personalentwicklung", "Führung", "Vertrieb", "Kennzahl"],
+        "seo_keywords": "Fokusfelder, Führungskräfteentwicklung, Vertriebstraining, Verhandlungstraining, Finance für Nicht-Finanzer",
+    }
+
+
+# ------------------------------------------------------------------ Über uns
+def ueber_uns():
+    rows = []
+    for pk in ("constantin-schubart", "oliver-meschkat", "marcel-dulgeridis"):
+        p = PARTNERS[pk]
+        rows.append(f"""<li id="{pk}">
+  <img src="{esc(p["img"])}" alt="{esc(p["name"])}" width="448" height="448" loading="lazy" decoding="async">
+  <div class="team__name"><h3>{esc(p["name"])}</h3><p>{esc(p["job_title"])}</p></div>
+  <div class="team__text"><p>{esc(p["long_bio"])}</p>
+    <p class="team__links"><a href="{esc(p["sd_url"])}">Profil bei S&amp;D</a><a href="{esc(p["linkedin"])}">LinkedIn</a></p></div>
+</li>""")
+    body = (
+        hero("Drei Partner, eine GmbH.", "Die The Gap Lab GmbH mit Sitz in Altdorf bei Nürnberg ist eine Tochter der Schubart &amp; Dulgeridis GmbH.",
+             '<a class="btn btn--go" href="/kontakt">Erstgespräch buchen</a><a class="btn" href="#firma">Firmendaten</a>')
+        + f"""
+<section class="sec sec--s" aria-labelledby="team-title">
+  <div class="container">
+    <div class="sec__head"><h2 id="team-title">Wer Ihre Maßnahme verantwortet.</h2></div>
+    <ul class="team">{"".join(rows)}</ul>
+  </div>
+</section>
+
+<section class="board" aria-labelledby="verbund-title">
+  <div class="container">
+    <div class="board__head"><h2 id="verbund-title">Messen bei der Mutter, entwickeln bei uns.</h2></div>
+    <table class="tafel verbund">
+      <caption class="visually-hidden">Aufgabenteilung im Verbund</caption>
+      <thead><tr><th scope="col">Aufgabe</th><th scope="col">Gesellschaft</th><th scope="col">Angebote</th></tr></thead>
+      <tbody>
+        <tr><td class="tafel__wenn">Messen und beraten</td><td class="tafel__fmt"><a href="{SITE["parent_url"]}">Schubart &amp; Dulgeridis GmbH</a></td><td class="tafel__ziel">THE GAP, Pulse-Check, Upskilling, Coaching, Recruiting</td></tr>
+        <tr><td class="tafel__wenn">Entwickeln und durchführen</td><td class="tafel__fmt"><a href="/innolab">The Gap Lab GmbH</a></td><td class="tafel__ziel">Fünf Formate, eigene Programme</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="sec" id="firma" aria-labelledby="firma-title">
+  <div class="container">
+    <div class="sec__head"><h2 id="firma-title">Firmendaten.</h2></div>
+    <dl class="facts facts--wide">
+      <div><dt>Firma</dt><dd>{esc(SITE["legal_name"])}, Marke THE GAP Lab</dd></div>
+      <div><dt>Sitz</dt><dd>{esc(SITE["street"])}, {esc(SITE["zip"])} {esc(SITE["city"])}</dd></div>
+      <div><dt>Register</dt><dd>{esc(SITE["hrb"])}, {esc(SITE["court"])}, eingetragen am {esc(SITE["registered"])}</dd></div>
+      <div><dt>Geschäftsführung</dt><dd>Prof. Dr. Constantin Schubart</dd></div>
+      <div><dt>Muttergesellschaft</dt><dd><a href="{SITE["parent_url"]}">Schubart &amp; Dulgeridis GmbH</a></dd></div>
+    </dl>
+  </div>
+</section>
+"""
+        + schluss("Sprechen Sie direkt mit dem Partner Ihres Fokusfelds.")
+    )
+    return {
+        "path": "/ueber-uns", "short": "Über uns",
+        "title": "Über uns: drei Partner, eine GmbH | THE GAP Lab",
+        "description": "Die The Gap Lab GmbH in Altdorf bei Nürnberg: drei Partner aus Hochschule und Praxis, Tochter der Schubart & Dulgeridis GmbH. Kostenloses Erstgespräch.",
+        "body": body, "priority": "0.8", "llms_group": "Unternehmen", "schema_type": "AboutPage",
+        "schema_nodes": [person_node(k, full=True) for k in PARTNERS],
+        "og_image": "/assets/img/og-ueber-uns.jpg", "og_alt": "THE GAP Lab: drei Partner, eine GmbH.",
+        "seo_keywords": "THE GAP Lab, The Gap Lab GmbH, Constantin Schubart, Oliver Meschkat, Marcel Dulgeridis",
+    }
+
+
+# ------------------------------------------------------------------ Kontakt
+FAQ_KONTAKT = [
+    ("Wie buche ich einen Termin?",
+     "<p>Über die Kalender der Partner. Die Einladung kommt per Outlook mit Teams-Link.</p>"),
+    ("Was passiert nach dem Gespräch?",
+     "<p>Sie erhalten ein Angebot mit klarem Leistungsumfang.</p>"),
+    ("Wie unterscheiden sich THE GAP Lab und Schubart &amp; Dulgeridis?",
+     "<p>Diagnostik und Beratung liegen bei der Muttergesellschaft, Personalentwicklung bei THE GAP Lab.</p>"),
+]
+
+
+def kontakt():
+    body = (
+        hero("Ein Termin, drei Ansprechpartner.", "20 bis 30 Minuten per Microsoft Teams, kostenlos. Wählen Sie den Partner Ihres Fokusfelds.",
+             f'<a class="btn btn--go" href="{SITE["booking_url"]}">Termin wählen</a><a class="btn" href="mailto:{MAIL}?subject=Anfrage%20THE%20GAP%20Lab">E-Mail schreiben</a>')
+        + f"""
+<section class="sec sec--s" aria-labelledby="wer-title">
+  <div class="container">
+    <div class="sec__head"><h2 id="wer-title">Wer Sie berät.</h2></div>
+    {netz()}
+  </div>
+</section>
+
+<section class="board" aria-labelledby="direkt-title">
+  <div class="container">
+    <div class="board__head"><h2 id="direkt-title">Direkt erreichbar.</h2></div>
+    <dl class="facts facts--ink">
+      <div><dt>E-Mail</dt><dd>{MAIL_A}</dd></div>
+      <div><dt>Telefon</dt><dd>{TEL_A}</dd></div>
+      <div><dt>Anschrift</dt><dd>{esc(SITE["legal_name"])}, {esc(SITE["street"])}, {esc(SITE["zip"])} {esc(SITE["city"])}</dd></div>
+      <div><dt>LinkedIn</dt><dd><a href="{SITE["linkedin"]}">THE GAP Lab auf LinkedIn</a></dd></div>
+    </dl>
+  </div>
+</section>
+
+"""
+        + fragen(FAQ_KONTAKT)
+    )
+    return {
+        "path": "/kontakt", "short": "Kontakt",
+        "title": "Kontakt und kostenloses Erstgespräch | THE GAP Lab",
+        "description": "Kostenloses Erstgespräch mit THE GAP Lab: 20 bis 30 Minuten per Microsoft Teams, mit dem Partner Ihres Fokusfelds. E-Mail, Telefon und Anschrift in Altdorf.",
+        "body": body, "priority": "0.9", "llms_group": "Unternehmen", "schema_type": "ContactPage", "faqs": FAQ_KONTAKT,
+        "og_image": "/assets/img/og-kontakt.jpg", "og_alt": "THE GAP Lab: Erstgespräch vereinbaren.",
+        "seo_keywords": "Erstgespräch, Kontakt, Personalentwicklung, Altdorf bei Nürnberg",
+    }
+
+
+def fehler():
+    body = hero("Diese Seite gibt es nicht.", "Der Link ist veraltet, oder die Adresse wurde falsch eingegeben.",
+                '<a class="btn btn--go" href="/">Zur Startseite</a><a class="btn" href="/innolab">Zu den Formaten</a>', "f404")
+    return {
+        "path": "/404", "short": "Seite nicht gefunden", "title": "Seite nicht gefunden | THE GAP Lab",
+        "description": "Diese Seite existiert nicht oder wurde verschoben. Weiter zur Startseite, zu den fünf Formaten oder zum kostenlosen Erstgespräch bei THE GAP Lab.",
+        "body": body, "robots": "noindex,follow", "sitemap": False, "priority": "0.1",
+    }
+
+
+def build():
+    return [home(), formate(), fokusfelder(), ueber_uns(), kontakt(), fehler()]

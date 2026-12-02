@@ -115,26 +115,37 @@ for loc in re.findall(r"<loc>(.*?)</loc>", sm):
 
 
 # ------------------------------------------------------------------ Tiefenprüfungen (GEO/SEO, Story, Kontrast)
-def lum(hexc):
-    h = hexc.lstrip("#"); r, g, b = [int(h[i:i+2], 16) / 255 for i in (0, 2, 4)]
-    f = lambda c: c / 12.92 if c <= 0.03928 else ((c + 0.055) / 1.055) ** 2.4
-    return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b)
+import math
+TOK = dict(re.findall(r"--(color-[a-z0-9-]+):\s*oklch\(([^)]*)\)", open(os.path.join(ROOT, "assets", "tokens.css"), encoding="utf-8").read()))
+
+def lum_oklch(v):
+    """OKLCH (aus tokens.css) -> relative Leuchtdichte nach WCAG."""
+    parts = v.replace("%", "").split()
+    L, C, h = float(parts[0]) / 100, float(parts[1]), float(parts[2])
+    a_, b_ = C * math.cos(math.radians(h)), C * math.sin(math.radians(h))
+    l_ = (L + 0.3963377774 * a_ + 0.2158037573 * b_) ** 3
+    m_ = (L - 0.1055613458 * a_ - 0.0638541728 * b_) ** 3
+    s_ = (L - 0.0894841775 * a_ - 1.2914855480 * b_) ** 3
+    r = 4.0767416621 * l_ - 3.3077115913 * m_ + 0.2309699292 * s_
+    g = -1.2684380046 * l_ + 2.6097574011 * m_ - 0.3413193965 * s_
+    bl = -0.0041960863 * l_ - 0.7034186147 * m_ + 1.7076147010 * s_
+    r, g, bl = [min(1, max(0, c)) for c in (r, g, bl)]
+    return 0.2126 * r + 0.7152 * g + 0.0722 * bl
 
 def contrast(a, b):
-    la, lb = sorted((lum(a), lum(b)), reverse=True)
+    la, lb = sorted((lum_oklch(TOK[a]), lum_oklch(TOK[b])), reverse=True)
     return (la + 0.05) / (lb + 0.05)
 
-for fg, bg, label, need in [
-    ("#7A5A27", "#fbf8f2", "gold-text auf paper", 4.5), ("#7A5A27", "#f2eadf", "gold-text auf cream", 4.5), ("#7A5A27", "#fffefa", "gold-text auf white", 4.5),
-    ("#85642C", "#fffefa", "f1 auf white", 4.5), ("#85642C", "#f2eadf", "f1 auf f1-tint", 4.5),
-    ("#101D33", "#EDEBE6", "f2 (navy) auf f2-tint", 4.5), ("#515966", "#fffefa", "f3 auf white", 4.5), ("#515966", "#E2DCCE", "f3 auf f3-tint", 4.5),
-    ("#FDFCFA", "#101D33", "on-navy auf navy", 4.5), ("#C9D0DA", "#101D33", "on-navy-muted auf navy", 4.5), ("#CFAD6B", "#101D33", "gold-mid auf navy", 4.5),
-    ("#596578", "#fbf8f2", "muted auf paper", 4.5), ("#596578", "#f2eadf", "muted auf cream", 4.5), ("#596578", "#fffefa", "muted auf white", 4.5),
-    ("#FFFFFF", "#85642C", "weiss auf f1", 4.5), ("#FFFFFF", "#1D3153", "weiss auf navy-mid", 4.5), ("#FFFFFF", "#515966", "weiss auf f3", 4.5),
-    ("#FFFFFF", "#8E6C34", "weiss auf gold", 4.5), ("#101D33", "#f2eadf", "navy auf cream", 4.5),
+# Wayfind-Paare, wie sie auf der Seite vorkommen (Text 4.5:1, große Ziffern 3:1)
+for fg, bg, need in [
+    ("color-ink", "color-paper", 4.5), ("color-ink-2", "color-paper", 4.5), ("color-muted", "color-paper", 4.5),
+    ("color-muted", "color-paper-2", 4.5), ("color-ink", "color-paper-3", 4.5), ("color-accent", "color-paper", 4.5),
+    ("color-accent-ink", "color-accent", 4.5), ("color-paper", "color-ink", 4.5), ("color-on-ink-muted", "color-ink", 4.5),
+    ("color-on-ink-muted", "color-ink-2", 4.5), ("color-accent-2", "color-ink", 4.5), ("color-accent-2", "color-ink-2", 4.5),
+    ("color-paper", "color-ink-2", 4.5),
 ]:
     c = contrast(fg, bg)
-    if c < need: errors.append(f"Kontrast {label}: {c:.2f} < {need}")
+    if c < need: errors.append(f"Kontrast {fg} auf {bg}: {c:.2f} < {need}")
 
 sm_urls = re.findall(r"<loc>(.*?)</loc>", sm)
 llms = open(os.path.join(ROOT, "llms.txt"), encoding="utf-8").read()
@@ -177,19 +188,17 @@ for f, (txt, p) in pages.items():
     if '"speakable"' in txt and 'class="answer"' not in txt and 'class="lead"' not in txt: errors.append(f"{rel}: speakable ohne .answer")
 
 # S&D-Palette: in den Stylesheets nur Markenfarben erlaubt
-PAL = {"#101D33","#1D3153","#1B2F4D","#8E6C34","#CFAD6B","#DCC79F","#E8D3A4","#FFFEFA","#FDFCFA","#FBF8F2","#F2EADF","#EAE5DA","#E2DCCE","#BFB098","#E5DDD2","#596578","#515966","#767B84","#C9D0DA",
-       "#7A5A27","#85642C","#6A4E20","#27344A","#4F5B6E","#26364D","#EDEBE6","#FCFAF5","#F1E9DD","#987238","#D7BD87","#9F793D","#EAD8B2","#8C4037","#E3A397","#FFFFFF","#FFF","#000","#000000"}
+# Farben nur über Tokens (tokens.css); Formen eckig (Wayfind: Radius 0, Pillen nur über --radius-pill)
 for css in glob.glob(os.path.join(ROOT, "assets", "*.css")):
+    name = os.path.basename(css)
+    if name in ("tokens.css", "lab.build.css", "ki-readiness.css"):
+        continue
     txt = open(css, encoding="utf-8").read()
-    for h in set(m.upper() for m in re.findall(r"#[0-9a-fA-F]{6}\b|#[0-9a-fA-F]{3}\b", txt)):
-        if h not in PAL: errors.append(f"{os.path.basename(css)}: Farbe {h} nicht in der S&D-Palette")
-    for m in set(re.findall(r"rgba?\((\d+),\s*(\d+),\s*(\d+)", txt)):
-        if tuple(map(int, m)) not in {(16,29,51),(142,108,52),(207,173,107),(251,248,242),(255,255,255),(201,208,218),(0,0,0),(140,64,55)}: errors.append(f"{os.path.basename(css)}: rgba{m} nicht in der S&D-Palette")
+    if re.search(r"#[0-9a-fA-F]{3,8}\b|rgba?\(", re.sub(r"/\*.*?\*/", "", txt, flags=re.S)):
+        errors.append(f"{name}: Farbwert außerhalb von tokens.css")
     for m in re.finditer(r"border-radius:\s*([^;}]+)", txt):
-        v = m.group(1).strip()
-        if v not in ("0", "50%") : errors.append(f"{os.path.basename(css)}: border-radius {v} (S&D: null)")
-rawcss = open(os.path.join(ROOT, "assets", "visual.css"), encoding="utf-8").read()
-if "border-radius:50%" in rawcss.replace("object-fit:cover","") and "v-fc footer img{width:56px;height:56px;border-radius:50%" not in rawcss: errors.append("visual.css: runde Formen außer Porträts")
+        if m.group(1).strip() not in ("0", "var(--radius-pill)", "var(--radius-card)"):
+            errors.append(f"{name}: border-radius {m.group(1).strip()} (Wayfind: eckig)")
 
 # Preise nur auf der InnoLab-Seite
 for f, (txt, p_) in pages.items():

@@ -22,24 +22,18 @@ DOMAIN = "https://www.gap-lab.de"
 # Deutsche Pfade -> englische Pfade
 SLUGS = {
     "/": "/en",
-    "/leistungen": "/en/services",
     "/fokusfelder": "/en/focus-areas",
-    "/fokusfelder/strategie-vertrieb-innovation": "/en/focus-areas/strategy-sales-innovation",
-    "/fokusfelder/leadership-organisation": "/en/focus-areas/leadership-organisation",
-    "/fokusfelder/finance-transformation": "/en/focus-areas/finance-transformation",
     "/innolab": "/en/innolab",
     "/ki-readiness": "/en/ai-readiness",
     "/ueber-uns": "/en/about-us",
     "/kontakt": "/en/contact",
-    "/faq": "/en/faq",
-    "/glossar": "/en/glossary",
     "/impressum": "/en/legal-notice",
     "/datenschutz": "/en/privacy",
 }
 EN_TO_DE = {v: k for k, v in SLUGS.items()}
 
 # Skripte mit deutschen Texten: englische Kopie assets/<name>.en.js wird erzeugt
-JS_I18N = ["site.js", "v2.js", "faq.js", "innolab.js", "ki-readiness.js"]
+JS_I18N = ["lab.js", "ki-readiness.js"]
 
 BLOCK = {"p", "li", "h1", "h2", "h3", "h4", "h5", "h6", "dt", "dd", "summary", "figcaption", "td", "th", "label",
          "button", "option", "title", "blockquote", "caption", "legend", "text", "desc", "output", "textPath"}
@@ -47,7 +41,7 @@ INLINE = {"a", "strong", "em", "b", "i", "span", "small", "br", "abbr", "sup", "
           "time", "img", "svg", "del", "ins", "cite"}
 VOID = {"br", "img", "input", "meta", "link", "hr", "wbr", "source", "area", "base", "col", "embed", "param", "track"}
 RAW = {"script", "style"}
-ATTRS = {"alt", "title", "aria-label", "placeholder", "data-lines", "data-s0", "data-s2", "data-names", "data-label-open",
+ATTRS = {"alt", "title", "aria-label", "placeholder", "data-label", "data-lines", "data-s0", "data-s2", "data-names", "data-label-open",
          "data-label-close", "data-step", "data-of", "data-q", "data-all-open", "data-all-close"}
 META_CONTENT = {"description", "og:title", "og:description", "og:image:alt", "twitter:title", "twitter:description"}
 
@@ -396,7 +390,7 @@ def json_ld(tr, txt, where):
                     out[k] = v[:-4] + ".en.jpg"
                 elif k in ("url", "item") and t not in ("Organization", "WebSite"):
                     out[k] = url(v)
-                elif k == "@id" and isinstance(v, str) and re.search(r"#(webpage|breadcrumb|faq|vorgehen|stufen|service|app|termset)", v):
+                elif k == "@id" and isinstance(v, str) and re.search(r"#(webpage|breadcrumb|faq|vorgehen|formate|service|app)", v):
                     out[k] = url(v)
                 elif k == "name" and t in ("Organization", "Person", "CollegeOrUniversity", "WebSite", "PostalAddress"):
                     out[k] = v
@@ -450,8 +444,7 @@ def to_en(doc, de_path, tr, js_versions):
     doc = re.sub(r'(<script type="application/ld\+json">)(.*?)(</script>)',
                  lambda m: m.group(1) + json_ld(tr, m.group(2), where) + m.group(3), doc, flags=re.S)
     # Sprachumschalter: auf der englischen Seite zur deutschen Seite
-    doc = re.sub(r'<li class="lang">.*?</li>', lang_switch(de_path, "en"), doc, count=1, flags=re.S)
-    doc = re.sub(r'<a class="lang-m".*?</a>', lang_mobile(de_path, "en"), doc, count=1, flags=re.S)
+    doc = re.sub(r'<div class="lang".*?</div>', lang_cells(de_path, "en"), doc, count=1, flags=re.S)
     root = parse(doc)
     # Links umschreiben (außer Sprachumschalter)
     def fix(n):
@@ -485,29 +478,21 @@ def _en_target(de_path):
     return SLUGS.get(de_path) or (SLUGS["/"] if de_path == "/404" else None)
 
 
-GLOBE = '<svg class="ico" aria-hidden="true" focusable="false"><use href="#i-globe"/></svg>'
-
-
-def _lang_link(cls, de_path, current):
-    """Link zur jeweils anderen Sprache: Globus + Sprachkürzel."""
+def lang_cells(de_path, current):
+    """Sprachwahl als zwei Zellen (Wayfind-Auswahl): die aktive gefüllt, die andere als Link. Immer sichtbar."""
     e = _en_target(de_path)
     if not e:
         return ""
     if current == "de":
-        return f'<a class="{cls}" href="{e}" hreflang="en" lang="en" data-keep aria-label="English version" title="English version">{GLOBE}EN</a>'
-    de_href = "/" if de_path == "/404" else de_path
-    return f'<a class="{cls}" href="{de_href}" hreflang="de" lang="de" data-keep aria-label="Deutsche Fassung" title="Deutsche Fassung">{GLOBE}DE</a>'
-
-
-def lang_mobile(de_path, current):
-    """Handy/Tablet: immer sichtbarer Sprachknopf neben „Menü“."""
-    return _lang_link("lang-m", de_path, current)
-
-
-def lang_switch(de_path, current):
-    """Desktop: Sprachknopf in der Navigation zwischen FAQ und Erstgespräch."""
-    a = _lang_link("lang-alt", de_path, current)
-    return f'<li class="lang">{a}</li>' if a else ""
+        cells = ('<span aria-current="true">DE</span>'
+                 f'<a href="{e}" hreflang="en" lang="en" data-keep aria-label="EN, English version">EN</a>')
+        label = "Sprache"
+    else:
+        de_href = "/" if de_path == "/404" else de_path
+        cells = (f'<a href="{de_href}" hreflang="de" lang="de" data-keep aria-label="DE, Deutsche Fassung">DE</a>'
+                 '<span aria-current="true">EN</span>')
+        label = "Language"
+    return f'<div class="lang" role="group" aria-label="{label}" data-keep>{cells}</div>'
 
 
 def add_de_alternates(doc, de_path):
