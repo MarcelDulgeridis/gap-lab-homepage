@@ -41,10 +41,15 @@ SITE = {
     ),
     "knows_about": [
         "Personalentwicklung",
+        "Führungskräfteentwicklung",
         "Strategie, Vertrieb und Innovation",
+        "Vertriebstraining",
         "Verhandlungsführung und Rhetorik",
         "Leadership und Organisation",
+        "Change-Management",
         "Finance und Transformation",
+        "Finance für Nicht-Finanzer",
+        "Innovationsworkshops",
     ],
 }
 

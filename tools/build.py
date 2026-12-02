@@ -455,6 +455,7 @@ def llms(pages):
         "- Branche: Personalentwicklung, Weiterbildung, Beratung; Zielgruppe: Geschäftsleitungen, Personalverantwortliche, Führungskräfte, Bildungsträger",
         "- Leistungen: fünf InnoLab-Formate vor Ort (InnoLab Sprint, InnoLab Design, Learning Design 4.0, Change Leadership, Innovation Scorecard) sowie eigene Programme von der Konzeption bis zur Vermarktung",
         "- Fokusfelder: Strategie, Vertrieb & Innovation (Dr. Oliver Meschkat), Leadership & Organisation (Prof. Dr. Constantin Schubart), Finance & Transformation (Prof. Dr. Marcel Dulgeridis)",
+        "- Themen: Strategie und Zielbild, Vertrieb und Verhandlung, Innovation und Change, Rhetorik und Moderation; Rollen und Entscheidungswege, Führungskultur, Führungsgespräche, Veränderung führen; Finance für Nicht-Finanzer, Kennzahlen, Business Cases, Transformation wirtschaftlich planen",
         "- Angebote: fünf InnoLab-Formate vor Ort (Preise ausschließlich auf der InnoLab-Seite), kostenloser KI-Readiness-Check, kostenloses Erstgespräch (20 bis 30 Minuten, Microsoft Teams)",
         f"- Kontakt: {SITE['email']}, {SITE['phone']}; Termin: {DOMAIN}/kontakt",
         f"- LinkedIn: {SITE['linkedin']}",

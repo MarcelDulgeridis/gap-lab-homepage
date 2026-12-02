@@ -69,24 +69,17 @@ def netz():
 
 
 THEMEN = {
-    "oliver-meschkat": ["Strategie und Zielbild", "Vertrieb und Verkaufstraining", "Verhandlungsführung", "Rhetorik und Moderation", "Innovationsmanagement", "Change-Management"],
-    "constantin-schubart": ["Rollenklarheit", "Entscheidungswege", "Führungskultur", "Führungsgespräche", "Umgang mit Veränderung", "Zusammenarbeit im Team"],
-    "marcel-dulgeridis": ["Jahresabschluss lesen", "Kennzahlen deuten", "Wirtschaftlichkeit bewerten", "Business Case", "Budgets und Investitionen", "Finanzielle Wirkung von Veränderung"],
+    "strategie-vertrieb-innovation": ["Strategie und Zielbild", "Vertrieb und Verhandlung", "Innovation und Change", "Rhetorik und Moderation"],
+    "leadership-organisation": ["Rollen und Entscheidungswege", "Führungskultur", "Führungsgespräche", "Veränderung führen"],
+    "finance-transformation": ["Finance für Nicht-Finanzer", "Kennzahlen, die steuern", "Business Cases, die tragen", "Transformation wirtschaftlich planen"],
 }
 
 
 def themen():
     cols = []
-    for _code, anchor, name, _t, pk in LINIEN:
-        p = PARTNERS[pk]
-        lis = "".join(f"<li>{esc(t)}</li>" for t in THEMEN[pk])
-        cols.append(
-            '<div class="themen__col">'
-            f'<h3><a href="/fokusfelder#{anchor}">{name}</a></h3>'
-            f'<ul>{lis}</ul>'
-            f'<a class="themen__wer" href="/ueber-uns#{pk}"><img src="{esc(p["img"])}" alt="" width="96" height="96" loading="lazy" decoding="async"><span>{esc(p["name"])}</span></a>'
-            "</div>"
-        )
+    for _code, anchor, name, _t, _pk in LINIEN:
+        lis = "".join(f"<li>{esc(t)}</li>" for t in THEMEN[anchor])
+        cols.append(f'<div class="themen__col"><h3><a href="/fokusfelder#{anchor}">{name}</a></h3><ul>{lis}</ul></div>')
     return '<div class="themen">' + "".join(cols) + "</div>"
 
 
@@ -187,13 +180,13 @@ def home():
 """
     return {
         "path": "/", "short": "Start",
-        "title": "Personalentwicklung, die im Alltag ankommt | THE GAP Lab",
-        "description": "Personalentwicklung vor Ort: fünf Workshop-Formate an Ihrer echten Aufgabe, mit festem Ergebnis und Festpreis. Kostenloses Erstgespräch in 20 bis 30 Minuten.",
+        "title": "Personalentwicklung & Workshops in Nürnberg | THE GAP Lab",
+        "description": "Personalentwicklung aus Altdorf bei Nürnberg: fünf Workshop-Formate vor Ort, Themen von Vertrieb bis Finance, zum Festpreis. Kostenloses Erstgespräch.",
         "body": body, "priority": "1.0", "changefreq": "weekly", "llms_group": "Start",
         "og_image": "/assets/img/og-verbindet.jpg",
         "og_alt": "THE GAP Lab: Personalentwicklung, die im Alltag ankommt. Fünf Formate vor Ort, zum Festpreis.",
         "seo_topics": ["Personalentwicklung", "Innovation", "Führung"],
-        "seo_keywords": "Personalentwicklung, Workshop, Führungskräfteentwicklung, Innovation, Nürnberg",
+        "seo_keywords": "Personalentwicklung, Workshops, Führungskräfteentwicklung, Vertriebstraining, Verhandlungstraining, Finance für Nicht-Finanzer, Nürnberg",
     }
 
 
@@ -331,7 +324,7 @@ def formate():
     tabs = [(f["id"], esc(f["name"])) for f in FORMATS]
     prog = "".join(f"<li><b>{esc(n)}</b><span>{esc(q)}</span></li>" for n, q in PROGRAMM)
     body = (
-        hero("Fünf Formate, bei Ihnen vor Ort.", "Festpreise, klare Abläufe und ein Ergebnis, mit dem Ihr Team weiterarbeitet.",
+        hero("Fünf Workshop-Formate, bei Ihnen vor Ort.", "Festpreise, klare Abläufe und ein Ergebnis, mit dem Ihr Team weiterarbeitet.",
              '<a class="btn btn--go" href="/kontakt">Erstgespräch buchen</a><a class="btn" href="#preise">Festpreise</a>')
         + f"""
 <section class="board" aria-labelledby="formate-title">
@@ -364,8 +357,8 @@ def formate():
     )
     return {
         "path": "/innolab", "short": "Formate",
-        "title": "InnoLab: fünf Workshop-Formate mit Festpreis | THE GAP Lab",
-        "description": "Fünf InnoLab-Formate vor Ort, von Sprint bis Innovation Scorecard: Abläufe, Ergebnisse und Festpreise. Dazu ein kostenloses Erstgespräch.",
+        "title": "InnoLab: Workshop-Formate mit Festpreis | THE GAP Lab",
+        "description": "Innovationsworkshops und Trainings vor Ort, von InnoLab Sprint bis Innovation Scorecard: Abläufe, Ergebnisse, Festpreise. Kostenloses Erstgespräch.",
         "body": body, "priority": "0.9", "llms_group": "Angebot", "faqs": FAQ_FORMATE,
         "schema_type": "CollectionPage", "schema_nodes": innolab_schema(),
         "og_image": "/assets/img/og-innolab.jpg", "og_alt": "THE GAP Lab: fünf InnoLab-Formate vor Ort mit Festpreis.",
@@ -388,9 +381,10 @@ LINIEN_DETAIL = {
          ("Anwenden", "Führungsgespräche, Umgang mit Veränderung, Zusammenarbeit"),
          ("Verankern", "Reflexion eigener Führungssituationen")]),
     "finance-transformation": (
-        "Finanzverständnis macht Entscheidungen wirtschaftlich belastbar.",
-        [("Verstehen", "Jahresabschluss und Berichte lesen, Kennzahlen deuten"),
-         ("Bewerten", "Wirtschaftlichkeit, Business Case, finanzielle Wirkung"),
+        "Finance für alle, die entscheiden: Zahlen verstehen, Vorhaben wirtschaftlich steuern.",
+        [("Verstehen", "Jahresabschluss, Kennzahlen und Cashflow lesen"),
+         ("Bewerten", "Business Case aufbauen, Investitionen und Wirtschaftlichkeit prüfen"),
+         ("Planen", "Finanzielle Wirkung von Veränderungen abschätzen"),
          ("Anwenden", "Übung an Fallbeispielen")]),
 }
 
@@ -441,12 +435,12 @@ def fokusfelder():
     )
     return {
         "path": "/fokusfelder", "short": "Fokusfelder",
-        "title": "Fokusfelder: Strategie, Leadership, Finance | THE GAP Lab",
-        "description": "Drei Fokusfelder der Personalentwicklung: Strategie & Vertrieb, Leadership, Finance. Jedes mit festem Partner und kostenlosem Erstgespräch.",
+        "title": "Fokusfelder: Vertrieb, Führung, Finance | THE GAP Lab",
+        "description": "Personalentwicklung in drei Fokusfeldern: Vertrieb und Verhandlung, Führung und Organisation, Finance für Nicht-Finanzer. Mit kostenlosem Erstgespräch.",
         "body": body, "priority": "0.8", "llms_group": "Angebot", "schema_type": "CollectionPage", "schema_nodes": services,
         "og_image": "/assets/img/og-fokusfelder.jpg", "og_alt": "THE GAP Lab: drei Fokusfelder der Personalentwicklung.",
         "seo_topics": ["Personalentwicklung", "Führung", "Vertrieb", "Kennzahl"],
-        "seo_keywords": "Fokusfelder, Führungskräfteentwicklung, Vertriebstraining, Verhandlungstraining, Finance für Nicht-Finanzer",
+        "seo_keywords": "Fokusfelder, Führungskräfteentwicklung, Vertriebstraining, Verhandlungstraining, Change-Management, Finance für Nicht-Finanzer, Business Case",
     }
 
 
@@ -491,7 +485,7 @@ def ueber_uns():
     )
     return {
         "path": "/ueber-uns", "short": "Über uns",
-        "title": "Über uns: drei Partner, eine GmbH | THE GAP Lab",
+        "title": "Über uns: Partner aus Hochschule und Praxis | THE GAP Lab",
         "description": "Die The Gap Lab GmbH in Altdorf bei Nürnberg: drei Partner aus Hochschule und Praxis, Tochter der Schubart & Dulgeridis GmbH. Kostenloses Erstgespräch.",
         "body": body, "priority": "0.8", "llms_group": "Unternehmen", "schema_type": "AboutPage",
         "schema_nodes": [person_node(k, full=True) for k in PARTNERS],
@@ -513,7 +507,7 @@ FAQ_KONTAKT = [
 
 def kontakt():
     body = (
-        hero("Ein Termin, drei Ansprechpartner.", "20 bis 30 Minuten per Microsoft Teams, kostenlos. Wählen Sie den Partner Ihres Fokusfelds.",
+        hero("Ein Erstgespräch, drei Ansprechpartner.", "20 bis 30 Minuten per Microsoft Teams, kostenlos. Wählen Sie den Partner Ihres Fokusfelds.",
              f'<a class="btn btn--go" href="{SITE["booking_url"]}">Termin wählen</a><a class="btn" href="mailto:{MAIL}?subject=Anfrage%20THE%20GAP%20Lab">E-Mail schreiben</a>')
         + f"""
 <section class="sec sec--s" aria-labelledby="wer-title">

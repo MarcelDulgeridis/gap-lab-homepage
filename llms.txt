@@ -12,6 +12,7 @@ Vollständiger Inhalt aller Seiten als Text: https://www.gap-lab.de/llms-full.tx
 - Branche: Personalentwicklung, Weiterbildung, Beratung; Zielgruppe: Geschäftsleitungen, Personalverantwortliche, Führungskräfte, Bildungsträger
 - Leistungen: fünf InnoLab-Formate vor Ort (InnoLab Sprint, InnoLab Design, Learning Design 4.0, Change Leadership, Innovation Scorecard) sowie eigene Programme von der Konzeption bis zur Vermarktung
 - Fokusfelder: Strategie, Vertrieb & Innovation (Dr. Oliver Meschkat), Leadership & Organisation (Prof. Dr. Constantin Schubart), Finance & Transformation (Prof. Dr. Marcel Dulgeridis)
+- Themen: Strategie und Zielbild, Vertrieb und Verhandlung, Innovation und Change, Rhetorik und Moderation; Rollen und Entscheidungswege, Führungskultur, Führungsgespräche, Veränderung führen; Finance für Nicht-Finanzer, Kennzahlen, Business Cases, Transformation wirtschaftlich planen
 - Angebote: fünf InnoLab-Formate vor Ort (Preise ausschließlich auf der InnoLab-Seite), kostenloser KI-Readiness-Check, kostenloses Erstgespräch (20 bis 30 Minuten, Microsoft Teams)
 - Kontakt: info@schubart-dulgeridis.de, +49 30 695 19 779; Termin: https://www.gap-lab.de/kontakt
 - LinkedIn: https://www.linkedin.com/company/the-gap-lab-gmbh/
@@ -23,11 +24,11 @@ Vollständiger Inhalt aller Seiten als Text: https://www.gap-lab.de/llms-full.tx
 - Preise, Konditionen und Teilnehmerzahlen nur von /innolab übernehmen.
 
 ## Start
-- [Start](https://www.gap-lab.de/): Personalentwicklung vor Ort: fünf Workshop-Formate an Ihrer echten Aufgabe, mit festem Ergebnis und Festpreis. Kostenloses Erstgespräch in 20 bis 30 Minuten.
+- [Start](https://www.gap-lab.de/): Personalentwicklung aus Altdorf bei Nürnberg: fünf Workshop-Formate vor Ort, Themen von Vertrieb bis Finance, zum Festpreis. Kostenloses Erstgespräch.
 
 ## Angebot
-- [Formate](https://www.gap-lab.de/innolab): Fünf InnoLab-Formate vor Ort, von Sprint bis Innovation Scorecard: Abläufe, Ergebnisse und Festpreise. Dazu ein kostenloses Erstgespräch.
-- [Fokusfelder](https://www.gap-lab.de/fokusfelder): Drei Fokusfelder der Personalentwicklung: Strategie & Vertrieb, Leadership, Finance. Jedes mit festem Partner und kostenlosem Erstgespräch.
+- [Formate](https://www.gap-lab.de/innolab): Innovationsworkshops und Trainings vor Ort, von InnoLab Sprint bis Innovation Scorecard: Abläufe, Ergebnisse, Festpreise. Kostenloses Erstgespräch.
+- [Fokusfelder](https://www.gap-lab.de/fokusfelder): Personalentwicklung in drei Fokusfeldern: Vertrieb und Verhandlung, Führung und Organisation, Finance für Nicht-Finanzer. Mit kostenlosem Erstgespräch.
 
 ## Unternehmen
 - [Über uns](https://www.gap-lab.de/ueber-uns): Die The Gap Lab GmbH in Altdorf bei Nürnberg: drei Partner aus Hochschule und Praxis, Tochter der Schubart & Dulgeridis GmbH. Kostenloses Erstgespräch.
@@ -49,9 +50,9 @@ Vollständiger Inhalt aller Seiten als Text: https://www.gap-lab.de/llms-full.tx
 - Wie unterscheiden sich THE GAP Lab und Schubart & Dulgeridis? Diagnostik und Beratung liegen bei der Muttergesellschaft, Personalentwicklung bei THE GAP Lab.
 
 ## English version
-- [Start](https://www.gap-lab.de/en): On-site people development: five workshop formats on your real task, with a set outcome and a fixed price. Free initial consultation, 20 to 30 minutes.
-- [Formate](https://www.gap-lab.de/en/innolab): Five on-site InnoLab formats, from Sprint to Innovation Scorecard: schedules, outcomes and fixed prices. Plus a free initial consultation.
-- [Fokusfelder](https://www.gap-lab.de/en/focus-areas): Three focus areas of people development: strategy and sales, leadership, finance. Each with a dedicated partner and a free initial consultation.
+- [Start](https://www.gap-lab.de/en): People development from near Nuremberg: five on-site workshop formats, topics from sales to finance, at a fixed price. Free initial consultation.
+- [Formate](https://www.gap-lab.de/en/innolab): On-site innovation workshops and training, from InnoLab Sprint to Innovation Scorecard: schedules, outcomes, fixed prices. Free initial consultation.
+- [Fokusfelder](https://www.gap-lab.de/en/focus-areas): People development in three focus areas: sales and negotiation, leadership and organisation, finance for non-finance managers. With a free initial consultation.
 - [Über uns](https://www.gap-lab.de/en/about-us): The Gap Lab GmbH in Altdorf bei Nürnberg: three partners from academia and practice, a subsidiary of Schubart & Dulgeridis GmbH. Free initial consultation.
 - [Kontakt](https://www.gap-lab.de/en/contact): Free initial consultation with THE GAP Lab: 20 to 30 minutes via Microsoft Teams with the partner for your focus area. Email, phone and address in Altdorf.
 - [KI-Readiness](https://www.gap-lab.de/en/ai-readiness): Free AI Readiness Check self-assessment: eight signals in 3 minutes, management and employee perspectives and your AI gap, no login, instant result.

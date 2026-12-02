@@ -83,10 +83,10 @@ def board_ki():
 
 JOBS = [
     ("/assets/img/og-verbindet.jpg", "Personalentwicklung, die im Alltag ankommt.", board_formats, ""),
-    ("/assets/img/og-innolab.jpg", "Fünf Formate, bei Ihnen vor Ort.", board_formats, ""),
+    ("/assets/img/og-innolab.jpg", "Fünf Workshop-Formate, bei Ihnen vor Ort.", board_formats, ""),
     ("/assets/img/og-fokusfelder.jpg", "Drei Fokusfelder mit festem Partner.", board_lines, ""),
     ("/assets/img/og-ueber-uns.jpg", "Drei Partner, eine GmbH.", board_partners, ""),
-    ("/assets/img/og-kontakt.jpg", "Ein Termin, drei Ansprechpartner.", board_kontakt, ""),
+    ("/assets/img/og-kontakt.jpg", "Ein Erstgespräch, drei Ansprechpartner.", board_kontakt, ""),
     ("/assets/img/og-ki-readiness.jpg", "Ihr KI-Gap in drei Minuten.", board_ki, "cobalt"),
 ]
 
