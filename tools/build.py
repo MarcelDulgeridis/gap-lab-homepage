@@ -325,7 +325,7 @@ def render(page):
 <meta name="twitter:image" content="{og_img}">
 <meta name="theme-color" content="#090811">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png?v=3">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/assets/fonts/outfit-latin-500.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/onest-latin-400.woff2" as="font" type="font/woff2" crossorigin>

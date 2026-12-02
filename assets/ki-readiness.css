@@ -340,3 +340,10 @@
 .kic b{min-height:0}
 .kic .k-more{margin-top: 22px; font: 700 14px/1.5 var(--display); color: var(--muted);}
 .kic .k-more a{color: var(--navy); text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 3px;}
+
+/* Hinweis für Wiederkehrende (Ergebnis ansehen, fortsetzen, neu starten) */
+#returnBox { flex-wrap: wrap; }
+#returnBox[hidden] { display: none; }
+#returnBox .return__text { flex: 1; min-width: 180px; }
+#returnBox .return__actions { flex-wrap: wrap; }
+#returnBox .k-btn { min-height: 44px; padding: 0 16px; }
