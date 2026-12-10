@@ -619,6 +619,16 @@ html { background: var(--color-paper-2); }
 }
 /* Druck: alle Formate bzw. Fokusfelder statt nur des gewählten Reiters */
 @media print {
+  /* Browser drucken Hintergründe standardmäßig nicht: dunkle Bereiche erhalten dunkle Schrift auf Weiß.
+     Der KI-Check (.kic) druckt seine Auswertung wie bisher im eigenen Farbschema. */
+  main > :not(.kic) {
+    --color-night: var(--color-paper-3); --color-night-2: var(--color-paper-3); --color-night-rule: var(--color-rule);
+    --color-on-night: var(--color-ink); --color-on-night-muted: var(--color-muted);
+    --color-accent-night: var(--color-accent); --color-accent-fill-night: var(--color-accent);
+  }
+  main > :not(.kic) :is(.btn, .k-btn) { background: none !important; color: var(--color-ink) !important; border: 1px solid var(--color-ink) !important; }
+  .gapline__bar, .gapline__sq, .ki-demo__bar, .ki-demo__fill, .duo__list li::before { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .kic .toast { display: none !important; }
   [data-switch] .seg { display: none; }
   [data-switch] [role="tabpanel"][hidden] { display: block !important; }
   [data-switch] [role="tabpanel"] { break-inside: avoid; margin-bottom: var(--space-xl); }
