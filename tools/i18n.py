@@ -351,7 +351,17 @@ class Translator:
 
 
 # ------------------------------------------------------------------ Seiten
+# Links zur Muttergesellschaft: auf englischen Seiten auf deren englische Fassung
+SD = "https://www.schubart-dulgeridis.de"
+SD_EN = {SD + "/": SD + "/en", SD + "/kontakt": SD + "/en/contact", SD + "/impressum": SD + "/en/legal-notice",
+         SD + "/datenschutz": SD + "/en/privacy", SD + "/constantin-schubart": SD + "/en/constantin-schubart",
+         SD + "/marcel-dulgeridis": SD + "/en/marcel-dulgeridis"}
+
+
 def link_map(href):
+    if href.startswith(SD):
+        path, sep, rest = href.partition("#")
+        return SD_EN.get(path, href) + (sep + rest if sep and path in SD_EN else "")
     if not href.startswith("/") or href.startswith("//"):
         return href
     path, sep, rest = href.partition("#")

@@ -83,10 +83,10 @@ PARTNERS = {
         "long_bio": "Professor für Betriebswirtschaftslehre an der IU Internationalen Hochschule. Betrachtet Rollen im Zusammenspiel von Strategie, Kultur und Führung.",
         "schema_desc": "Professor für Betriebswirtschaftslehre an der IU Internationalen Hochschule und Geschäftsführer der The Gap Lab GmbH. Fokus: Leadership & Organisation.",
         "img": "/assets/img/portrait-constantin-schubart.webp",
-        "sd_url": "https://www.schubart-dulgeridis.de/ueber-uns#constantin-schubart",
+        "sd_url": "https://www.schubart-dulgeridis.de/constantin-schubart",
         "linkedin": "https://www.linkedin.com/in/constantin-schubart-384ab517/",
         "same_as": [
-            "https://www.schubart-dulgeridis.de/ueber-uns#constantin-schubart",
+            "https://www.schubart-dulgeridis.de/constantin-schubart",
             "https://www.linkedin.com/in/constantin-schubart-384ab517/",
         ],
         "fokus_path": "/fokusfelder/leadership-organisation",
@@ -101,10 +101,9 @@ PARTNERS = {
         "long_bio": "Marketing- und Sales-Management, Personalentwicklung, Innovations- und Change-Management. Trainer und Berater seit 2010 zu Leadership, Teambuilding, Verhandlungsführung, Verkaufstraining, Konfliktmanagement, strategischem Management, Rhetorik, Moderation und Kommunikation.",
         "schema_desc": "Partner der The Gap Lab GmbH für Marketing- und Sales-Management, Personalentwicklung sowie Innovations- und Change-Management. Trainer und Berater seit 2010.",
         "img": "/assets/img/portrait-oliver-meschkat.jpg",
-        "sd_url": "https://www.schubart-dulgeridis.de/ueber-uns#oliver-meschkat",
+        "sd_url": None,  # kein Profil auf schubart-dulgeridis.de
         "linkedin": "https://www.linkedin.com/in/dr-oliver-meschkat-a8a80b58/",
         "same_as": [
-            "https://www.schubart-dulgeridis.de/ueber-uns#oliver-meschkat",
             "https://www.linkedin.com/in/dr-oliver-meschkat-a8a80b58/",
         ],
         "fokus_path": "/fokusfelder/strategie-vertrieb-innovation",
@@ -119,10 +118,10 @@ PARTNERS = {
         "long_bio": "Professor für Betriebswirtschaftslehre an der IU Internationalen Hochschule (Campus Regensburg). Schwerpunkt Rechnungswesen und Finanzberichterstattung.",
         "schema_desc": "Professor für Betriebswirtschaftslehre an der IU Internationalen Hochschule mit Schwerpunkt Rechnungswesen und Finanzberichterstattung. Partner der The Gap Lab GmbH.",
         "img": "/assets/img/portrait-marcel-dulgeridis.webp",
-        "sd_url": "https://www.schubart-dulgeridis.de/ueber-uns#marcel-dulgeridis",
+        "sd_url": "https://www.schubart-dulgeridis.de/marcel-dulgeridis",
         "linkedin": "https://www.linkedin.com/in/marceldulgeridis/",
         "same_as": [
-            "https://www.schubart-dulgeridis.de/ueber-uns#marcel-dulgeridis",
+            "https://www.schubart-dulgeridis.de/marcel-dulgeridis",
             "https://www.linkedin.com/in/marceldulgeridis/",
             "https://www.iu.de/hochschule/lehrende/dulgeridis-marcel/",
         ],

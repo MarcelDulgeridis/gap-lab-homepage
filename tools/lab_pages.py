@@ -475,7 +475,7 @@ def ueber_uns():
   <img src="{esc(p["img"])}" alt="{esc(p["name"])}" width="448" height="448" loading="lazy" decoding="async">
   <div class="team__name"><h3>{esc(p["name"])}</h3><p>{esc(p["job_title"])}</p></div>
   <div class="team__text"><p>{esc(p["long_bio"])}</p>
-    <p class="team__links"><a href="{esc(p["sd_url"])}">Profil bei S&amp;D</a><a href="{esc(p["linkedin"])}">LinkedIn</a></p></div>
+    <p class="team__links">{f'<a href="{esc(p["sd_url"])}">Profil bei S&amp;D</a>' if p.get("sd_url") else ""}<a href="{esc(p["linkedin"])}">LinkedIn</a></p></div>
 </li>""")
     body = (
         hero("Drei Partner, eine GmbH.", "Die The Gap Lab GmbH mit Sitz in Altdorf bei Nürnberg ist eine Tochter der Schubart &amp; Dulgeridis GmbH.",
