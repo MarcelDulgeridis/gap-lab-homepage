@@ -28,7 +28,7 @@ FORMATS = [
             ("Tag 2 · Verstehen", "Kunde und Markt", "Persona, Kaufmotive, PESTEL, Five Forces, Point of View."),
             ("Tag 3 · Ideen", "Vom Einfall zum Modell", "Brainwriting, Morphologischer Kasten, Walt-Disney-Methode, Prototyp in 3D."),
             ("Tag 4 · Umsetzen", "Geschäftsmodell", "Business Model Canvas, Nutzenpyramide, Kernbotschaften, Kanban und Scrum."),
-            ("Tag 5 · Pitch", "Die Höhle der Löwen", "Fünf-Minuten-Pitch vor Entscheidern, gemeinsame Bewertung, Transferplan."),
+            ("Tag 5 · Pitch", "Auf dem Prüfstand", "Fünf-Minuten-Pitch vor Entscheidern, gemeinsame Bewertung, Transferplan."),
         ],
         "nutzen": [
             ("Prototypen statt Folien.", "Nach fünf Tagen liegen ausgearbeitete Lösungsansätze für Ihre eigene Fragestellung vor, mit Geschäftsmodell und Pitch."),
