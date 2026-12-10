@@ -26,8 +26,8 @@ SITE = {
     "parent_id": "https://www.schubart-dulgeridis.de/#organization",
     "booking_url": "https://www.schubart-dulgeridis.de/kontakt",
     "published": "2026-10-06",
-    "modified": "2026-12-02",
-    "modified_de": "2. Dezember 2026",
+    "modified": "2026-12-10",
+    "modified_de": "10. Dezember 2026",
     "org_description": (
         "The Gap Lab GmbH (THE GAP Lab) mit Sitz in Altdorf bei Nürnberg bietet Personalentwicklung in fünf "
         "Workshop-Formaten bei Kunden vor Ort an, an deren echter Aufgabe und zum Festpreis. Themen aus drei Fokusfeldern: "
