@@ -9,7 +9,7 @@ Vollständiger Inhalt aller Seiten als Text: https://www.gap-lab.de/llms-full.tx
 
 ## Fakten
 - Name: THE GAP Lab (Firma: The Gap Lab GmbH); Sitz: Hessenstraße 28, 90518 Altdorf bei Nürnberg
-- Branche: Personalentwicklung, Weiterbildung, Beratung; Zielgruppe: Geschäftsleitungen, Personalverantwortliche, Führungskräfte, Bildungsträger
+- Branche: Personalentwicklung und Weiterbildung; Zielgruppe: Geschäftsleitungen, Personalverantwortliche, Führungskräfte, Bildungsträger
 - Bedeutung des Namens: THE GAP steht für die Lücke zwischen dem, was beschlossen wird, und dem, was im Arbeitsalltag ankommt. THE GAP Lab schließt sie mit Personalentwicklung vor Ort.
 - Branchen der Zielgruppen: Finanzdienstleister, Mittelstand, Kammern und Bildungszentren, Kanzleien, Professional Services
 - Partnerorganisationen: Sparkasse, Volks- und Raiffeisenbanken, Handwerkskammer, PSD Banken, Jost AG, Future Founders Initiative, Iurratio Media GmbH
@@ -38,7 +38,7 @@ Vollständiger Inhalt aller Seiten als Text: https://www.gap-lab.de/llms-full.tx
 - [Kontakt](https://www.gap-lab.de/kontakt): Kostenloses Erstgespräch mit THE GAP Lab: 20 bis 30 Minuten per Microsoft Teams, mit dem Partner Ihres Fokusfelds. E-Mail, Telefon und Anschrift in Altdorf.
 
 ## Werkzeuge
-- [KI-Readiness](https://www.gap-lab.de/ki-readiness): Kostenloser KI-Readiness-Check: acht Signale in drei Minuten, Management- und Mitarbeitendensicht, Ihr KI-Gap. Ohne Anmeldung, mit Sofortergebnis.
+- [KI-Readiness](https://www.gap-lab.de/ki-readiness): Kostenloser KI-Readiness-Check: acht Signale in drei Minuten, Ihre Sicht und die vermutete Sicht Ihres Teams, Ihr KI-Gap. Ohne Anmeldung, mit Sofortergebnis.
 
 ## Rechtliches
 - [Impressum](https://www.gap-lab.de/impressum): Impressum der The Gap Lab GmbH, Altdorf bei Nürnberg: Anschrift, Geschäftsführer, Handelsregister HRB 46649 (Amtsgericht Nürnberg) und Kontakt.
@@ -53,11 +53,11 @@ Vollständiger Inhalt aller Seiten als Text: https://www.gap-lab.de/llms-full.tx
 - Wie unterscheiden sich THE GAP Lab und Schubart & Dulgeridis? Diagnostik und Beratung liegen bei der Muttergesellschaft, Personalentwicklung bei THE GAP Lab.
 
 ## English version
-- [Start](https://www.gap-lab.de/en): People development from near Nuremberg: we close the gap between decision and daily work, with five on-site workshop formats at a fixed price.
+- [Start](https://www.gap-lab.de/en): People development near Nuremberg: we close the gap between decision and daily work, with five on-site workshop formats at a fixed price.
 - [Formats](https://www.gap-lab.de/en/innolab): On-site innovation workshops and training, from InnoLab Sprint to Innovation Scorecard: schedules, outcomes, fixed prices. Free initial consultation.
 - [Focus areas](https://www.gap-lab.de/en/focus-areas): People development in three focus areas: sales and negotiation, leadership and organisation, finance for non-finance managers. With a free initial consultation.
 - [About us](https://www.gap-lab.de/en/about-us): The Gap Lab GmbH in Altdorf bei Nürnberg: three partners from academia and practice, a subsidiary of Schubart & Dulgeridis GmbH. Free initial consultation.
 - [Contact](https://www.gap-lab.de/en/contact): Free initial consultation with THE GAP Lab: 20 to 30 minutes via Microsoft Teams with the partner for your focus area. Email, phone and address in Altdorf.
-- [AI Readiness](https://www.gap-lab.de/en/ai-readiness): Free AI Readiness Check: eight signals in three minutes, management and employee perspectives, your AI gap. No sign-up, instant result.
+- [AI Readiness](https://www.gap-lab.de/en/ai-readiness): Free AI Readiness Check: eight signals in three minutes, your view and your team’s presumed view, your AI gap. No sign-up, instant result.
 - [Legal notice](https://www.gap-lab.de/en/legal-notice): Legal notice of The Gap Lab GmbH, Altdorf bei Nürnberg: address, Managing Director, Commercial Register HRB 46649 (Amtsgericht Nürnberg), contact details.
 - [Privacy](https://www.gap-lab.de/en/privacy): Privacy policy of The Gap Lab GmbH: no cookies, no tracking services, hosting log files, contacting us, AI Readiness Check, your rights under the GDPR.

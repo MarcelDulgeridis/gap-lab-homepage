@@ -7,9 +7,9 @@ from helpers import esc
 
 HERE = os.path.dirname(__file__)
 
-TITLE = "KI-Readiness-Check — Ihr KI-Gap in 3 Minuten | THE GAP Lab"
-DESC = ("Kostenloser KI-Readiness-Check in 3 Minuten: Acht Signale, Management- und Mitarbeitendensicht "
-        "und Ihr KI-Gap, ohne Login und mit sofortigem Ergebnis.")
+TITLE = "KI-Readiness-Check: Ihr KI-Gap in 3 Minuten | THE GAP Lab"
+DESC = ("Kostenloser KI-Readiness-Check in 3 Minuten: acht Signale, Ihre Sicht und die vermutete Sicht Ihres Teams, "
+        "Ihr KI-Gap. Ohne Anmeldung, mit sofortigem Ergebnis.")
 
 
 def _read(name):
@@ -32,13 +32,13 @@ def ki_readiness():
         "priority": "0.8", "llms_group": "Werkzeuge", "faqs": faqs,
         "show_stand": False, "modified": "2026-11-04",
         "og_image": "/assets/img/og-ki-readiness.jpg", "og_image_height": 630,
-        "og_alt": "KI-Readiness-Check von THE GAP Lab: Management- und Mitarbeitendensicht im Vergleich",
+        "og_alt": "KI-Readiness-Check von THE GAP Lab: eigene Sicht und vermutete Teamsicht im Vergleich",
         "styles": ["/assets/ki-readiness.css"], "scripts": ["/assets/ki-readiness.js"], "speakable": False,
         "schema_nodes": [{
             "@type": "WebApplication", "@id": "https://www.gap-lab.de/ki-readiness#app", "name": "KI-Readiness-Check",
             "url": "https://www.gap-lab.de/ki-readiness", "applicationCategory": "BusinessApplication", "operatingSystem": "Browser",
             "inLanguage": "de-DE", "isAccessibleForFree": True,
-            "description": "Kostenloser Check in drei Minuten: acht Signale zur KI-Reife einer Organisation, Management- und Mitarbeitendensicht, KI-Gap und Handlungsfeld.",
+            "description": "Kostenloser Check in drei Minuten: acht Signale zur KI-Reife einer Organisation, eigene Sicht und vermutete Teamsicht, KI-Gap und Handlungsfeld.",
             "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"},
             "provider": {"@id": "https://www.gap-lab.de/#organization"},
         }],

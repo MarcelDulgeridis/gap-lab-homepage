@@ -430,6 +430,7 @@ def to_en(doc, de_path, tr, js_versions):
     url_en = DOMAIN + en
     # Kopf: Sprache, Canonical, hreflang, og:url, og:locale
     doc = doc.replace('<html lang="de">', '<html lang="en">', 1)
+    doc = doc.replace("subject=Anfrage%20THE%20GAP%20Lab", "subject=THE%20GAP%20Lab%20enquiry")  # Betreffzeile der E-Mail-Links
     doc = doc.replace(f'<link rel="canonical" href="{url_de}">', f'<link rel="canonical" href="{url_en}">', 1)
     doc = doc.replace(f'<meta property="og:url" content="{url_de}">', f'<meta property="og:url" content="{url_en}">', 1)
     doc = doc.replace('\n<meta property="og:locale:alternate" content="en_GB">', "")

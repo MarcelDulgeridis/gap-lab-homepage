@@ -29,7 +29,7 @@
       { id: "governance", no: "04", label: "Governance & Recht",
         prompt: "Es gibt verbindliche Regeln zur KI-Nutzung: freigegebene Tools, Datenschutz, Vertraulichkeit und Prüfpflichten.",
         why: "Fehlen klare Regeln, entsteht Schatten-KI mit Haftungs- und Reputationsrisiko.",
-        action: "Eine einseitige KI-Nutzungsrichtlinie mit Tool-Freigabeliste, Datenklassen und Vier-Augen-Regel verabschieden." },
+        action: "Eine KI-Nutzungsrichtlinie auf einer Seite mit Tool-Freigabeliste, Datenklassen und Vier-Augen-Regel verabschieden." },
       { id: "skills", no: "05", label: "Kompetenzen",
         prompt: "Mitarbeitende können KI sicher anwenden und Ergebnisse fachlich prüfen. Es gibt Schulungen und Ansprechpersonen.",
         why: "Die EU-KI-Verordnung verlangt KI-Kompetenz. Ohne sie steigt das Risiko von Fehlanwendung.",
@@ -63,19 +63,17 @@
     };
 
     var LEVELS = {
-      Focused: { title: "KI-ready mit klaren Hebeln", copy: "Ihre Organisation hat eine starke Basis. Jetzt geht es darum, Wirkung zu belegen und zu skalieren." },
-      Material: { title: "Auf dem Weg, mit Bremsen", copy: "Die Richtung stimmt, aber einzelne Felder bremsen spürbar, bevor KI im Alltag Wirkung entfaltet." },
-      High: { title: "Das Fundament fehlt noch", copy: "KI-Ambition und organisatorische Realität liegen deutlich auseinander. Investitionen laufen Gefahr, zu verpuffen." },
-      Critical: { title: "Frühe Phase mit Risiko", copy: "Bevor weitere KI-Tools ausgerollt werden, braucht es Zielbild, Regeln und Befähigung." }
+      Focused: { title: "KI-ready mit klaren Hebeln.", copy: "Ihre Organisation hat eine starke Basis. Jetzt geht es darum, Wirkung zu belegen und zu skalieren." },
+      Material: { title: "Auf dem Weg, mit Bremsen.", copy: "Die Richtung stimmt, aber einzelne Felder bremsen spürbar, bevor KI im Alltag Wirkung entfaltet." },
+      High: { title: "Das Fundament fehlt noch.", copy: "KI-Ambition und organisatorische Realität liegen deutlich auseinander. Investitionen laufen Gefahr, zu verpuffen." },
+      Critical: { title: "Frühe Phase mit Risiko.", copy: "Bevor weitere KI-Tools ausgerollt werden, braucht es Zielbild, Regeln und Befähigung." }
     };
 
     var STORE_KEY = "the-gap-ki-check-v1";
-    var LEAD_QUEUE_KEY = "the-gap-sa-leads";
     // Gespeicherter Stand verfällt nach 30 Tagen, damit niemand Wochen später in einem alten Ergebnis landet
     var KEEP_DAYS = 30;
     var $ = function (id) { return document.getElementById(id); };
     var state = load() || fresh();
-    var tracking = captureTracking();
     var VS = parseVs();
     var TEAM = parseTeam();
     var teamData = null;
@@ -87,6 +85,7 @@
         if (!s || !s.self) return null;
         if (s.savedAt && Date.now() - s.savedAt > KEEP_DAYS * 864e5) { localStorage.removeItem(STORE_KEY); return null; }
         if (!s.savedAt) s.savedAt = Date.now();
+        delete s.email;
         return s;
       } catch (e) { return null; }
     }
@@ -95,21 +94,9 @@
     function complete(q) { return state.self[q.id] !== undefined && state.team[q.id] !== undefined; }
     function doneCount() { return SIGNALS.filter(complete).length; }
 
-    // UTM-Parameter und LinkedIn-Klick-ID merken, damit sie auch nach Neuladen mit dem Lead gespeichert werden
-    function captureTracking() {
-      var p = new URLSearchParams(location.search), t = {};
-      ["utm_source", "utm_medium", "utm_campaign", "utm_content", "ref", "li_fat_id"].forEach(function (k) { if (p.get(k)) t[k] = p.get(k).slice(0, 80); });
-      try {
-        if (Object.keys(t).length) sessionStorage.setItem("the-gap-utm", JSON.stringify(t));
-        else t = JSON.parse(sessionStorage.getItem("the-gap-utm") || "{}");
-      } catch (e) {}
-      return t;
-    }
-    function referrerString() {
-      var t = tracking;
-      if (t.utm_source || t.utm_campaign) return [t.utm_source, t.utm_medium, t.utm_campaign, t.utm_content].map(function (x) { return x || "-"; }).join("|").slice(0, 200);
-      return (t.ref || document.referrer || "").slice(0, 200) || null;
-    }
+    // Datensparsam: Der Check erfasst keine Kampagnenparameter, Klick-IDs oder Herkunftsseiten.
+    // Reste früherer Versionen werden beim Laden aus dem Browser entfernt.
+    try { sessionStorage.removeItem("the-gap-utm"); localStorage.removeItem("the-gap-sa-leads"); } catch (e) {}
 
     // Vergleich ohne Backend: Die Eigeneinschätzung der einladenden Person steckt als 8 Ziffern im Link (?vs=31213320)
     function parseVs() {
@@ -146,7 +133,7 @@
     function teamCode() { return state.teamCode || TEAM; }
     function teamUrl(code) {
       var base = CONFIG.shareUrl || (location.origin + location.pathname);
-      return base + "?team=" + code + "&utm_source=team&utm_medium=referral&utm_campaign=ki-readiness-check";
+      return base + "?team=" + code;
     }
     function teamError(msg) { $("teamError").textContent = msg; $("teamError").hidden = !msg; }
     function teamFail(err) { console.warn("[THE GAP] Team-Modus:", err); teamError("Das Teambild ist gerade nicht erreichbar. Bitte versuchen Sie es später erneut."); }
@@ -188,7 +175,7 @@
       if (!(code && joined)) return;
       $("teamLink").value = teamUrl(code);
       $("teamMailBtn").href = "mailto:?subject=" + encodeURIComponent("Unser KI-Teambild: 3 Minuten, anonym") +
-        "&body=" + encodeURIComponent(teamInviteText() + "\n\n" + teamUrl(code) + "\n\nEs werden keine Namen oder E-Mail-Adressen gespeichert. Das Teambild zeigt nur Durchschnittswerte, erst ab 5 Antworten.");
+        "&body=" + encodeURIComponent(teamInviteText() + "\n\n" + teamUrl(code) + "\n\nEs werden keine Namen oder E-Mail-Adressen gespeichert. Das Teambild zeigt nur zusammengefasste Werte, erst ab 5 Antworten.");
       var d = teamData || { count: 1, max: CONFIG.teamMax, ready: false };
       var left = Math.max(0, CONFIG.teamMinGroup - d.count);
       $("teamTitle").textContent = d.ready ? "Ihr Teambild" : "Noch " + left + (left === 1 ? " Antwort" : " Antworten") + " bis zum Teambild";
@@ -203,7 +190,7 @@
       $("teamResult").hidden = !d.ready;
       if (!d.ready) return;
       var me = SIGNALS.map(function (q) { return (state.self[q.id] || 0) * 25; });
-      var sig = d.signals.map(function (x, k) { return { label: SIGNALS[k].label, mean: x.mean, spread: x.spread, me: me[k] }; });
+      var sig = d.signals.map(function (x, k) { return { label: SIGNALS[k].label, mean: Number(x.mean) || 0, spread: Number(x.spread) || 0, me: me[k] }; });
       var top = sig.slice().sort(function (a, b) { return b.spread - a.spread; })[0];
       $("teamScore").textContent = Math.round(sig.reduce(function (a, x) { return a + x.mean; }, 0) / sig.length);
       $("teamMe").textContent = Math.round(me.reduce(function (a, x) { return a + x; }, 0) / me.length);
@@ -225,7 +212,7 @@
     function shareTeam() {
       var url = teamUrl(teamCode());
       var text = teamInviteText();
-      if (navigator.share) { navigator.share({ title: "KI-Teambild von THE GAP", text: text, url: url }).catch(function () {}); return; }
+      if (navigator.share) { navigator.share({ title: "KI-Teambild von THE GAP Lab", text: text, url: url }).catch(function () {}); return; }
       copyTeam();
     }
     function copyTeam() {
@@ -238,7 +225,7 @@
     function inviteUrl() {
       var base = CONFIG.shareUrl || (location.origin + location.pathname);
       var code = SIGNALS.map(function (q) { return state.self[q.id] || 0; }).join("");
-      return base + "?vs=" + code + "&utm_source=colleague&utm_medium=referral&utm_campaign=ki-readiness-check";
+      return base + "?vs=" + code;
     }
     function inviteText() {
       return VS
@@ -266,7 +253,7 @@
     function gapInsight(r) {
       var dir = r.score - r.teamScore;
       if (r.gap < 10) return "<b>Sie erwarten kaum Unterschiede zwischen Ihrer Sicht und der Ihres Teams.</b> Das ist möglich, aber selten. In echten Messungen liegen Management und Mitarbeitende häufig deutlich auseinander. Ob das bei Ihnen auch so ist, zeigt nur eine echte Befragung.";
-      if (dir > 0) return "<b>Sie vermuten, dass Ihr Team die Lage im Schnitt " + dir + " Punkte schlechter bewertet als Sie.</b> Genau diese Lücke ist ein starker Frühindikator für Widerstände und ungenutzte Tools. Die eigentliche Frage ist, ob sie in Wirklichkeit größer ist.";
+      if (dir > 0) return "<b>Sie vermuten, dass Ihr Team die Lage im Schnitt " + dir + " Punkte schlechter bewertet als Sie.</b> Genau diese Lücke ist ein Warnsignal für Widerstände und ungenutzte Tools. Die eigentliche Frage ist, ob sie in Wirklichkeit größer ist.";
       if (dir < 0) return "<b>Sie vermuten, dass Ihr Team weiter ist als Sie selbst.</b> Das kann auf Schatten-KI hindeuten: Mitarbeitende nutzen KI, bevor Regeln und Ziele stehen.";
       return "<b>Ihr Gap liegt in einzelnen Feldern, nicht im Durchschnitt.</b> Dort, wo Sichten auseinanderlaufen, entstehen typischerweise Reibung und Verzögerung.";
     }
@@ -477,7 +464,7 @@
     function share() {
       var url = inviteUrl(), text = inviteText();
       if (navigator.share) {
-        navigator.share({ title: "KI-Readiness-Check von THE GAP", text: text, url: url }).catch(function () {});
+        navigator.share({ title: "KI-Readiness-Check von THE GAP Lab", text: text, url: url }).catch(function () {});
         return;
       }
       if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -487,13 +474,6 @@
       } else window.prompt("Link kopieren:", url);
     }
 
-    function queueLocally(payload, reason) {
-      try {
-        var list = JSON.parse(localStorage.getItem(LEAD_QUEUE_KEY) || "[]");
-        list.push(Object.assign({ queued_reason: reason }, payload));
-        localStorage.setItem(LEAD_QUEUE_KEY, JSON.stringify(list));
-      } catch (e) {}
-    }
     function leadError(msg) { $("leadError").textContent = msg; $("leadError").hidden = !msg; }
 
     function saveLead(e) {
@@ -504,7 +484,7 @@
       leadError("");
 
       var r = result();
-      var answers = { site: location.hostname, self: {}, team: {}, team_score: r.teamScore, role: $("role").value || null, tracking: tracking, compared_with: VS ? VS.raw : null, team_code: teamCode() || null };
+      var answers = { site: location.hostname, self: {}, team: {}, team_score: r.teamScore, role: $("role").value || null, tracking: {}, compared_with: null, team_code: null };
       r.rows.forEach(function (x) { answers.self[x.id] = state.self[x.id]; answers.team[x.id] = state.team[x.id]; });
       var payload = {
         email: email,
@@ -517,7 +497,7 @@
         priority: r.prio.label,
         recommended_offer: r.offer.name,
         answers: answers,
-        referrer: referrerString()
+        referrer: null
       };
 
       var btn = $("leadBtn");
@@ -525,19 +505,17 @@
       btn.textContent = "Wird freigeschaltet …";
       function done() {
         state.unlocked = true;
-        state.email = email;
         render(false);
         toast("Freigeschaltet. Ihre vollständige Auswertung steht unten.");
-        $("report").scrollIntoView({ behavior: "smooth", block: "start" });
+        $("report").scrollIntoView({ behavior: window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
       }
       function fail(err) {
-        queueLocally(payload, String(err && err.message || err));
         console.warn("[THE GAP] Lead-Insert fehlgeschlagen:", err);
         btn.disabled = false;
         btn.textContent = "Erneut versuchen";
         leadError("Das Speichern hat nicht funktioniert. Bitte versuchen Sie es erneut, oder schreiben Sie uns direkt.");
       }
-      if (!CONFIG.supabaseUrl || !CONFIG.supabaseKey) { queueLocally(payload, "supabase-not-configured"); done(); return; }
+      if (!CONFIG.supabaseUrl || !CONFIG.supabaseKey) { done(); return; }
       fetch(CONFIG.supabaseUrl.replace(/\/+$/, "") + "/rest/v1/" + CONFIG.table, {
         method: "POST",
         headers: { "apikey": CONFIG.supabaseKey, "Content-Type": "application/json", "Prefer": "return=minimal" },
@@ -564,8 +542,7 @@
     $("teamRefreshBtn").addEventListener("click", loadTeam);
     $("teamProBtn").addEventListener("click", function () { location.href = CONFIG.contactUrl + "?source=ki-readiness-check-team"; });
     $("offerBtn").addEventListener("click", function () {
-      var q = "source=ki-readiness-check" + (tracking.utm_campaign ? "&utm_campaign=" + encodeURIComponent(tracking.utm_campaign) : "");
-      location.href = CONFIG.contactUrl + "?" + q;
+      location.href = CONFIG.contactUrl + "?source=ki-readiness-check";
     });
     $("restartBtn").addEventListener("click", resetAll);
     ["email", "consent"].forEach(function (id) { $(id).addEventListener("input", function () { leadError(""); }); });

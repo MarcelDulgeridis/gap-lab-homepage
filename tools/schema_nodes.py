@@ -1,4 +1,6 @@
 """Schema.org-Personenknoten (von Seitenmodulen und Generator gemeinsam genutzt)."""
+import re
+
 from siteinfo import SITE, PARTNERS
 
 DOMAIN = SITE["domain"]
@@ -6,12 +8,15 @@ DOMAIN = SITE["domain"]
 
 def person_node(key, full=True):
     p = PARTNERS[key]
-    node = {"@id": f"{DOMAIN}/ueber-uns#{key}"}
+    m = re.match(r"((?:(?:Prof|Dr)\.\s*)+)(.+)", p["name"])
+    prefix, plain = (m.group(1).strip(), m.group(2)) if m else ("", p["name"])
+    node = {"@type": "Person", "@id": f"{DOMAIN}/ueber-uns#{key}", "name": plain}
+    if prefix:
+        node["honorificPrefix"] = prefix
     if not full:
+        node["url"] = f"{DOMAIN}/ueber-uns#{key}"
         return node
     node.update({
-        "@type": "Person",
-        "name": p["name"],
         "jobTitle": p["job_title"],
         "description": p["schema_desc"],
         "image": f"{DOMAIN}{p['img']}",

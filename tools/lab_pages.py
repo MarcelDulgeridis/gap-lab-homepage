@@ -23,7 +23,7 @@ TAFEL = [
 
 # Drei Fokusfelder als Linien (Anker auf /fokusfelder)
 LINIEN = [
-    ("s", "strategie-vertrieb-innovation", "Strategie, Vertrieb &amp; Innovation", "Vertrieb, Verhandlung, Innovation und Change", "oliver-meschkat"),
+    ("s", "strategie-vertrieb-innovation", "Strategie, Vertrieb &amp; Innovation", "Die fünf Formate, Vertrieb, Verhandlung und Change", "oliver-meschkat"),
     ("l", "leadership-organisation", "Leadership &amp; Organisation", "Rollen, Entscheidungswege und Führungskultur", "constantin-schubart"),
     ("f", "finance-transformation", "Finance &amp; Transformation", "Kennzahlen, Jahresabschluss und Business Case", "marcel-dulgeridis"),
 ]
@@ -185,7 +185,7 @@ def home():
       <p>Kostenlos, ohne Anmeldung, mit sofortigem Ergebnis.</p>
       <div class="actions"><a class="btn" href="/ki-readiness">Check starten</a></div>
     </div>
-    <p class="schild"><b>8</b><span>Aussagen</span><small>aus zwei Perspektiven: Ihrer und der Ihres Teams</small></p>
+    <p class="schild"><b>8</b><span>Aussagen</span><small>aus Ihrer Sicht und der vermuteten Sicht Ihres Teams</small></p>
   </div>
 </section>
 
@@ -300,7 +300,7 @@ BUENDEL_KURZ = {"InnoLab Journey": "Innovation Scorecard, InnoLab Design und Inn
 def preise():
     rows = "".join(
         f'<tr><th scope="row"><a href="#{f["id"]}">{esc(f["name"])}</a></th><td data-label="Vor Ort">{esc(f["dur"].replace(" vor Ort", ""))}</td>'
-        f'<td class="num" data-label="Festpreis"><b>{eur(f["price"])}</b></td><td class="num" data-label="Pro Person">{esc(f["pp"]) if f["pp"] else "Projektpreis"}</td></tr>'
+        f'<td class="num" data-label="Festpreis"><b>{eur(f["price"])}</b></td><td class="num" data-label="Pro Person*">{esc(f["pp"]) if f["pp"] else "Projektpreis"}</td></tr>'
         for f in FORMATS)
     bund = "".join(
         f"<li><b>{esc(n)}</b><span>{esc(BUENDEL_KURZ[n])}</span><strong>{eur(pr)} <small>statt {eur(was)}</small></strong></li>"
@@ -369,6 +369,7 @@ def formate():
   <div class="container">
     <div class="sec__head">
       <h2 id="programm-title">Oder ein eigenes Programm.</h2>
+      <p>Mit Themen aus den <a href="/fokusfelder">drei Fokusfeldern</a>.</p>
     </div>
     <ol class="stufen">{prog}</ol>
   </div>
@@ -436,7 +437,7 @@ def fokusfelder():
         "description": LINIEN_DETAIL[anchor][0], "url": f"{url_of('/fokusfelder')}#{anchor}",
     } for _c, anchor, name, _t, _p in LINIEN]
     body = (
-        hero("Drei Fokusfelder mit festem Partner.", "Strategie &amp; Vertrieb, Leadership, Finance: jedes Fokusfeld mit eigenem Ansprechpartner.",
+        hero("Drei Fokusfelder mit festem Partner.", "Themen der Personalentwicklung für Ihr Format oder Ihr eigenes Programm.",
              '<a class="btn btn--go" href="/kontakt">Erstgespräch buchen</a><a class="btn" href="/innolab">Zu den Formaten</a>')
         + f"""
 <section class="sec sec--s" aria-labelledby="linien-title">
@@ -478,7 +479,7 @@ def ueber_uns():
     <p class="team__links">{f'<a href="{esc(p["sd_url"])}">Profil bei S&amp;D</a>' if p.get("sd_url") else ""}<a href="{esc(p["linkedin"])}">LinkedIn</a></p></div>
 </li>""")
     body = (
-        hero("Drei Partner, eine GmbH.", "Die The Gap Lab GmbH mit Sitz in Altdorf bei Nürnberg ist eine Tochter der Schubart &amp; Dulgeridis GmbH.",
+        hero("Drei Partner aus Hochschule und Praxis.", "Die The Gap Lab GmbH mit Sitz in Altdorf bei Nürnberg ist eine Tochter der Schubart &amp; Dulgeridis GmbH.",
              '<a class="btn btn--go" href="/kontakt">Erstgespräch buchen</a><a class="btn" href="/innolab">Zu den Formaten</a>')
         + f"""
 <section class="sec sec--s" aria-labelledby="team-title">
@@ -490,7 +491,7 @@ def ueber_uns():
 
 <section class="board" aria-labelledby="verbund-title">
   <div class="container">
-    <div class="board__head"><h2 id="verbund-title">Messen bei der Mutter, entwickeln bei uns.</h2></div>
+    <div class="board__head"><h2 id="verbund-title">Messen bei der Muttergesellschaft, entwickeln bei uns.</h2></div>
     <table class="tafel verbund">
       <caption class="visually-hidden">Aufgabenteilung im Verbund</caption>
       <thead><tr><th scope="col">Aufgabe</th><th scope="col">Gesellschaft</th><th scope="col">Angebote</th></tr></thead>

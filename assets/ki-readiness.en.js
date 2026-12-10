@@ -31,13 +31,13 @@
         why: "Without clear rules, shadow AI emerges, with liability and reputational risk.",
         action: "Adopt a one-page AI usage policy with an approved tools list, data classes and a four-eyes rule." },
       { id: "skills", no: "05", label: "Skills",
-        prompt: "Employees can use AI safely and check results for accuracy. Training and points of contact are in place.",
+        prompt: "Employees can use AI confidently and check results for accuracy. Training and points of contact are in place.",
         why: "The EU AI Act requires AI literacy. Without it, the risk of misuse increases.",
-        action: "Set up short role-based training using real work situations and appoint an AI contact person in each team." },
+        action: "Set up short role-based training using real work situations and appoint an AI champion in each team." },
       { id: "leadership", no: "06", label: "Leadership & Change",
         prompt: "Leadership visibly supports AI, involves employees and addresses concerns openly.",
         why: "Without visible leadership, every AI initiative loses momentum after the kick-off.",
-        action: "Formulate a shared leadership narrative: why AI, what changes, what stays the same. Add an open Q&A format." },
+        action: "Formulate a shared leadership narrative: why AI, what changes, what stays the same. Add an open Q&A session." },
       { id: "adoption", no: "07", label: "Everyday Use",
         prompt: "AI is actually used in everyday work. Usage and reasons for abandoning it are visible.",
         why: "Available is not the same as used. Without usage data, impact remains an assumption.",
@@ -63,19 +63,17 @@
     };
 
     var LEVELS = {
-      Focused: { title: "AI-ready with clear levers", copy: "Your organisation has a strong foundation. The next step is to prove impact and scale." },
-      Material: { title: "On track, but held back", copy: "The direction is right, but some areas are noticeably holding things back before AI can make an impact in everyday work." },
-      High: { title: "The foundation is still missing", copy: "AI ambition and organisational reality are far apart. Investments risk fizzling out." },
-      Critical: { title: "Early stage with risk", copy: "Before rolling out further AI tools, you need a vision, rules and enablement." }
+      Focused: { title: "AI-ready with clear levers.", copy: "Your organisation has a strong foundation. The next step is to prove impact and scale." },
+      Material: { title: "On track, but held back.", copy: "The direction is right, but some areas are noticeably holding things back before AI can make an impact in everyday work." },
+      High: { title: "The foundation is still missing.", copy: "AI ambition and organisational reality are far apart. Investments risk fizzling out." },
+      Critical: { title: "Early stage with risk.", copy: "Before rolling out further AI tools, you need a vision, rules and enablement." }
     };
 
     var STORE_KEY = "the-gap-ki-check-v1";
-    var LEAD_QUEUE_KEY = "the-gap-sa-leads";
     // Gespeicherter Stand verfällt nach 30 Tagen, damit niemand Wochen später in einem alten Ergebnis landet
     var KEEP_DAYS = 30;
     var $ = function (id) { return document.getElementById(id); };
     var state = load() || fresh();
-    var tracking = captureTracking();
     var VS = parseVs();
     var TEAM = parseTeam();
     var teamData = null;
@@ -87,6 +85,7 @@
         if (!s || !s.self) return null;
         if (s.savedAt && Date.now() - s.savedAt > KEEP_DAYS * 864e5) { localStorage.removeItem(STORE_KEY); return null; }
         if (!s.savedAt) s.savedAt = Date.now();
+        delete s.email;
         return s;
       } catch (e) { return null; }
     }
@@ -95,21 +94,9 @@
     function complete(q) { return state.self[q.id] !== undefined && state.team[q.id] !== undefined; }
     function doneCount() { return SIGNALS.filter(complete).length; }
 
-    // UTM-Parameter und LinkedIn-Klick-ID merken, damit sie auch nach Neuladen mit dem Lead gespeichert werden
-    function captureTracking() {
-      var p = new URLSearchParams(location.search), t = {};
-      ["utm_source", "utm_medium", "utm_campaign", "utm_content", "ref", "li_fat_id"].forEach(function (k) { if (p.get(k)) t[k] = p.get(k).slice(0, 80); });
-      try {
-        if (Object.keys(t).length) sessionStorage.setItem("the-gap-utm", JSON.stringify(t));
-        else t = JSON.parse(sessionStorage.getItem("the-gap-utm") || "{}");
-      } catch (e) {}
-      return t;
-    }
-    function referrerString() {
-      var t = tracking;
-      if (t.utm_source || t.utm_campaign) return [t.utm_source, t.utm_medium, t.utm_campaign, t.utm_content].map(function (x) { return x || "-"; }).join("|").slice(0, 200);
-      return (t.ref || document.referrer || "").slice(0, 200) || null;
-    }
+    // Datensparsam: Der Check erfasst keine Kampagnenparameter, Klick-IDs oder Herkunftsseiten.
+    // Reste früherer Versionen werden beim Laden aus dem Browser entfernt.
+    try { sessionStorage.removeItem("the-gap-utm"); localStorage.removeItem("the-gap-sa-leads"); } catch (e) {}
 
     // Vergleich ohne Backend: Die Eigeneinschätzung der einladenden Person steckt als 8 Ziffern im Link (?vs=31213320)
     function parseVs() {
@@ -146,7 +133,7 @@
     function teamCode() { return state.teamCode || TEAM; }
     function teamUrl(code) {
       var base = CONFIG.shareUrl || (location.origin + location.pathname);
-      return base + "?team=" + code + "&utm_source=team&utm_medium=referral&utm_campaign=ki-readiness-check";
+      return base + "?team=" + code;
     }
     function teamError(msg) { $("teamError").textContent = msg; $("teamError").hidden = !msg; }
     function teamFail(err) { console.warn("[THE GAP] Team mode:", err); teamError("The team snapshot is currently unavailable. Please try again later."); }
@@ -188,7 +175,7 @@
       if (!(code && joined)) return;
       $("teamLink").value = teamUrl(code);
       $("teamMailBtn").href = "mailto:?subject=" + encodeURIComponent("Our AI team snapshot: 3 minutes, anonymous") +
-        "&body=" + encodeURIComponent(teamInviteText() + "\n\n" + teamUrl(code) + "\n\nNo names or email addresses are stored. The team snapshot only shows averages, and only once there are 5 responses.");
+        "&body=" + encodeURIComponent(teamInviteText() + "\n\n" + teamUrl(code) + "\n\nEs werden keine Namen oder E-Mail-Adressen gespeichert. Das Teambild zeigt nur zusammengefasste Werte, erst ab 5 Antworten.");
       var d = teamData || { count: 1, max: CONFIG.teamMax, ready: false };
       var left = Math.max(0, CONFIG.teamMinGroup - d.count);
       $("teamTitle").textContent = d.ready ? "Your team snapshot" : "" + left + (left === 1 ? " response" : " responses") + " to go until the team snapshot";
@@ -203,7 +190,7 @@
       $("teamResult").hidden = !d.ready;
       if (!d.ready) return;
       var me = SIGNALS.map(function (q) { return (state.self[q.id] || 0) * 25; });
-      var sig = d.signals.map(function (x, k) { return { label: SIGNALS[k].label, mean: x.mean, spread: x.spread, me: me[k] }; });
+      var sig = d.signals.map(function (x, k) { return { label: SIGNALS[k].label, mean: Number(x.mean) || 0, spread: Number(x.spread) || 0, me: me[k] }; });
       var top = sig.slice().sort(function (a, b) { return b.spread - a.spread; })[0];
       $("teamScore").textContent = Math.round(sig.reduce(function (a, x) { return a + x.mean; }, 0) / sig.length);
       $("teamMe").textContent = Math.round(me.reduce(function (a, x) { return a + x; }, 0) / me.length);
@@ -225,7 +212,7 @@
     function shareTeam() {
       var url = teamUrl(teamCode());
       var text = teamInviteText();
-      if (navigator.share) { navigator.share({ title: "AI team snapshot by THE GAP", text: text, url: url }).catch(function () {}); return; }
+      if (navigator.share) { navigator.share({ title: "AI team snapshot by THE GAP Lab", text: text, url: url }).catch(function () {}); return; }
       copyTeam();
     }
     function copyTeam() {
@@ -238,7 +225,7 @@
     function inviteUrl() {
       var base = CONFIG.shareUrl || (location.origin + location.pathname);
       var code = SIGNALS.map(function (q) { return state.self[q.id] || 0; }).join("");
-      return base + "?vs=" + code + "&utm_source=colleague&utm_medium=referral&utm_campaign=ki-readiness-check";
+      return base + "?vs=" + code;
     }
     function inviteText() {
       return VS
@@ -266,7 +253,7 @@
     function gapInsight(r) {
       var dir = r.score - r.teamScore;
       if (r.gap < 10) return "<b>You expect hardly any difference between your view and your team’s.</b> That is possible, but rare. In real measurements, management and employees often diverge significantly. Only a real survey can show whether that is the case for you.";
-      if (dir > 0) return "<b>You assume that, on average, your team rates the situation " + dir + " points lower than you do.</b> This very gap is a strong early indicator of resistance and unused tools. The real question is whether it is actually larger.";
+      if (dir > 0) return "<b>You assume that, on average, your team rates the situation " + dir + " points lower than you do.</b> This very gap is a warning sign of resistance and unused tools. The real question is whether it is actually larger.";
       if (dir < 0) return "<b>You assume your team is further ahead than you are.</b> This may point to shadow AI: employees using AI before rules and goals are in place.";
       return "<b>Your gap lies in individual areas, not in the average.</b> Where perspectives diverge, friction and delays typically arise.";
     }
@@ -477,7 +464,7 @@
     function share() {
       var url = inviteUrl(), text = inviteText();
       if (navigator.share) {
-        navigator.share({ title: "AI Readiness Check by THE GAP", text: text, url: url }).catch(function () {});
+        navigator.share({ title: "AI Readiness Check by THE GAP Lab", text: text, url: url }).catch(function () {});
         return;
       }
       if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -487,13 +474,6 @@
       } else window.prompt("Copy link:", url);
     }
 
-    function queueLocally(payload, reason) {
-      try {
-        var list = JSON.parse(localStorage.getItem(LEAD_QUEUE_KEY) || "[]");
-        list.push(Object.assign({ queued_reason: reason }, payload));
-        localStorage.setItem(LEAD_QUEUE_KEY, JSON.stringify(list));
-      } catch (e) {}
-    }
     function leadError(msg) { $("leadError").textContent = msg; $("leadError").hidden = !msg; }
 
     function saveLead(e) {
@@ -504,7 +484,7 @@
       leadError("");
 
       var r = result();
-      var answers = { site: location.hostname, self: {}, team: {}, team_score: r.teamScore, role: $("role").value || null, tracking: tracking, compared_with: VS ? VS.raw : null, team_code: teamCode() || null };
+      var answers = { site: location.hostname, self: {}, team: {}, team_score: r.teamScore, role: $("role").value || null, tracking: {}, compared_with: null, team_code: null };
       r.rows.forEach(function (x) { answers.self[x.id] = state.self[x.id]; answers.team[x.id] = state.team[x.id]; });
       var payload = {
         email: email,
@@ -517,27 +497,25 @@
         priority: r.prio.label,
         recommended_offer: r.offer.name,
         answers: answers,
-        referrer: referrerString()
+        referrer: null
       };
 
       var btn = $("leadBtn");
       btn.disabled = true;
-      btn.textContent = "Unlocking …";
+      btn.textContent = "Unlocking…";
       function done() {
         state.unlocked = true;
-        state.email = email;
         render(false);
         toast("Unlocked. Your full report is below.");
-        $("report").scrollIntoView({ behavior: "smooth", block: "start" });
+        $("report").scrollIntoView({ behavior: window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
       }
       function fail(err) {
-        queueLocally(payload, String(err && err.message || err));
         console.warn("[THE GAP] Lead insert failed:", err);
         btn.disabled = false;
         btn.textContent = "Try again";
-        leadError("Saving did not work. Please try again or write to us directly.");
+        leadError("Something went wrong. Please try again or email us directly.");
       }
-      if (!CONFIG.supabaseUrl || !CONFIG.supabaseKey) { queueLocally(payload, "supabase-not-configured"); done(); return; }
+      if (!CONFIG.supabaseUrl || !CONFIG.supabaseKey) { done(); return; }
       fetch(CONFIG.supabaseUrl.replace(/\/+$/, "") + "/rest/v1/" + CONFIG.table, {
         method: "POST",
         headers: { "apikey": CONFIG.supabaseKey, "Content-Type": "application/json", "Prefer": "return=minimal" },
@@ -564,8 +542,7 @@
     $("teamRefreshBtn").addEventListener("click", loadTeam);
     $("teamProBtn").addEventListener("click", function () { location.href = CONFIG.contactUrl + "?source=ki-readiness-check-team"; });
     $("offerBtn").addEventListener("click", function () {
-      var q = "source=ki-readiness-check" + (tracking.utm_campaign ? "&utm_campaign=" + encodeURIComponent(tracking.utm_campaign) : "");
-      location.href = CONFIG.contactUrl + "?" + q;
+      location.href = CONFIG.contactUrl + "?source=ki-readiness-check";
     });
     $("restartBtn").addEventListener("click", resetAll);
     ["email", "consent"].forEach(function (id) { $(id).addEventListener("input", function () { leadError(""); }); });

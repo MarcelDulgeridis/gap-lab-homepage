@@ -29,3 +29,20 @@
 @font-face { font-family: "Outfit"; font-style: normal; font-weight: 300; font-display: swap; src: url("/assets/fonts/outfit-latin-300.woff2") format("woff2"); }
 @font-face { font-family: "Outfit"; font-style: normal; font-weight: 500; font-display: swap; src: url("/assets/fonts/outfit-latin-500.woff2") format("woff2"); }
 @font-face { font-family: "Onest"; font-style: normal; font-weight: 400; font-display: swap; src: url("/assets/fonts/onest-latin-400.woff2") format("woff2"); }
+
+/* Rückfall für ältere Browser ohne oklch() (vor 2023): dieselben Farben als Hex, im Browser aus den Tokens oben berechnet */
+@supports not (color: oklch(0% 0 0)) {
+  :root {
+    --color-error: #be2323; --color-success: #21763c;
+    --color-paper: #f2eefb; --color-paper-2: #e7e1f6; --color-paper-3: #fbf9ff;
+    --color-ink: #131019; --color-ink-2: #2d2838; --color-muted: #594f6d;
+    --color-rule: #cec5e1; --color-rule-2: #9b8fc5;
+    --color-accent: #6b2ae3; --color-accent-deep: #571dbc; --color-accent-soft: #d4c7ff;
+    --color-accent-ink: #f8f5fd; --color-focus: #6b2ae3;
+    --color-night: #090811; --color-night-2: #12101e; --color-night-rule: #2b283e;
+    --color-on-night: #ebe3fc; --color-on-night-muted: #b9aed0;
+    --color-accent-night: #b599ff; --color-accent-fill-night: #7b43f8; --color-focus-night: #a88dff;
+    --color-on-accent-rule: #a793f4;
+    --shadow-card: none;
+  }
+}

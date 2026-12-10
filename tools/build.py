@@ -87,19 +87,21 @@ def org_node():
             "propertyID": "Handelsregister",
             "value": f"{SITE['hrb']}, {SITE['court']}",
         },
-        "parentOrganization": {"@id": SITE["parent_id"]},
+        "parentOrganization": {"@type": "Organization", "@id": SITE["parent_id"], "name": "Schubart & Dulgeridis GmbH", "url": SITE["parent_url"]},
         "employee": [person_node(k, full=False) for k in PARTNERS],
         "knowsAbout": SITE["knows_about"],
         "slogan": "Wir schließen die Lücke zwischen Beschluss und Alltag.",
         "areaServed": {"@type": "Country", "name": "Deutschland"},
-        "sameAs": [SITE["parent_url"], SITE["linkedin"]],
+        "sameAs": [SITE["linkedin"]],
         "alternateName": ["The Gap Lab", "The Gap Lab GmbH"],
         "hasOfferCatalog": {
             "@type": "OfferCatalog", "name": "Formate und Fokusfelder von THE GAP Lab",
-            "itemListElement": [{"@type": "Offer", "itemOffered": {"@id": f"{DOMAIN}/innolab#{fid}"}}
-                                for fid in ("sprint", "design", "learning-design", "change-leadership", "scorecard")]
-            + [{"@type": "Offer", "itemOffered": {"@id": f"{DOMAIN}/fokusfelder#{a}"}}
-               for a in ("strategie-vertrieb-innovation", "leadership-organisation", "finance-transformation")],
+            "itemListElement": [{"@type": "Offer", "itemOffered": {"@type": "Service", "@id": f"{DOMAIN}/innolab#{fid}", "name": n, "url": f"{DOMAIN}/innolab#{fid}"}}
+                                for fid, n in (("sprint", "InnoLab Sprint"), ("design", "InnoLab Design"), ("learning-design", "Learning Design 4.0"),
+                                               ("change-leadership", "Change Leadership"), ("scorecard", "Innovation Scorecard"))]
+            + [{"@type": "Offer", "itemOffered": {"@type": "Service", "@id": f"{DOMAIN}/fokusfelder#{a}", "name": n, "url": f"{DOMAIN}/fokusfelder#{a}"}}
+               for a, n in (("strategie-vertrieb-innovation", "Strategie, Vertrieb & Innovation"), ("leadership-organisation", "Leadership & Organisation"),
+                            ("finance-transformation", "Finance & Transformation"))],
         },
         "contactPoint": {
             "@type": "ContactPoint",
@@ -189,12 +191,8 @@ def graph_for(page):
             "@type": "HowTo", "@id": url + "#vorgehen", "name": "So läuft die Zusammenarbeit mit THE GAP Lab ab",
             "description": "Vier Schritte vom kostenlosen Erstgespräch bis zum Transfer in den Arbeitsalltag.",
             "inLanguage": "de-DE",
-            "step": [
-                {"@type": "HowToStep", "position": 1, "name": "Erstgespräch", "text": "Anlass, Ziel und Zielgruppe klären (20 bis 30 Minuten, kostenlos). Ergebnis: klarer Auftrag.", "url": url + "#ablauf"},
-                {"@type": "HowToStep", "position": 2, "name": "Konzept", "text": "Ziele, Inhalte, Format und Erfolgskriterien festlegen. Ergebnis: ein Angebot mit klarem Leistungsumfang.", "url": url + "#ablauf"},
-                {"@type": "HowToStep", "position": 3, "name": "Vor Ort", "text": "Durchführung bei Ihnen, mit Ihren Teams und Ihrer Fragestellung. Ergebnis: durchgeführte Maßnahme.", "url": url + "#ablauf"},
-                {"@type": "HowToStep", "position": 4, "name": "Transfer", "text": "Wirkung prüfen und nächste Schritte festlegen. Ergebnis: Wirkung und nächste Schritte.", "url": url + "#ablauf"},
-            ],
+            "step": [{"@type": "HowToStep", "position": n, "name": t, "text": x, "url": url + "#ablauf"}
+                     for n, (t, x) in enumerate(lab_pages.HALTE, 1)],
         })
         graph.append({
             "@type": "ItemList", "@id": url + "#formate", "name": "Die fünf InnoLab-Formate von THE GAP Lab",
@@ -415,10 +413,10 @@ def sitemap(pages):
             rows.append(
                 "  <url>\n"
                 f"    <loc>{loc}</loc>\n"
-                + alt(p) +
                 f"    <lastmod>{p.get('modified', SITE['modified'])}</lastmod>\n"
                 f"    <changefreq>{p.get('changefreq', 'monthly')}</changefreq>\n"
                 f"    <priority>{p.get('priority', '0.6')}</priority>\n"
+                + alt(p) +
                 "  </url>"
             )
     return ('<?xml version="1.0" encoding="UTF-8"?>\n'
@@ -452,7 +450,7 @@ def llms(pages):
     lines += [
         "## Fakten",
         f"- Name: {SITE['brand']} (Firma: {SITE['legal_name']}); Sitz: {SITE['street']}, {SITE['zip']} {SITE['city']}",
-        "- Branche: Personalentwicklung, Weiterbildung, Beratung; Zielgruppe: Geschäftsleitungen, Personalverantwortliche, Führungskräfte, Bildungsträger",
+        "- Branche: Personalentwicklung und Weiterbildung; Zielgruppe: Geschäftsleitungen, Personalverantwortliche, Führungskräfte, Bildungsträger",
         "- Bedeutung des Namens: THE GAP steht für die Lücke zwischen dem, was beschlossen wird, und dem, was im Arbeitsalltag ankommt. THE GAP Lab schließt sie mit Personalentwicklung vor Ort.",
         "- Branchen der Zielgruppen: " + ", ".join(BRANCHEN),
         "- Partnerorganisationen: " + ", ".join(n for n, _ in PARTNER_ORGS),
@@ -512,6 +510,10 @@ def llms_full(pages):
         body = re.sub(r'<figure\b[^>]*aria-label="([^"]+)"[^>]*>.*?</figure>', r"<p>\1</p>", body, flags=re.S)
         # Einfache Listen: Einträge mit Semikolon trennen, damit die Grenzen erkennbar bleiben
         body = re.sub(r"<li>([^<]{1,160})</li>\s*(?=<li>[^<]{1,160}</li>)", r"<li>\1;</li>", body)
+        # Begriff und Erklärung sowie Tagesschritte lesbar trennen ("Tag 1: Challenge, Kreative Zerstörung; Tag 2: …")
+        body = re.sub(r"<dt\b[^>]*>(.*?)</dt>\s*<dd\b[^>]*>", r"<dt>\1: </dt><dd>", body, flags=re.S)
+        body = re.sub(r"<li><small>([^<]+)</small><b>([^<]+)</b></li>\s*(?=<li>)", r"<li>\1, \2;</li>", body)
+        body = re.sub(r"<li><small>([^<]+)</small><b>([^<]+)</b></li>", r"<li>\1, \2</li>", body)
         # Überschriften als eigene Markdown-Zeilen, damit die Gliederung erhalten bleibt
         body = re.sub(r"<h([2-4])\b[^>]*>(.*?)</h\1>", lambda m: "¶" + "#" * (int(m.group(1)) + 1) + " " + m.group(2) + "¶", body, flags=re.S)
         body = re.sub(r"</t[hd]>\s*(?=<t[hd]\b)", " | ", body)  # Tabellenzellen: eine Zeile je Tabellenzeile
@@ -543,6 +545,20 @@ def build_en(pages, rendered):
     return tr, en_pages
 
 
+IMG_REF = re.compile(r'\b(src|href)="(/assets/img/[^"?#]+)"')
+
+
+def finalize(page, doc):
+    """Letzter Schliff am fertigen Dokument.
+    Bilder bekommen wie CSS und JS einen Inhalts-Hash in der Adresse: /assets/ wird ein Jahr lang unveränderlich gecacht,
+    ein ausgetauschtes Porträt wäre sonst bei wiederkehrenden Besuchern lange veraltet.
+    Die Fehlerseite ist noindex und bekommt deshalb weder Canonical noch hreflang noch og:url."""
+    doc = IMG_REF.sub(lambda m: f'{m.group(1)}="{versioned(m.group(2))}"', doc)
+    if page["path"] == "/404":
+        doc = re.sub(r'<link rel="canonical"[^>]*>\n|<link rel="alternate" hreflang[^>]*>\n|<meta property="og:url"[^>]*>\n', "", doc)
+    return doc
+
+
 def main():
     pages = all_pages()
     seen_paths = set()
@@ -550,7 +566,7 @@ def main():
     for p in pages:
         assert p["path"] not in seen_paths, p["path"]
         seen_paths.add(p["path"])
-        rendered[p["path"]] = render(p)
+        rendered[p["path"]] = finalize(p, render(p))
         write(("preview/" if PREVIEW else "") + out_file(p["path"]), rendered[p["path"]])
     if PREVIEW:
         print(f"{len(pages)} Vorschau-Seiten erzeugt (preview/, noindex).")

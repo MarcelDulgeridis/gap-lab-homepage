@@ -78,7 +78,7 @@ PARTNERS = {
         "name": "Prof. Dr. Constantin Schubart",
         "role": "Geschäftsführer",
         "focus": "Leadership & Organisation",
-        "job_title": "Geschäftsführer für Leadership & Organisation",
+        "job_title": "Geschäftsführer und Partner für Leadership & Organisation",
         "short_bio": "Professor für BWL an der IU Internationalen Hochschule. Rollen im Zusammenspiel von Strategie, Kultur und Führung.",
         "long_bio": "Professor für Betriebswirtschaftslehre an der IU Internationalen Hochschule. Betrachtet Rollen im Zusammenspiel von Strategie, Kultur und Führung.",
         "schema_desc": "Professor für Betriebswirtschaftslehre an der IU Internationalen Hochschule und Geschäftsführer der The Gap Lab GmbH. Fokus: Leadership & Organisation.",
@@ -122,6 +122,7 @@ PARTNERS = {
         "linkedin": "https://www.linkedin.com/in/marceldulgeridis/",
         "same_as": [
             "https://www.schubart-dulgeridis.de/marcel-dulgeridis",
+            "https://orcid.org/0009-0009-4248-3067",
             "https://www.linkedin.com/in/marceldulgeridis/",
             "https://www.iu.de/hochschule/lehrende/dulgeridis-marcel/",
         ],

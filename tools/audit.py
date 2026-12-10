@@ -62,7 +62,7 @@ for f in sorted(files):
     if len(re.findall(r"<h1[ >]", txt)) != 1: errors.append(f"{rel}: H1-Anzahl")
     if not is404 and f'<link rel="canonical" href="{DOMAIN}' not in txt: errors.append(f"{rel}: canonical")
     for need in ('property="og:title"', 'property="og:description"', 'property="og:image"', 'name="twitter:card"', 'hreflang="de"', 'lang="de"'):
-        if need not in txt: errors.append(f"{rel}: fehlt {need}")
+        if need not in txt and not (is404 and need == 'hreflang="de"'): errors.append(f"{rel}: fehlt {need}")  # Fehlerseite: noindex, ohne Canonical und hreflang
     for m in re.finditer(r'<script type="application/ld\+json">(.*?)</script>', txt, re.S):
         try: json.loads(m.group(1))
         except Exception as e: errors.append(f"{rel}: JSON-LD ungültig {e}")

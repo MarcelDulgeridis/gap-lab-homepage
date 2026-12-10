@@ -84,7 +84,7 @@ for u, p in info.items():
     m = re.search(r"<title>(.*?)</title>", pages[u]); d = re.search(r'name="description" content="(.*?)"', pages[u])
     if not m or not (20 <= len(html.unescape(m.group(1))) <= 65): W(u, f"Title-Länge {len(m.group(1)) if m else 0}")
     if not d or not (70 <= len(html.unescape(d.group(1))) <= 165): W(u, f"Description-Länge {len(d.group(1)) if d else 0}")
-    if 'rel="canonical"' not in pages[u]: E(u, "canonical fehlt")
+    if 'rel="canonical"' not in pages[u] and u != "/404": E(u, "canonical fehlt")  # Fehlerseite: noindex, bewusst ohne Canonical
     # Doppelte Wörter, Doppelleerzeichen, typische Tippfehler
     flat = re.sub(r"\s+", " ", txt)
     for m in re.finditer(r"\b(\w{3,}) \1\b", flat, re.I):
