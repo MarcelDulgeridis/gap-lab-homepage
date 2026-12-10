@@ -182,7 +182,7 @@ FAQS = [
     ("Sind die Formate förderfähig?",
      "<p>Eine Förderung über INQA-Coaching für KMU ist auf Anfrage möglich.</p>"),
     ("Wer führt InnoLab durch?",
-     "<p>Dr. Oliver Meschkat, Partner für Innovation und Change. Anbieter ist die Schubart &amp; Dulgeridis GmbH, die Muttergesellschaft von THE GAP Lab.</p>"),
+     "<p>Dr. Oliver Meschkat, Partner für Innovation und Change. Anbieter ist die The Gap Lab GmbH, eine Tochter der Schubart &amp; Dulgeridis GmbH.</p>"),
 ]
 
 
@@ -411,7 +411,7 @@ def schema_nodes():
             "@type": "Service", "@id": f"{url_of(PATH)}#{f['id']}", "name": f"{f['name']} ({f['kind']})",
             "description": f"{f['teaser']} {f['faq_short']}",
             "serviceType": f["kind"], "url": f"{url_of(PATH)}#{f['id']}",
-            "provider": {"@id": SITE["parent_id"]},
+            "provider": {"@id": SITE["domain"] + "/#organization"},
             "offers": {"@type": "Offer", "price": str(f["price"]), "priceCurrency": "EUR",
                        "priceSpecification": {"@type": "PriceSpecification", "price": str(f["price"]), "priceCurrency": "EUR", "valueAddedTaxIncluded": False},
                        "availability": "https://schema.org/InStock"},

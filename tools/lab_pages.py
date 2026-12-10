@@ -333,7 +333,7 @@ PROGRAMM = [
 
 FAQ_FORMATE = [
     ("Wer führt die Formate durch?",
-     "<p>Dr. Oliver Meschkat, promoviert zur Wirkung von Innovation Labs. Anbieter ist die Schubart &amp; Dulgeridis GmbH.</p>"),
+     "<p>Dr. Oliver Meschkat, promoviert zur Wirkung von Innovation Labs. Anbieter ist die The Gap Lab GmbH.</p>"),
     ("Sind die Formate förderfähig?",
      "<p>Eine Förderung über INQA-Coaching für KMU ist auf Anfrage möglich.</p>"),
     ("Wie beginnt die Zusammenarbeit?",

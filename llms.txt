@@ -45,7 +45,7 @@ Vollständiger Inhalt aller Seiten als Text: https://www.gap-lab.de/llms-full.tx
 - [Datenschutz](https://www.gap-lab.de/datenschutz): Datenschutzerklärung der The Gap Lab GmbH: keine Cookies, keine Tracking-Dienste, Hosting-Logfiles, Kontaktaufnahme, KI-Readiness-Check, Ihre Rechte nach DSGVO.
 
 ## Kurzantworten
-- Wer führt die Formate durch? Dr. Oliver Meschkat, promoviert zur Wirkung von Innovation Labs. Anbieter ist die Schubart & Dulgeridis GmbH.
+- Wer führt die Formate durch? Dr. Oliver Meschkat, promoviert zur Wirkung von Innovation Labs. Anbieter ist die The Gap Lab GmbH.
 - Sind die Formate förderfähig? Eine Förderung über INQA-Coaching für KMU ist auf Anfrage möglich.
 - Wie beginnt die Zusammenarbeit? Mit dem kostenlosen Erstgespräch. Danach folgt der Einstieg in das gewählte Format.
 - Wie buche ich einen Termin? Über die Kalender der Partner. Die Einladung kommt per Outlook mit Teams-Link.
