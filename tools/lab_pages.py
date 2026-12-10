@@ -495,7 +495,7 @@ def ueber_uns():
       <caption class="visually-hidden">Aufgabenteilung im Verbund</caption>
       <thead><tr><th scope="col">Aufgabe</th><th scope="col">Gesellschaft</th><th scope="col">Angebote</th></tr></thead>
       <tbody>
-        <tr><td class="tafel__wenn">Messen und beraten</td><td class="tafel__fmt"><a href="{SITE["parent_url"]}">Schubart &amp; Dulgeridis GmbH</a></td><td class="tafel__ziel">THE GAP, Pulse-Check, Upskilling, Coaching, Recruiting</td></tr>
+        <tr><td class="tafel__wenn">Messen und beraten</td><td class="tafel__fmt"><a href="{SITE["parent_url"]}">Schubart &amp; Dulgeridis GmbH</a></td><td class="tafel__ziel">Methode THE GAP in fünf Intensitäten, von Impulse bis Advisory; Coaching</td></tr>
         <tr><td class="tafel__wenn">Entwickeln und durchführen</td><td class="tafel__fmt"><a href="/innolab">The Gap Lab GmbH</a></td><td class="tafel__ziel">Programme der Personalentwicklung</td></tr>
       </tbody>
     </table>

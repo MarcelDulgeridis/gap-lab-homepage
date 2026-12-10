@@ -462,7 +462,7 @@ def llms(pages):
         "- Angebote: fünf InnoLab-Formate vor Ort (Preise ausschließlich auf der InnoLab-Seite), kostenloser KI-Readiness-Check, kostenloses Erstgespräch (20 bis 30 Minuten, Microsoft Teams)",
         f"- Kontakt: {SITE['email']}, {SITE['phone']}; Termin: {DOMAIN}/kontakt",
         f"- LinkedIn: {SITE['linkedin']}",
-        f"- Verbund: Tochtergesellschaft der {SITE['parent_name']} (Diagnostik und Beratung: THE GAP, Pulse-Check)",
+        f"- Verbund: Tochtergesellschaft der {SITE['parent_name']} (forschungsbasierte Beratung für Banken, Sparkassen und Versicherungen mit der Methode THE GAP in fünf Intensitäten von Impulse bis Advisory, dazu Coaching)",
         f"- Stand der Inhalte: {max(p.get('modified', SITE['modified']) for p in pages)}",
         "",
         "## Zitierhinweis",
