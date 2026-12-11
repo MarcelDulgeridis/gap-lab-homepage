@@ -1,7 +1,8 @@
 """Stammdaten. Quelle für Registerangaben: Mitteilung über die Eintragung im Handelsregister B Nürnberg
 vom 23.09.2026 (HRB 46649). Personenangaben: veröffentlichte Profile auf schubart-dulgeridis.de.
-Nichts hier ist erfunden; fehlende Registerangaben (Stammkapital, vollständiger Unternehmensgegenstand,
-USt-IdNr.) stehen bewusst NICHT in den öffentlichen Texten."""
+USt-IdNr.: Angabe der Gesellschaft vom 11.12.2026.
+Nichts hier ist erfunden; fehlende Registerangaben (Stammkapital, vollständiger Unternehmensgegenstand)
+stehen bewusst NICHT in den öffentlichen Texten."""
 
 import re
 
@@ -13,6 +14,7 @@ SITE = {
     "zip": "90518",
     "city": "Altdorf bei Nürnberg",
     "hrb": "HRB 46649",
+    "vat_id": "DE467062452",
     "court": "Amtsgericht Nürnberg",
     "court_gen": "Amtsgerichts Nürnberg",
     "registered": "23.09.2026",

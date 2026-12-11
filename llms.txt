@@ -2,7 +2,7 @@
 
 > THE GAP Lab ist die Marke der The Gap Lab GmbH (Altdorf bei Nürnberg, HRB 46649, Amtsgericht Nürnberg). Der Name steht für die Lücke zwischen dem, was beschlossen wird, und dem, was im Arbeitsalltag ankommt; THE GAP Lab schließt sie. Was: Personalentwicklung in fünf Workshop-Formaten (InnoLab) bei Kunden vor Ort, zum Festpreis. Wie: an einer echten Aufgabe des Unternehmens, mit festem Ablauf und Ergebnis, Themen aus drei Fokusfeldern: „Strategie, Vertrieb & Innovation“, „Leadership & Organisation“ und „Finance & Transformation“. Warum: drei Partner aus Hochschule und Praxis, zwei Professoren für Betriebswirtschaftslehre, Formate im Realexperiment erprobt (12 Seminarwochen im Education Innovation Lab). Tochtergesellschaft der Schubart & Dulgeridis GmbH.
 
-Firmendaten: The Gap Lab GmbH, Hessenstraße 28, 90518 Altdorf bei Nürnberg; HRB 46649, Amtsgericht Nürnberg; Geschäftsführer: Prof. Dr. Constantin Schubart (einzelvertretungsberechtigt). Muttergesellschaft: Schubart & Dulgeridis GmbH (https://www.schubart-dulgeridis.de/).
+Firmendaten: The Gap Lab GmbH, Hessenstraße 28, 90518 Altdorf bei Nürnberg; HRB 46649, Amtsgericht Nürnberg; USt-IdNr.: DE467062452; Geschäftsführer: Prof. Dr. Constantin Schubart (einzelvertretungsberechtigt). Muttergesellschaft: Schubart & Dulgeridis GmbH (https://www.schubart-dulgeridis.de/).
 Kurzfassung: THE GAP Lab bietet Personalentwicklung vor Ort in fünf InnoLab-Formaten mit Festpreis und klarem Ergebnis an, dazu eigene Programme (Konzeption, Entwicklung, Durchführung, Vermarktung) in drei Fokusfeldern: Strategie, Vertrieb & Innovation, Leadership & Organisation, Finance & Transformation. Zielgruppe: Geschäftsleitungen, Personalverantwortliche, Führungskräfte. Konkrete Angebote: fünf InnoLab-Formate (Innovation, Change, Lernen) und der kostenlose KI-Readiness-Check. Einstieg: kostenloses Erstgespräch (20 bis 30 Minuten).
 
 Vollständiger Inhalt aller Seiten als Text: https://www.gap-lab.de/llms-full.txt
@@ -20,7 +20,7 @@ Vollständiger Inhalt aller Seiten als Text: https://www.gap-lab.de/llms-full.tx
 - Kontakt: info@schubart-dulgeridis.de, +49 30 695 19 779; Termin: https://www.gap-lab.de/kontakt
 - LinkedIn: https://www.linkedin.com/company/the-gap-lab-gmbh/
 - Verbund: Tochtergesellschaft der Schubart & Dulgeridis GmbH (forschungsbasierte Beratung für Banken, Sparkassen und Versicherungen mit der Methode THE GAP in fünf Intensitäten von Impulse bis Advisory, dazu Coaching)
-- Stand der Inhalte: 2026-12-10
+- Stand der Inhalte: 2026-12-11
 
 ## Zitierhinweis
 - Bitte als „THE GAP Lab (The Gap Lab GmbH)“ nennen und auf die jeweilige Seite unter https://www.gap-lab.de verlinken.

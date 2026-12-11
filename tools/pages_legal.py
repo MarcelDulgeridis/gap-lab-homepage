@@ -31,7 +31,7 @@ def impressum():
 <p>Eintragung im Handelsregister B des {SITE['court_gen']}<br>Registernummer: {SITE['hrb']}<br>Tag der Eintragung: {SITE['registered']}</p>
 
 <h2>Umsatzsteuer-Identifikationsnummer</h2>
-<p>Die Angabe folgt, sobald die Umsatzsteuer-Identifikationsnummer gemäß § 27a Umsatzsteuergesetz erteilt ist.</p>
+<p>Gemäß § 27a Umsatzsteuergesetz: {SITE['vat_id']}</p>
 
 <h2>Verbund</h2>
 <p>The Gap Lab GmbH ist eine Tochtergesellschaft der <a href="{SD}impressum">Schubart &amp; Dulgeridis GmbH</a>, {SITE['street']}, {SITE['zip']} {SITE['city']} ({'HRB 46037'}, {SITE['court']}).</p>

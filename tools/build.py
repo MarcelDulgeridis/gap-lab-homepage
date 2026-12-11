@@ -82,6 +82,7 @@ def org_node():
             "addressLocality": SITE["city"],
             "addressCountry": "DE",
         },
+        "vatID": SITE["vat_id"],
         "identifier": {
             "@type": "PropertyValue",
             "propertyID": "Handelsregister",
@@ -441,7 +442,7 @@ def llms(pages):
     lines.append(f"> {SITE['llms_summary']}")
     lines.append("")
     lines.append(f"Firmendaten: {SITE['legal_name']}, {SITE['street']}, {SITE['zip']} {SITE['city']}; "
-                 f"{SITE['hrb']}, {SITE['court']}; Geschäftsführer: Prof. Dr. Constantin Schubart (einzelvertretungsberechtigt). "
+                 f"{SITE['hrb']}, {SITE['court']}; USt-IdNr.: {SITE['vat_id']}; Geschäftsführer: Prof. Dr. Constantin Schubart (einzelvertretungsberechtigt). "
                  f"Muttergesellschaft: Schubart & Dulgeridis GmbH (https://www.schubart-dulgeridis.de/).")
     lines.append("Kurzfassung: THE GAP Lab bietet Personalentwicklung vor Ort in fünf InnoLab-Formaten mit Festpreis und klarem Ergebnis an, dazu eigene Programme (Konzeption, Entwicklung, Durchführung, Vermarktung) in drei Fokusfeldern: Strategie, Vertrieb & Innovation, Leadership & Organisation, Finance & Transformation. Zielgruppe: Geschäftsleitungen, Personalverantwortliche, Führungskräfte. Konkrete Angebote: fünf InnoLab-Formate (Innovation, Change, Lernen) und der kostenlose KI-Readiness-Check. Einstieg: kostenloses Erstgespräch (20 bis 30 Minuten).")
     lines.append("")
