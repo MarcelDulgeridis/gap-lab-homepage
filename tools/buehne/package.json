@@ -1,0 +1,14 @@
+{
+  "name": "gap-lab-buehne",
+  "private": true,
+  "type": "module",
+  "description": "Baut die Bühne (assets/buehne.build.js) aus assets/src. Läuft nur lokal; ausgeliefert wird die fertige, eingecheckte Datei.",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node test_netze.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "three": "0.188.0"
+  }
+}

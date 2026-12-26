@@ -1,0 +1,33 @@
+{
+  "_hinweis": "Die fünf Würfelnetze der Formate. zellen: sechs Felder [Spalte, Reihe] in der Reihenfolge der sechs Antworten (Ausgangslage, Stationen, Für wen, Vor Ort, Ergebnis, Einstieg). Reihe 0 und 1 liegen im Raum auf dem Boden, Reihe 2 steht an der Rückwand, Reihe 3 liegt als Lichtdecke darüber. wurzel: das Feld, das beim Falten liegen bleibt. Einzige Quelle für Bühne (assets/src), Seiten (tools/lab_pages.py) und Test (tools/buehne/test_netze.mjs).",
+  "sprint": {
+    "name": "Kreuz",
+    "zellen": [[0, 2], [1, 2], [1, 1], [1, 3], [2, 2], [1, 0]],
+    "wurzel": [1, 1],
+    "grund": "Eine gerade Achse von Montag bis Freitag. Die beiden Arme werden zur breiten Arbeitswand, vor der am fünften Tag der Pitch steht."
+  },
+  "design": {
+    "name": "Grundriss",
+    "zellen": [[0, 1], [1, 1], [2, 1], [2, 0], [3, 0], [4, 0]],
+    "wurzel": [2, 1],
+    "grund": "Zwei versetzte Reihen aus je drei Feldern. Als einziges Netz bleibt es ganz am Boden liegen: ein Grundriss mit zwei Zonen, wie ihn die Lernraumberatung liefert."
+  },
+  "learning-design": {
+    "name": "Treppe",
+    "zellen": [[0, 0], [1, 0], [1, 1], [2, 1], [2, 2], [3, 2]],
+    "wurzel": [1, 1],
+    "grund": "Drei Stufen aus je zwei Feldern. Lernen baut Stufe für Stufe aufeinander auf, vom ersten Modul bis zum Transfer."
+  },
+  "change-leadership": {
+    "name": "Zwei, drei, eins",
+    "zellen": [[0, 0], [1, 0], [1, 1], [2, 1], [3, 1], [3, 2]],
+    "wurzel": [2, 1],
+    "grund": "Zwei Felder vorn, eines allein am anderen Ende: zwei Trainingstage und der Transfertag nach sechs Wochen. Dazwischen liegt die Strecke, auf der sich Wandel entscheidet."
+  },
+  "scorecard": {
+    "name": "Waage",
+    "zellen": [[1, 0], [1, 1], [1, 2], [0, 3], [1, 3], [2, 3]],
+    "wurzel": [1, 1],
+    "grund": "Ein Ständer und ein Balken. Hier wird gewogen und entschieden: Kerngeschäft, Inkubator oder Stopp."
+  }
+}

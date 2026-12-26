@@ -819,3 +819,195 @@ html { background: var(--color-paper-2); }
   .gapline__bar, .ki-demo__bar { border-top: 2px solid CanvasText; }
   .gapline__sq, .ki-demo__fill { border: 4px solid Highlight; }
 }
+
+/* ==========================================================================
+   Eskalation: das Lab im Würfel. Die Startseite ist eine Woche in einem Raum.
+   Ohne Bühne (kein Skript, reduzierte Bewegung, Datensparen): Die Einstellungen stehen als Abschnitte untereinander.
+   Mit Bühne (.woche-voll, gesetzt von lab.js vor dem ersten Bild): Die Bühne steht, der Text läuft normal vorbei.
+   ========================================================================== */
+:root { --mast-h: calc(72px + var(--rule-hair)); --buehne-h: calc(100svh - var(--mast-h)); }
+.woche { position: relative; background: var(--color-night); color: var(--color-on-night); }
+.woche__bild { display: none; }
+.takt { position: relative; padding-block: var(--space-2xl); border-top: var(--rule-hair) solid var(--color-night-rule); }
+.takt--montag { padding-block: 0; border-top: 0; }
+.takt--montag > .container { padding-bottom: var(--space-2xl); }
+.takt__text { max-width: 44rem; }
+.takt__text > * + * { margin-top: var(--space-md); }
+.takt__text h2 { font: 500 var(--text-2xl)/1.05 var(--font-display); letter-spacing: -0.03em; text-wrap: balance; }
+.takt__text h3 { font: 500 var(--text-xl)/1.15 var(--font-display); letter-spacing: -0.02em; }
+.takt__text h3 span { color: var(--color-on-night-muted); font: 400 var(--text-sm)/1.3 var(--font-body); letter-spacing: 0; }
+.takt__text p { margin-bottom: 0; max-width: 46ch; }
+.takt__text a:not(.btn) { color: var(--color-on-night); }
+.takt__text a:not(.btn):hover { color: var(--color-accent-night); }
+.takt__text a:focus-visible, .takt__text button:focus-visible, .takt__text input:focus-visible { outline: 2px solid var(--color-accent-night); outline-offset: var(--space-2xs); }
+.takt__text .btn { box-shadow: inset 0 0 0 var(--rule-ctl) var(--color-on-night); color: var(--color-on-night); }
+.takt__text .btn--go { box-shadow: none; background: var(--color-accent-fill-night); color: var(--color-on-night); }
+.takt__klein { color: var(--color-on-night-muted); font-size: var(--text-sm); }
+.takt__text .statement { font-size: var(--text-2xl); }
+.takt__text .board__head { margin-bottom: 0; }
+
+/* Netz als Zeichen */
+.netzbild { display: block; flex: none; height: auto; }
+.netzbild rect { fill: var(--color-accent-fill-night); stroke: var(--color-night); stroke-width: 0.08; }
+.netzbild text { fill: var(--color-on-night); font: 500 0.62px var(--font-display); text-anchor: middle; }
+
+/* Einstellung 2: Ausgangslage wählen */
+.wahl { margin-inline: 0; padding: 0; border: 0; min-width: 0; }
+.wahl ul { margin: 0; padding: 0; list-style: none; border-top: var(--rule-hair) solid var(--color-night-rule); }
+.wahl__feld { display: grid; grid-template-columns: 5rem minmax(0, 1fr); column-gap: var(--space-md); align-items: center; padding: var(--space-sm) var(--space-xs); border-bottom: var(--rule-hair) solid var(--color-night-rule); cursor: pointer; }
+.wahl__feld input { position: absolute; opacity: 0; pointer-events: none; }
+.wahl__feld .netzbild { grid-row: 1 / span 2; justify-self: center; max-width: 4.5rem; max-height: 3.5rem; width: auto; opacity: 0.45; }
+.wahl__wenn { font: 500 var(--text-lg)/1.2 var(--font-display); letter-spacing: -0.02em; }
+.wahl__fmt { color: var(--color-on-night-muted); font-size: var(--text-sm); }
+.wahl__feld:hover { background: var(--color-night-2); }
+.wahl__feld:has(input:checked) { background: var(--color-night-2); box-shadow: inset 3px 0 0 var(--color-accent-fill-night); }
+.wahl__feld:has(input:checked) .netzbild { opacity: 1; }
+.wahl__feld:has(input:focus-visible) { outline: 2px solid var(--color-accent-night); outline-offset: -2px; }
+html:not(.js) .wahl__feld { cursor: default; }
+
+/* Regler */
+.regler { display: grid; gap: var(--space-xs); max-width: none; }
+.regler label { color: var(--color-on-night-muted); font-size: var(--text-sm); }
+.regler input { width: 100%; margin: 0; accent-color: var(--color-accent-fill-night); min-height: 24px; touch-action: pan-y; }
+html:not(.buehne-laeuft) .regler { display: none; }
+
+/* Einstellung 3: sechs Flächen, sechs Antworten */
+.antworten__netz { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: var(--space-lg); align-items: center; }
+.antworten__netz .netzbild { width: auto; max-width: 7.5rem; max-height: 6rem; }
+.antworten__netz p { color: var(--color-on-night-muted); font-size: var(--text-sm); }
+.antworten dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-lg); margin-bottom: 0; border-top: var(--rule-hair) solid var(--color-night-rule); }
+.antworten dl > div { padding-block: var(--space-sm); border-bottom: var(--rule-hair) solid var(--color-night-rule); }
+.antworten dt { color: var(--color-on-night-muted); font-size: var(--text-sm); }
+.antworten__nr { display: inline-grid; place-items: center; width: 1.375rem; height: 1.375rem; margin-right: var(--space-2xs); background: var(--color-accent-fill-night); color: var(--color-on-night); font: 500 var(--text-sm)/1 var(--font-display); font-variant-numeric: tabular-nums; }
+.antworten dd { margin: var(--space-2xs) 0 0; font-size: var(--text-sm); line-height: 1.4; }
+.js:not([data-format]) [data-fuer]:not([data-fuer="sprint"]),
+.js[data-format="sprint"] [data-fuer]:not([data-fuer="sprint"]),
+.js[data-format="design"] [data-fuer]:not([data-fuer="design"]),
+.js[data-format="learning-design"] [data-fuer]:not([data-fuer="learning-design"]),
+.js[data-format="change-leadership"] [data-fuer]:not([data-fuer="change-leadership"]),
+.js[data-format="scorecard"] [data-fuer]:not([data-fuer="scorecard"]) { display: none; }
+
+/* Einstellung 4: die Stationen */
+.tage ol { margin: 0; padding: 0; list-style: none; border-top: var(--rule-hair) solid var(--color-night-rule); }
+.tage li { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); column-gap: var(--space-md); padding: var(--space-sm) var(--space-xs); border-bottom: var(--rule-hair) solid var(--color-night-rule); transition: background-color var(--dur-short) var(--ease-out); }
+.tage li b { color: var(--color-on-night-muted); font: 500 var(--text-sm)/1.5 var(--font-display); }
+.tage li span { font: 500 var(--text-lg)/1.2 var(--font-display); letter-spacing: -0.02em; }
+.tage li p { grid-column: 2; margin-top: var(--space-2xs); color: var(--color-on-night-muted); font-size: var(--text-sm); line-height: 1.4; }
+.tage li.ist-jetzt { background: var(--color-night-2); box-shadow: inset 3px 0 0 var(--color-accent-fill-night); }
+.tage li.ist-jetzt b { color: var(--color-accent-night); }
+
+/* Einstellung 5: Tafel im Panel */
+.takt__text .tafel { margin-top: var(--space-lg); }
+.takt__text .tafel td { padding: var(--space-sm) var(--space-sm) var(--space-sm) 0; font-size: var(--text-sm); }
+.takt__text .tafel th { padding-right: var(--space-sm); }
+.takt__text .tafel__wenn { font-size: var(--text-md); max-width: none; }
+.takt__text .tafel__fmt, .takt__text .tafel__wer { white-space: nowrap; }
+.takt__text .tafel__wenn { min-width: 10rem; }
+.takt__text .tafel__fmt a { font-size: var(--text-md); }
+.takt__text .tafel__tage b { font-size: var(--text-xl); font-weight: 500; }
+.takt__text .tafel tbody tr:first-child .tafel__tage b { color: inherit; }
+.buehne-laeuft .tafel tbody tr { cursor: pointer; }
+.tafel tbody tr.ist-gewaehlt { background: var(--color-night-2); box-shadow: inset 3px 0 0 var(--color-accent-fill-night); }
+.tafel tbody tr.ist-gewaehlt .tafel__tage b { color: var(--color-accent-night); }
+
+/* Einstellung 6: am Tisch */
+.plaetze { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-lg); margin-inline: 0; padding: 0; list-style: none; }
+.platz { display: grid; align-content: start; gap: var(--space-sm); padding-top: var(--space-sm); border-top: 2px solid var(--color-night-rule); transition: border-color var(--dur-short) var(--ease-out); }
+.platz.ist-licht { border-top-color: var(--color-accent-fill-night); }
+.platz__wer { display: grid; gap: var(--space-xs); text-decoration: none; }
+.platz__wer img { display: block; width: 6rem; height: 6rem; object-fit: cover; }
+.platz__wer b { font: 500 var(--text-md)/1.2 var(--font-display); }
+.takt__text .platz h3 { font-size: var(--text-md); line-height: 1.25; }
+.platz__themen { display: grid; gap: var(--space-2xs); margin: 0; padding: 0; list-style: none; }
+.thema { display: block; width: 100%; min-height: 2rem; padding: var(--space-2xs) var(--space-xs); border: 0; background: var(--color-night-2); color: var(--color-on-night); font: 400 var(--text-sm)/1.3 var(--font-body); text-align: left; cursor: pointer; transition: background-color var(--dur-micro) var(--ease-out); }
+.thema:hover { background: var(--color-night-rule); }
+.thema[aria-pressed="true"] { background: var(--color-accent-fill-night); }
+html:not(.js) .thema { cursor: default; }
+.takt__text .usp { border-top-color: var(--color-on-night-muted); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-lg); }
+.takt__text .usp > div { padding-block: var(--space-sm); border-bottom-color: var(--color-night-rule); }
+.takt__text .usp dt { font-size: var(--text-md); }
+.takt__text .usp dd { color: var(--color-on-night-muted); font-size: var(--text-sm); }
+
+/* Einstellung 7: zwei Seiten einer Wand */
+.mauer { margin-inline: 0; }
+.mauer .probe__satz { font: 500 var(--text-xl)/1.25 var(--font-display); letter-spacing: -0.02em; max-width: 28ch; }
+.mauer__seiten { display: grid; grid-template-columns: 1fr auto 1fr; align-items: end; margin: var(--space-lg) 0 0; border-bottom: var(--rule-hair) solid var(--color-on-night-muted); }
+.mauer__seiten > div { display: grid; padding: 0 var(--space-sm) var(--space-sm); }
+.mauer__seiten > div:first-child { padding-left: 0; }
+.mauer__seiten > div:last-child { text-align: right; padding-right: 0; }
+.mauer__seiten dt { order: 2; color: var(--color-on-night-muted); font-size: var(--text-sm); }
+.mauer__seiten dd { margin: 0; font: 500 var(--text-display-s)/1 var(--font-display); letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+.mauer__luecke { border-inline: 2px solid var(--color-accent-fill-night); text-align: center; }
+.mauer__luecke dd { color: var(--color-accent-night); }
+.mauer figcaption { margin-top: var(--space-sm); color: var(--color-on-night-muted); font-size: var(--text-sm); }
+
+/* Einstellung 8 und 9 */
+.takt__text .objekt { grid-column: auto; grid-row: auto; }
+.takt__text .gang { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-lg); }
+.takt__text .gang p { color: var(--color-on-night-muted); font-size: var(--text-sm); }
+.takt__text .gang .naht__l { background: var(--color-on-night-muted); }
+
+/* ---------- Mit Bühne ---------- */
+.woche-voll .woche__bild { display: block; position: sticky; top: var(--mast-h); z-index: 0; height: var(--buehne-h); margin-bottom: calc(-1 * var(--buehne-h)); overflow: hidden; background: var(--color-night); }
+.woche__bild canvas { display: block; width: 100%; height: 100%; visibility: hidden; }
+.buehne-laeuft .woche__bild canvas { visibility: visible; }
+.buehne-laeuft .gapline__bar, .buehne-laeuft .gapline__sq { visibility: hidden; }
+.buehne-laeuft .gapline b { transition: opacity var(--dur-short) var(--ease-out); }
+.woche--fahrt .gapline b { opacity: 0; }
+.woche__poster { display: none; }
+.uhr { position: absolute; top: var(--space-md); right: var(--gutter); margin: 0; }
+.uhr__jetzt { display: inline-block; padding: var(--space-2xs) var(--space-sm); background: var(--color-night); color: var(--color-on-night); font: 500 var(--text-sm)/1.4 var(--font-display); font-variant-numeric: tabular-nums; }
+.uhr__jetzt:empty { display: none; }
+.woche__leiste { position: absolute; right: var(--gutter); bottom: var(--space-md); display: flex; gap: var(--space-xs); }
+.woche__leiste[hidden] { display: none; }
+/* Auf schmalen Bildschirmen steckt der Buchungsweg sonst im Menü: Hier bleibt er mit einem Tipp erreichbar */
+.leiste__weg { display: none; align-items: center; background: var(--color-accent-fill-night); text-decoration: none; }
+.leiste__weg:hover { background: var(--color-accent); }
+.leiste__knopf { height: 2.5rem; padding: 0 var(--space-sm); border: 0; background: var(--color-night); color: var(--color-on-night); font: 500 var(--text-sm)/1 var(--font-display); cursor: pointer; }
+.leiste__knopf:hover { background: var(--color-night-2); }
+.leiste__knopf:focus-visible { outline: 2px solid var(--color-accent-night); outline-offset: 2px; }
+.leiste__knopf[aria-pressed="false"] .leiste__an, .leiste__knopf[aria-pressed="true"] .leiste__aus { display: none; }
+
+.woche-voll .takt { z-index: 1; display: grid; min-height: 210vh; padding-block: 0; border-top: 0; }
+/* Die Textebene liegt über der Bühne: Nur die Texte selbst fangen Klicks, der Rest lässt sie zur Bühne durch */
+.woche-voll .takt { pointer-events: none; }
+.woche-voll .takt__text, .woche-voll .hero--luecke .hero__grid > *, .woche-voll .wuerfelknopf { pointer-events: auto; }
+.woche-voll .takt--montag { grid-template-rows: auto minmax(0, 1fr); min-height: 250vh; }
+.woche-voll .takt--tage { min-height: 760vh; }
+.woche-voll .takt--tisch { min-height: 260vh; }
+.woche-voll .hero--luecke { min-height: var(--buehne-h); padding-block: var(--space-2xl); background: none; box-sizing: border-box; }
+.woche-voll .takt__text { position: sticky; top: calc(var(--mast-h) + 9vh); width: min(26rem, 100%); margin-block: 70vh 55vh; padding: var(--space-lg); background: var(--color-night); box-sizing: border-box; }
+.woche-voll .takt--montag .takt__text { margin-top: 35vh; }
+.woche-voll .takt__text--breit { top: calc(var(--mast-h) + 5vh); width: min(40rem, 100%); }
+.woche-voll .takt--tisch .takt__text { position: static; }
+.woche-voll .takt--tage .takt__text { margin-bottom: 18vh; }
+.woche-voll .takt--umklappen .takt__text { width: min(47rem, 100%); }
+.woche-voll .duo { position: relative; z-index: 1; }
+.wuerfelknopf.ist-wuerfel { position: fixed; z-index: 2; min-height: 0; padding: 0; background: none; box-shadow: none; color: var(--color-on-night); font-size: var(--text-xl); }
+.wuerfelknopf.ist-wuerfel:hover { background: none; box-shadow: inset 0 0 0 3px var(--color-on-night); }
+
+/* Schmale Bildschirme: Die Bühne steht oben, der Text läuft darunter durch */
+@media (max-width: 60rem) {
+  :root { --buehne-h: 38svh; }
+  .woche-voll .woche__bild { z-index: 2; margin-bottom: 0; border-bottom: var(--rule-hair) solid var(--color-night-rule); }
+  .woche-voll .woche__poster { display: grid; position: absolute; inset: 0; align-content: center; padding-inline: var(--gutter); margin: 0; }
+  .woche-voll .hero--luecke .gapline { display: none; }
+  .woche-voll .hero--luecke { min-height: 0; padding-block: var(--space-lg); }
+  .woche-voll .hero--luecke .hero__grid { row-gap: var(--space-md); }
+  .woche-voll .takt, .woche-voll .takt--montag, .woche-voll .takt--tisch { display: block; min-height: 120vh; padding-block: var(--space-xl) 30vh; border-top: var(--rule-hair) solid var(--color-night-rule); }
+  .woche-voll .takt--montag { border-top: 0; padding-top: 0; min-height: 0; }
+  .woche-voll .takt--tage { min-height: 0; }
+  .woche-voll .takt--tage .tage li { min-height: 38vh; align-content: start; }
+  .woche-voll .takt__text, .woche-voll .takt__text--breit, .woche-voll .takt--montag .takt__text { position: static; width: auto; margin-block: 0; padding: 0; background: none; }
+  .woche-voll .takt--montag .takt__text { padding-top: var(--space-xl); }
+  .woche__leiste { left: var(--space-xs); right: var(--space-xs); bottom: var(--space-xs); justify-content: space-between; }
+  .leiste__knopf { height: 2.75rem; }
+  .leiste__weg { display: inline-flex; }
+  .uhr { top: var(--space-xs); right: var(--space-xs); }
+  .antworten dl, .takt__text .usp, .takt__text .gang { grid-template-columns: minmax(0, 1fr); }
+  .plaetze { grid-template-columns: minmax(0, 1fr); }
+  .platz { grid-template-columns: 6rem minmax(0, 1fr); column-gap: var(--space-md); }
+  .platz__themen { grid-column: 1 / -1; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .wuerfelknopf.ist-wuerfel { font-size: var(--text-md); }
+}
+@media (prefers-reduced-motion: reduce) { .tage li, .platz, .thema { transition: none; } }

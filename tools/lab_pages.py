@@ -1,6 +1,7 @@
 """THE GAP Lab, Fassung 3 (Dezember 2026): reduzierte Seiten im Wayfind-Look.
 Alle Fakten stammen aus siteinfo.py (Register, Partner) und pages_innolab.py (Formate, Preise, Stand September 2026).
 Nichts erfinden: keine Kundenlogos, Zitate oder Kennzahlen, die nicht belegt sind. Preise nur auf /innolab."""
+import hashlib
 import json
 import os
 import re
@@ -11,6 +12,15 @@ from pages_innolab import FORMATS, BUNDLES, eur, schema_nodes as innolab_schema
 from schema_nodes import person_node
 
 FM = {f["id"]: f for f in FORMATS}
+
+
+def _mit_hash(rel):
+    """Adresse einer eingecheckten Datei mit Versions-Hash, weil /assets ein Jahr lang unveränderlich ausgeliefert wird."""
+    with open(os.path.join(os.path.dirname(__file__), "..", rel), "rb") as fh:
+        return f"/{rel}?v={hashlib.sha1(fh.read()).hexdigest()[:8]}"
+
+
+BUEHNE_SRC = _mit_hash("assets/buehne.build.js")
 MAIL = SITE["email"]
 TEL = SITE["phone"]
 MAIL_A = f'<a href="mailto:{MAIL}?subject=Anfrage%20THE%20GAP%20Lab">{MAIL}</a>'
@@ -210,92 +220,201 @@ def branchen_partner():
 """
 
 
+# ---------- Eskalation: das Lab im Würfel ----------
+WER = {fid: wer for fid, _w, _z, wer in TAFEL}
+# Die fünf Würfelnetze (assets/src/netze.json) sind die einzige Quelle für Bühne, Zeichen und Falt-Test.
+with open(os.path.join(os.path.dirname(__file__), "..", "assets", "src", "netze.json"), encoding="utf-8") as _fh:
+    NETZE = {k: v for k, v in json.load(_fh).items() if not k.startswith("_")}
+
+# Die sechs Flächen eines Würfels: sechs Antworten je Format. Fläche 6 nennt auf der Startseite nur die Art des Einstiegs.
+ANTWORTEN = ["Ausgangslage", "Stationen", "Für wen", "Vor Ort", "Ergebnis", "Einstieg"]
+WENN = {fid: wenn for fid, wenn, _z, _w in TAFEL}
+
+
+def netzbild(fid, zahlen=False):
+    """Das Netz eines Formats als Zeichen: sechs Felder, auf Wunsch mit den Nummern der sechs Antworten."""
+    zellen = NETZE[fid]["zellen"]
+    cs, rs = [c for c, _ in zellen], [r for _, r in zellen]
+    b, h = max(cs) - min(cs) + 1, max(rs) - min(rs) + 1
+    teile = []
+    for i, (c, r) in enumerate(zellen):
+        x, y = c - min(cs), max(rs) - r   # Reihe 0 liegt vorn, also unten
+        teile.append(f'<rect x="{x}" y="{y}" width="1" height="1"/>')
+        if zahlen:
+            teile.append(f'<text x="{x + 0.5}" y="{y + 0.68}">{i + 1}</text>')
+    return (f'<svg class="netzbild{" netzbild--zahlen" if zahlen else ""}" viewBox="-0.05 -0.05 {b + 0.1} {h + 0.1}" width="{b * 20}" height="{h * 20}" '
+            f'aria-hidden="true" focusable="false">{"".join(teile)}</svg>')
+
+
+def antworten(f):
+    wer = WER[f["id"]]
+    fakten = dict(f["facts"])
+    werte = [
+        WENN[f["id"]],
+        ", ".join(b for _a, b in stationen(f)) + ".",
+        fakten["Für wen"] + ".",
+        f'{f["dur"]}, {wer + " Teilnehmende" if wer[0].isdigit() else wer}.',
+        fakten["Ergebnis"].replace(" · ", ", ") + ".",
+        f["einstieg"][0] + ".",
+    ]
+    dl = "".join(f'<div><dt><span class="antworten__nr">{i + 1}</span> {esc(k)}</dt><dd>{esc(v)}</dd></div>' for i, (k, v) in enumerate(zip(ANTWORTEN, werte)))
+    return (f'<div class="antworten" data-fuer="{f["id"]}">'
+            f'<h3>{esc(f["name"])} <span>{esc(f["kind"])}</span></h3>'
+            f'<div class="antworten__netz">{netzbild(f["id"], zahlen=True)}<p>{esc(NETZE[f["id"]]["grund"])}</p></div>'
+            f'<dl>{dl}</dl>'
+            f'<p><a href="/innolab#{f["id"]}">Ablauf und Preis</a></p></div>')
+
+
+def wochentage(f):
+    li = "".join(f"<li><b>{esc(a)}</b> <span>{esc(b)}</span><p>{esc(text)}</p></li>"
+                 for (a, b), (_m, _t, text) in zip(stationen(f), f["ablauf"]))
+    return (f'<div class="tage" data-fuer="{f["id"]}"><h3>{esc(f["name"])} <span>{esc(f["dur"])}</span></h3>'
+            f'<ol>{li}</ol></div>')
+
+
+def wahl():
+    """Einstellung 2: fünf Ausgangslagen. Die Auswahl steuert Bühne und Texte; ohne Skript ist es eine Liste mit Links."""
+    li = "".join(
+        f'<li><label class="wahl__feld"><input type="radio" name="ausgangslage" value="{fid}"{" checked" if fid == "sprint" else ""}>'
+        f'{netzbild(fid)}<span class="wahl__wenn">{esc(wenn)}</span><span class="wahl__fmt">{esc(FM[fid]["name"])}</span></label></li>'
+        for fid, wenn, _z, _w in TAFEL)
+    return f'<fieldset class="wahl"><legend class="visually-hidden">Ihre Ausgangslage</legend><ul>{li}</ul></fieldset>'
+
+
+def am_tisch():
+    """Einstellung 6: drei Partner, gleich groß, je vier Themen. Ein Thema antippen: Das Licht wandert zur verantwortlichen Person."""
+    spalten = []
+    for i, (_code, anchor, name, _satz, pk) in enumerate(LINIEN):
+        p = PARTNERS[pk]
+        themen = "".join(f'<li><button type="button" class="thema" data-platz="{i}">{esc(t)}</button></li>' for t in THEMEN[anchor])
+        spalten.append(
+            f'<li class="platz" data-platz="{i}">'
+            f'<a class="platz__wer" href="/ueber-uns#{pk}"><img src="{esc(p["img"])}" alt="" width="144" height="144" loading="lazy" decoding="async"><b>{esc(p["name"])}</b></a>'
+            f'<h3><a href="/fokusfelder#{anchor}">{name}</a></h3>'
+            f'<ul class="platz__themen">{themen}</ul></li>')
+    return '<ul class="plaetze">' + "".join(spalten) + "</ul>"
+
+
+def zwei_seiten():
+    """Einstellung 7: die KI-Lücke als Wand. Aussage wörtlich aus dem KI-Check, Zahlen als ausgewiesenes Beispiel."""
+    _nr, _von, satz, _skala = check_aussage()
+    return (f'<figure class="mauer"><p class="probe__satz">„{esc(satz)}“</p>'
+            '<dl class="mauer__seiten"><div><dt>Führung</dt><dd>82</dd></div>'
+            '<div class="mauer__luecke"><dt>Punkte dazwischen</dt><dd>41</dd></div>'
+            '<div><dt>Team</dt><dd>41</dd></div></dl>'
+            "<figcaption>Illustratives Beispiel, keine Kundendaten.</figcaption></figure>")
+
+
+# Uhr der Woche: ab welchem Takt welche Zeit gilt. Die Bühne liest die Texte hier aus dem HTML.
+UHR = [(0, "Montag, 8 Uhr"), (2, "Montag, 9 Uhr"), (3, "Montag"), (4, "Dienstag"), (5, "Mittwoch"), (6, "Donnerstag"), (7, "Freitag, 9 Uhr"),
+       (8, "Freitag, 12 Uhr"), (9, "Freitag, 14 Uhr"), (10, "Freitag, 16 Uhr"), (11, "Freitag, 17 Uhr"), (12, "")]
+
+
+def takt(nr, klasse, inhalt, *, sid="", label="", spanne=1, breit=False):
+    kopf = f' id="{sid}"' if sid else ""
+    lang = f' data-spanne="{spanne}"' if spanne != 1 else ""
+    return (f'<section class="takt takt--{klasse}"{kopf} data-takt="{nr}"{lang} aria-labelledby="{label}">'
+            f'<div class="container"><div class="takt__text{" takt__text--breit" if breit else ""}">{inhalt}</div></div></section>')
+
+
 def home():
+    regler_formate = "".join(f'<option value="{i}" label="{esc(FM[fid]["name"])}"></option>' for i, (fid, *_r) in enumerate(TAFEL))
+    uhr = "".join(f'<li data-t="{t}">{esc(x)}</li>' for t, x in UHR)
     body = f"""
-<section class="hero hero--luecke" aria-labelledby="hero-title">
-  <div class="container hero__grid">
-    <h1 id="hero-title">Wir schließen die Lücke zwischen Beschluss und Alltag.</h1>
-    <div class="hero__side">
-      <p class="lead">Personalentwicklung in fünf Workshop-Formaten: vor Ort, an Ihrer echten Aufgabe, zum Festpreis.</p>
-      <div class="actions">
-        <a class="btn btn--go" href="/kontakt">Erstgespräch buchen</a>
+<div class="woche" data-buehne="{BUEHNE_SRC}">
+<div class="woche__bild">
+  <div class="gapline woche__poster" aria-hidden="true">
+    <div class="gapline__side"><b>Beschlossen</b><span class="gapline__bar"></span></div>
+    <div class="gapline__lab"><span class="gapline__sq"></span><b translate="no">THE GAP Lab</b></div>
+    <div class="gapline__side gapline__side--r"><b>Gelebt</b><span class="gapline__bar"></span></div>
+  </div>
+  <canvas aria-hidden="true"></canvas>
+  <p class="uhr" aria-hidden="true"><span class="uhr__jetzt"></span></p>
+  <ol class="uhr__zeiten" hidden>{uhr}</ol>
+  <div class="woche__leiste" hidden>
+    <a class="leiste__knopf leiste__weg" href="/kontakt">Erstgespräch buchen</a>
+    <button type="button" class="leiste__knopf" id="ruhe" aria-pressed="false"><span class="leiste__aus">Kamera anhalten</span><span class="leiste__an">Kamera fahren lassen</span></button>
+  </div>
+</div>
+
+<section class="takt takt--montag" data-takt="0" aria-labelledby="hero-title">
+  <div class="hero hero--luecke">
+    <div class="container hero__grid">
+      <h1 id="hero-title">Wir schließen die Lücke zwischen Beschluss und Alltag.</h1>
+      <div class="hero__side">
+        <p class="lead">Personalentwicklung in fünf Workshop-Formaten: vor Ort, an Ihrer echten Aufgabe, zum Festpreis.</p>
+        <div class="actions">
+          <a class="btn btn--go" href="/kontakt">Erstgespräch buchen</a>
+        </div>
       </div>
+      <figure class="gapline" aria-label="Zwischen dem, was beschlossen wird, und dem, was im Arbeitsalltag gelebt wird, liegt eine Lücke. THE GAP Lab schließt sie.">
+        <div class="gapline__side"><b>Beschlossen</b><span class="gapline__bar" aria-hidden="true"></span></div>
+        <div class="gapline__lab"><span class="gapline__sq" aria-hidden="true"></span><b translate="no">THE GAP Lab</b></div>
+        <div class="gapline__side gapline__side--r"><b>Gelebt</b><span class="gapline__bar" aria-hidden="true"></span></div>
+      </figure>
     </div>
-    <figure class="gapline" aria-label="Zwischen dem, was beschlossen wird, und dem, was im Arbeitsalltag gelebt wird, liegt eine Lücke. THE GAP Lab schließt sie.">
-      <div class="gapline__side"><b>Beschlossen</b><span class="gapline__bar" aria-hidden="true"></span></div>
-      <div class="gapline__lab"><span class="gapline__sq" aria-hidden="true"></span><b translate="no">THE GAP Lab</b></div>
-      <div class="gapline__side gapline__side--r"><b>Gelebt</b><span class="gapline__bar" aria-hidden="true"></span></div>
-    </figure>
   </div>
-</section>
-{branchen_partner()}
-<section class="board board--offen" id="formate" aria-labelledby="formate-title">
-  <div class="container">
-    {naht(2)}
-    <div class="board__head">
-      <h2 id="formate-title">Die fünf Formate.</h2>
-      <a href="/innolab">Abläufe und Preise</a>
-    </div>
-    {zeilen()}
-  </div>
+  <div class="container"><div class="takt__text">
+    <h2 id="montag-title">Montag, 8 Uhr.</h2>
+    <p>Ihr Besprechungsraum. An der Wand hängt der Beschluss. Der Tisch hat eine Lücke, und in der Lücke steht ein Würfel.</p>
+  </div></div>
 </section>
 
+{takt(1, "hakt", f'''<h2 id="hakt-title">Wo hakt es?</h2>
+    <p>Wählen Sie Ihre Ausgangslage. Der Würfel zeigt das passende Netz.</p>
+    {wahl()}''', label="hakt-title")}
 
+{takt(2, "auf", f'''<h2 id="auf-title">Der Würfel geht auf.</h2>
+    <p>Sechs Flächen, sechs Antworten.</p>
+    <p class="regler"><label for="oeffnung">Würfel öffnen</label><input type="range" id="oeffnung" min="0" max="100" value="0" step="1"></p>
+    {"".join(antworten(f) for f in FORMATS)}''', label="auf-title")}
 
-<section class="sec sec--naht" id="themen" aria-labelledby="themen-title">
-  <div class="container">
-    {naht(3)}
-    <div class="sec__head">
-      <h2 id="themen-title">Die Themen, die wir abdecken.</h2>
-    </div>
-    {felder()}
-  </div>
-</section>
+{takt(3, "tage", f'''<h2 id="tage-title">Fünf Tage, und Sie machen mit.</h2>
+    {"".join(wochentage(f) for f in FORMATS)}''', label="tage-title", spanne=5)}
 
-<section class="sec sec--naht" id="unterschied" aria-labelledby="unterschied-title">
-  <div class="container">
-    {naht(4)}
-    <div class="side">
-      <div class="sec__head">
-        <h2 id="unterschied-title">Aus Hochschule und Praxis.</h2>
-        <p>Weiterbildung wirkt erst, wenn sie im Alltag weiterläuft.</p>
-      </div>
+{takt(8, "umklappen", f'''<div class="board__head"><h2 id="formate-title">Die fünf Formate.</h2><a href="/innolab">Abläufe und Preise</a></div>
+    <p>Ein Würfel hat elf Netze. Fünf davon sind unsere Formate.</p>
+    <p class="regler"><label for="netzwahl">Netz umklappen</label><input type="range" id="netzwahl" min="0" max="4" value="0" step="1" list="netzwahl-liste"><datalist id="netzwahl-liste">{regler_formate}</datalist></p>
+    {tafel(gruppe=True)}''', sid="formate", label="formate-title", breit=True)}
+
+{takt(9, "tisch", f'''<h2 id="themen-title">Am Tisch.</h2>
+    <p>Drei Partner, zwölf Themen. Tippen Sie ein Thema an: Das Licht zeigt, wer es verantwortet.</p>
+    {am_tisch()}
+    <div id="unterschied">
+      <h3>Aus Hochschule und Praxis.</h3>
       <dl class="usp">
         <div><dt>Zwei Professoren für Betriebswirtschaftslehre</dt><dd>Lehre an der IU Internationalen Hochschule.</dd></div>
         <div><dt>Promoviert zu Innovation Labs</dt><dd>Dr. Oliver Meschkat, Trainer seit 2010.</dd></div>
         <div><dt>Im Realexperiment erprobt</dt><dd>12 Seminarwochen im Education Innovation Lab.</dd></div>
         <div><dt>Im Verbund mit Schubart &amp; Dulgeridis</dt><dd>Diagnostik bei der Muttergesellschaft, Programme bei uns.</dd></div>
       </dl>
-    </div>
-  </div>
-</section>
+    </div>''', sid="themen", label="themen-title", breit=True)}
 
-<section class="sec sec--s" id="ablauf" aria-labelledby="ablauf-title">
-  <div class="container">
-    <div class="sec__head">
-      <h2 id="ablauf-title">Vom Erstgespräch zum Transfer.</h2>
-    </div>
-    {gang(HALTE)}
-  </div>
-</section>
+{takt(10, "wand", f'''<h2 id="ki-title">Zwei Seiten einer Wand.</h2>
+    {zwei_seiten()}
+    <p>Ihr KI-Gap in drei Minuten: kostenlos, ohne Anmeldung, mit sofortigem Ergebnis.</p>
+    <div class="actions"><a class="btn" href="/ki-readiness">Check starten</a></div>''', label="ki-title")}
 
-<section class="signal" aria-labelledby="ki-title">
-  <div class="container">
-    <div class="signal__text">
-      <h2 id="ki-title">Ihr KI-Gap in drei Minuten.</h2>
-      <p>Kostenlos, ohne Anmeldung, mit sofortigem Ergebnis.</p>
-      <div class="actions"><a class="btn" href="/ki-readiness">Check starten</a></div>
-    </div>
-    {probe()}
-  </div>
-</section>
-{schluss("Das Erstgespräch dauert 20 bis 30 Minuten und kostet nichts.")}
+{takt(11, "freitag", f'''<h2 id="freitag-title">Freitag, 17 Uhr.</h2>
+    <p>Das Lab ist wieder ein Würfel. Was Ihr Team gebaut hat, bleibt auf dem Tisch. An der Wand steht jetzt: Gelebt.</p>
+    {"".join(f'<div data-fuer="{fid}">{objekt(fid)}</div>' for fid, *_r in TAFEL)}
+    <p class="takt__klein">Eine Szene, kein Wirkungsnachweis.</p>''', label="freitag-title")}
+
+{branchen_partner()}
+
+{takt(12, "weg", f'''<h2 id="ablauf-title">Vom Erstgespräch zum Transfer.</h2>
+    {gang(HALTE)}''', sid="ablauf", label="ablauf-title")}
+
+{takt(13, "raum", '''<h2 id="schluss-title">Ihr Raum.</h2>
+    <p class="statement">Das Erstgespräch dauert 20 bis 30 Minuten und kostet nichts.</p>
+    <p class="schluss__go"><a class="btn btn--go wuerfelknopf" href="/kontakt">Termin wählen</a></p>''', label="schluss-title")}
+</div>
 """
     return {
         "path": "/", "short": "Start",
         "title": "Personalentwicklung & Workshops in Nürnberg | THE GAP Lab",
         "description": "Personalentwicklung aus Altdorf bei Nürnberg: Wir schließen die Lücke zwischen Beschluss und Alltag, mit fünf Workshop-Formaten vor Ort zum Festpreis.",
-        "body": body, "priority": "1.0", "changefreq": "weekly", "llms_group": "Start",
+        "body": body, "priority": "1.0", "changefreq": "weekly", "llms_group": "Start", "body_class": "start",
         "og_image": "/assets/img/og-verbindet.jpg",
         "og_alt": "THE GAP Lab: Wir schließen die Lücke zwischen Beschluss und Alltag. Fünf Formate vor Ort, zum Festpreis.",
         "seo_topics": ["Personalentwicklung", "Innovation", "Führung"],
@@ -361,7 +480,6 @@ TEASER = {
     "change-leadership": "Für Führungskräfte und Change Agents, die Innovationen im Team zum Tragen bringen.",
     "scorecard": "Innovation Labs, Lernformate und Programme strategisch verankern und ihren Erfolg belegen.",
 }
-WER = {fid: wer for fid, _w, _z, wer in TAFEL}
 
 
 def format_panel(f):

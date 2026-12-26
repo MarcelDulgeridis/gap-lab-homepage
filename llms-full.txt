@@ -7,52 +7,132 @@ Stand: 2026-12-26. Quelle: https://www.gap-lab.de
 ## Personalentwicklung & Workshops in Nürnberg | THE GAP Lab
 URL: https://www.gap-lab.de/
 
+Beschlossen THE GAP Lab Gelebt
+Montag, 8 Uhr Montag, 9 Uhr Montag Dienstag Mittwoch Donnerstag Freitag, 9 Uhr Freitag, 12 Uhr Freitag, 14 Uhr Freitag, 16 Uhr Freitag, 17 Uhr
+Erstgespräch buchen
 Wir schließen die Lücke zwischen Beschluss und Alltag. Personalentwicklung in fünf Workshop-Formaten: vor Ort, an Ihrer echten Aufgabe, zum Festpreis. Erstgespräch buchen
 Zwischen dem, was beschlossen wird, und dem, was im Arbeitsalltag gelebt wird, liegt eine Lücke. THE GAP Lab schließt sie.
-### Branchen.
-Finanzdienstleister; Mittelstand; Kammern und Bildungszentren; Kanzleien; Professional Services
-### Partner.
-Sparkasse; Volks- und Raiffeisenbanken; Handwerkskammer; PSD Banken; Jost AG; Future Founders Initiative; Iurratio Media GmbH
+### Montag, 8 Uhr.
+Ihr Besprechungsraum. An der Wand hängt der Beschluss. Der Tisch hat eine Lücke, und in der Lücke steht ein Würfel.
+### Wo hakt es?
+Wählen Sie Ihre Ausgangslage. Der Würfel zeigt das passende Netz.
+Ihre Ausgangslage
+### Der Würfel geht auf.
+Sechs Flächen, sechs Antworten.
+#### InnoLab Sprint Innovationswoche
+1 2 3 4 5 6 Eine gerade Achse von Montag bis Freitag. Die beiden Arme werden zur breiten Arbeitswand, vor der am fünften Tag der Pitch steht.
+1 Ausgangslage: Ideen bleiben Folien.
+2 Stationen: Challenge, Verstehen, Ideen, Umsetzen, Pitch.
+3 Für wen: Nachwuchs- und Führungskräfte, Trainees, Auszubildende, interdisziplinäre Projektteams.
+4 Vor Ort: 5 Tage vor Ort, 8 bis 12 Teilnehmende.
+5 Ergebnis: Prototyp, Business Model Canvas, Pitch, Transferplan mit Verantwortlichen.
+6 Einstieg: Challenge-Klärung.
+Ablauf und Preis
+#### InnoLab Design Lernraumberatung
+1 2 3 4 5 6 Zwei versetzte Reihen aus je drei Feldern. Als einziges Netz bleibt es ganz am Boden liegen: ein Grundriss mit zwei Zonen, wie ihn die Lernraumberatung liefert.
+1 Ausgangslage: Räume bremsen das Lernen.
+2 Stationen: Ist-Analyse, Co-Design, Roadmap, Entscheidungsvorlage.
+3 Für wen: Bildungszentren, Kammern, Akademien, HR- und L&D-Abteilungen, Unternehmen mit Projektflächen.
+4 Vor Ort: 3 Tage vor Ort, Projektteam.
+5 Ergebnis: Reifegradprofil, Zielbild, priorisierte Roadmap, Budgetrahmen.
+6 Einstieg: Raumbegehung und Bedarfsanalyse.
+Ablauf und Preis
+#### Learning Design 4.0 Train-the-Trainer
+1 2 3 4 5 6 Drei Stufen aus je zwei Feldern. Lernen baut Stufe für Stufe aufeinander auf, vom ersten Modul bis zum Transfer.
+1 Ausgangslage: Seminare vermitteln nur Stoff.
+2 Stationen: Constructive Alignment, Dramaturgie, Game-Based Learning, Methodenkoffer, Lernen auf Augenhöhe, Erproben und evaluieren.
+3 Für wen: Ausbildende nach AEVO, interne Trainer, Dozierende an Akademien und Kammern, L&D-Teams.
+4 Vor Ort: 3 Tage vor Ort, 6 bis 12 Teilnehmende.
+5 Ergebnis: Überarbeitetes Lernformat, Methodenkoffer, Evaluationsbogen, Transferplan.
+6 Einstieg: Format-Check eines Seminars.
+Ablauf und Preis
+#### Change Leadership Führungskräftetraining
+1 2 3 4 5 6 Zwei Felder vorn, eines allein am anderen Ende: zwei Trainingstage und der Transfertag nach sechs Wochen. Dazwischen liegt die Strecke, auf der sich Wandel entscheidet.
+1 Ausgangslage: Wandel stockt im Team.
+2 Stationen: Innovationstypen, Widerstand verstehen, Emotionale Intelligenz, Change-Kommunikation, Transfertag.
+3 Für wen: Führungskräfte aller Ebenen, Projektleitungen, Innovations- und Change-Verantwortliche, Multiplikatoren.
+4 Vor Ort: 2 + 1 Tage vor Ort, 8 bis 14 Teilnehmende.
+5 Ergebnis: Stakeholder- und Widerstandsanalyse, Kommunikationsplan, persönlicher Change-Fahrplan.
+6 Einstieg: Vorgespräch zu Ihrem Vorhaben.
+Ablauf und Preis
+#### Innovation Scorecard Strategieworkshop
+1 2 3 4 5 6 Ein Ständer und ein Balken. Hier wird gewogen und entschieden: Kerngeschäft, Inkubator oder Stopp.
+1 Ausgangslage: Innovation bleibt unbelegt.
+2 Stationen: Standortbestimmung, Strategie und Mandat, Kennzahlen, Business Case.
+3 Für wen: Geschäftsführung, Innovations-, HR- und Bildungsverantwortliche, Controlling.
+4 Vor Ort: 2 Tage vor Ort, 4 bis 10 Teilnehmende.
+5 Ergebnis: Innovation Scorecard, Strategie-Canvas, Reifegrad-Roadmap, Entscheidungsvorlage.
+6 Einstieg: Erfolgsfaktoren-Check.
+Ablauf und Preis
+### Fünf Tage, und Sie machen mit.
+#### InnoLab Sprint 5 Tage vor Ort
+Tag 1 Challenge Fragestellung schärfen, Ziele nach OKR vereinbaren, erster Bau mit LEGO® Serious Play®.
+Tag 2 Verstehen Persona, Kaufmotive, PESTEL, Five Forces, Point of View.
+Tag 3 Ideen Brainwriting, Morphologischer Kasten, Walt-Disney-Methode, Prototyp in 3D.
+Tag 4 Umsetzen Business Model Canvas, Nutzenpyramide, Kernbotschaften, Kanban und Scrum.
+Tag 5 Pitch Fünf-Minuten-Pitch vor Entscheidern, gemeinsame Bewertung, Transferplan.
+#### InnoLab Design 3 Tage vor Ort
+Tag 1 Ist-Analyse Begehung, Bewertung aller Gestaltungsparameter, Kurzbefragung der Nutzenden.
+Tag 2 Co-Design Workshop mit allen Nutzergruppen, Zielbild je Parameter, erste Entwürfe.
+Tag 3 Roadmap Kosten-Nutzen-Bewertung, Priorisierung nach Eisenhower, Quick Wins und Ausbaustufen.
+Abschluss Entscheidungsvorlage Reifegradprofil, Maßnahmenplan und Budgetrahmen, für Geschäftsführung oder Förderantrag.
+#### Learning Design 4.0 3 Tage vor Ort
+Modul 1 Constructive Alignment Lernziele, Methoden und Prüfung aus einem Guss gestalten.
+Modul 2 Dramaturgie Spannungsbogen über Tage, Inputs von höchstens 20 bis 30 Minuten.
+Modul 3 Game-Based Learning Zwölf Erfolgsfaktoren für Spiele mit Lernwirkung, inklusive LEGO® Serious Play®.
+Modul 4 Methodenkoffer Rund 40 erprobte Kreativ-, Analyse- und Reflexionsmethoden gezielt auswählen.
+Modul 5 Lernen auf Augenhöhe Moderation, Pausenautonomie, Fehlerkultur und emotionale Intelligenz im Seminar.
+Transfer Erproben und evaluieren Eigenes Format überarbeiten, im Team testen, mit Feedback auswerten.
+#### Change Leadership 2 + 1 Tage vor Ort
+Standort Innovationstypen Aktiv, passiv, reaktiv oder zufällig: Wo steht Ihre Organisation?
+Diagnose Widerstand verstehen Nicht-Wissen und Nicht-Wollen, sachliche, machtpolitische und persönliche Gründe.
+Haltung Emotionale Intelligenz Gefühle erkennen, Sinn vermitteln, psychologische Sicherheit schaffen.
+Kommunikation Change-Kommunikation Storytelling, Kernbotschaften, schnelle Erfolge sichtbar machen.
+Nach 6 Wochen Transfertag Eigenes Vorhaben reflektieren, nachsteuern, Fehlerkultur verankern.
+#### Innovation Scorecard 2 Tage vor Ort
+Tag 1, Vormittag Standortbestimmung Innovationstyp, bestehende Aktivitäten, Check an 13 empirisch abgeleiteten Erfolgsfaktoren.
+Tag 1, Nachmittag Strategie und Mandat Vision, Mission, Zielgruppen, und was mit Ergebnissen geschieht: Kerngeschäft, Inkubator oder Stopp.
+Tag 2, Vormittag Kennzahlen Prozessbegleitende Bewertung, Nutzungs-, Lern- und Marktkennzahlen, Evaluation auf Mikro- und Makroebene.
+Tag 2, Nachmittag Business Case Kosten-Nutzen-Rechnung, Reifegrad-Roadmap, Entscheidungsvorlage und Förderlogik.
 ### Die fünf Formate.
-Abläufe und Preise
-Ausgangslage | Format | Vor Ort | Ergebnis
-Ideen bleiben Folien. | InnoLab Sprint | 5 Tage | Prototyp und Pitch
-Ablauf: Tag 1: Challenge; Tag 2: Verstehen; Tag 3: Ideen; Tag 4: Umsetzen; Tag 5: Pitch
-Beispielaufbau Business Model Canvas: Prototyp; Pitch; Transferplan mit Verantwortlichen
-Innovationswoche, 8 bis 12 Teilnehmende
-Räume bremsen das Lernen. | InnoLab Design | 3 Tage | Raumkonzept mit Budget
-Ablauf: Tag 1: Ist-Analyse; Tag 2: Co-Design; Tag 3: Roadmap; Abschluss: Entscheidungsvorlage
-Beispielaufbau Entscheidungsvorlage: Reifegradprofil; Zielbild; Priorisierte Roadmap; Budgetrahmen
-Lernraumberatung, Projektteam
-Seminare vermitteln nur Stoff. | Learning Design 4.0 | 3 Tage | Neues Lernformat
-Ablauf: Modul 1: Constructive Alignment; Modul 2: Dramaturgie; Modul 3: Game-Based Learning; Modul 4: Methodenkoffer; Modul 5: Lernen auf Augenhöhe; Transfer: Erproben und evaluieren
-Beispielaufbau Überarbeitetes Lernformat: Lernziele; Methoden; Prüfung
-Train-the-Trainer, 6 bis 12 Teilnehmende
-Wandel stockt im Team. | Change Leadership | 2 + 1 Tage | Change-Fahrplan
-Ablauf: Standort: Innovationstypen; Diagnose: Widerstand verstehen; Haltung: Emotionale Intelligenz; Kommunikation: Change-Kommunikation; Nach 6 Wochen: Transfertag
-Beispielaufbau Change-Fahrplan: Stakeholder- und Widerstandsanalyse; Kommunikationsplan; Nächster Schritt; Transfertag nach sechs Wochen
-Führungskräftetraining, 8 bis 14 Teilnehmende
-Innovation bleibt unbelegt. | Innovation Scorecard | 2 Tage | Scorecard und Entscheidungsvorlage
-Ablauf: Tag 1, Vormittag: Standortbestimmung; Tag 1, Nachmittag: Strategie und Mandat; Tag 2, Vormittag: Kennzahlen; Tag 2, Nachmittag: Business Case
-Beispielaufbau Innovation Scorecard: Nutzungskennzahlen; Lernkennzahlen; Marktkennzahlen
-Kerngeschäft, Inkubator oder Stopp
-Strategieworkshop, 4 bis 10 Teilnehmende
-### Die Themen, die wir abdecken.
+Abläufe und Preise Ein Würfel hat elf Netze. Fünf davon sind unsere Formate.
+Ausgangslage | Format | Vor Ort | Gruppe | Ergebnis
+Ideen bleiben Folien. | InnoLab Sprint | 5 Tage | 8 bis 12 | Prototyp und Pitch
+Räume bremsen das Lernen. | InnoLab Design | 3 Tage | Projektteam | Raumkonzept mit Budget
+Seminare vermitteln nur Stoff. | Learning Design 4.0 | 3 Tage | 6 bis 12 | Neues Lernformat
+Wandel stockt im Team. | Change Leadership | 2 + 1 Tage | 8 bis 14 | Change-Fahrplan
+Innovation bleibt unbelegt. | Innovation Scorecard | 2 Tage | 4 bis 10 | Scorecard und Entscheidungsvorlage
+### Am Tisch.
+Drei Partner, zwölf Themen. Tippen Sie ein Thema an: Das Licht zeigt, wer es verantwortet.
+Dr. Oliver Meschkat
 #### Strategie, Vertrieb & Innovation
-Strategie und Zielbild; Vertrieb und Verhandlung; Innovation und Change; Rhetorik und Moderation
-Ansprechpartner: Dr. Oliver Meschkat
+Prof. Dr. Constantin Schubart
 #### Leadership & Organisation
-Rollen und Entscheidungswege; Führungskultur; Führungsgespräche; Veränderung führen
-Ansprechpartner: Prof. Dr. Constantin Schubart
+Prof. Dr. Marcel Dulgeridis
 #### Finance & Transformation
-Finance für Nicht-Finanzer; Kennzahlen, die steuern; Business Cases, die tragen; Transformation wirtschaftlich planen
-Ansprechpartner: Prof. Dr. Marcel Dulgeridis
-### Aus Hochschule und Praxis.
-Weiterbildung wirkt erst, wenn sie im Alltag weiterläuft.
+#### Aus Hochschule und Praxis.
 Zwei Professoren für Betriebswirtschaftslehre: Lehre an der IU Internationalen Hochschule.
 Promoviert zu Innovation Labs: Dr. Oliver Meschkat, Trainer seit 2010.
 Im Realexperiment erprobt: 12 Seminarwochen im Education Innovation Lab.
 Im Verbund mit Schubart & Dulgeridis: Diagnostik bei der Muttergesellschaft, Programme bei uns.
+### Zwei Seiten einer Wand.
+„KI wird im Arbeitsalltag tatsächlich genutzt. Nutzung und Abbruchgründe sind sichtbar.“
+Führung: 82
+Punkte dazwischen: 41
+Team: 41
+Illustratives Beispiel, keine Kundendaten. Ihr KI-Gap in drei Minuten: kostenlos, ohne Anmeldung, mit sofortigem Ergebnis. Check starten
+### Freitag, 17 Uhr.
+Das Lab ist wieder ein Würfel. Was Ihr Team gebaut hat, bleibt auf dem Tisch. An der Wand steht jetzt: Gelebt. Beispielaufbau Business Model Canvas: Prototyp; Pitch; Transferplan mit Verantwortlichen
+Beispielaufbau Entscheidungsvorlage: Reifegradprofil; Zielbild; Priorisierte Roadmap; Budgetrahmen
+Beispielaufbau Überarbeitetes Lernformat: Lernziele; Methoden; Prüfung
+Beispielaufbau Change-Fahrplan: Stakeholder- und Widerstandsanalyse; Kommunikationsplan; Nächster Schritt; Transfertag nach sechs Wochen
+Beispielaufbau Innovation Scorecard: Nutzungskennzahlen; Lernkennzahlen; Marktkennzahlen
+Kerngeschäft, Inkubator oder Stopp
+Eine Szene, kein Wirkungsnachweis.
+### Branchen.
+Finanzdienstleister; Mittelstand; Kammern und Bildungszentren; Kanzleien; Professional Services
+### Partner.
+Sparkasse; Volks- und Raiffeisenbanken; Handwerkskammer; PSD Banken; Jost AG; Future Founders Initiative; Iurratio Media GmbH
 ### Vom Erstgespräch zum Transfer.
 #### Erstgespräch
 Per Microsoft Teams, mit dem Partner Ihres Fokusfelds.
@@ -62,10 +142,7 @@ Ein Angebot mit klarem Leistungsumfang.
 Mit Ihren Teams an Ihrer Fragestellung.
 #### Transfer
 Wirkung prüfen, nächste Schritte festlegen.
-### Ihr KI-Gap in drei Minuten.
-Kostenlos, ohne Anmeldung, mit sofortigem Ergebnis. Check starten
-Aussage 7 von 8: „KI wird im Arbeitsalltag tatsächlich genutzt. Nutzung und Abbruchgründe sind sichtbar.“ Zwei Skalen (Ihre Sicht, Vermutete Teamsicht) von „Gar nicht“ bis „Voll“.
-### Erstgespräch.
+### Ihr Raum.
 Das Erstgespräch dauert 20 bis 30 Minuten und kostet nichts. Termin wählen
 
 ## InnoLab: Workshop-Formate mit Festpreis | THE GAP Lab
