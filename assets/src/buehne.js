@@ -374,7 +374,7 @@ function starte(wurzel) {
     if (uhr && text !== letzteZeit) { uhr.textContent = text; letzteZeit = text; }
     if (regler && Z.oeffnung === null && T >= 2 && T < 3) regler.value = String(Math.round(auf * 100));
     wurzel.classList.toggle("woche--fahrt", T > 0.05);
-    const jetztNr = T >= 3 && T < 8 ? (T - 3) / 5 : -1, merk = Z.zu.id + (jetztNr < 0 ? "" : Math.floor(jetztNr * 30));
+    const jetztNr = T >= 2.6 && T < 8.3 ? klemm((T - 3) / 5) * 0.999 : -1, merk = Z.zu.id + (jetztNr < 0 ? "" : Math.floor(jetztNr * 30));
     if (merk !== letzteStation) {
       letzteStation = merk;
       wurzel.querySelectorAll(".tage li.ist-jetzt").forEach((li) => li.classList.remove("ist-jetzt"));

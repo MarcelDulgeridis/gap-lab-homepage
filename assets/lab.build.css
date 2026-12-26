@@ -1040,8 +1040,7 @@ html:not(.js) .thema { cursor: default; }
 .woche__leiste { position: absolute; right: var(--gutter); bottom: var(--space-md); display: flex; gap: var(--space-xs); }
 .woche__leiste[hidden] { display: none; }
 /* Auf schmalen Bildschirmen steckt der Buchungsweg sonst im Menü: Hier bleibt er mit einem Tipp erreichbar */
-.leiste__weg { display: none; align-items: center; background: var(--color-accent-fill-night); text-decoration: none; }
-.leiste__weg:hover { background: var(--color-accent); }
+.leiste__weg { display: none; align-items: center; text-decoration: none; }
 .leiste__knopf { height: 2.5rem; padding: 0 var(--space-sm); border: 0; background: var(--color-night); color: var(--color-on-night); font: 500 var(--text-sm)/1 var(--font-display); cursor: pointer; }
 .leiste__knopf:hover { background: var(--color-night-2); }
 .leiste__knopf:focus-visible { outline: 2px solid var(--color-accent-night); outline-offset: 2px; }
@@ -1075,10 +1074,21 @@ html:not(.js) .thema { cursor: default; }
   .woche-voll .hero--luecke .hero__grid { row-gap: var(--space-md); }
   .woche-voll .takt, .woche-voll .takt--montag, .woche-voll .takt--tisch { display: block; min-height: 120vh; padding-block: var(--space-xl) 30vh; border-top: var(--rule-hair) solid var(--color-night-rule); }
   .woche-voll .takt--montag { border-top: 0; padding-top: 0; min-height: 0; }
-  .woche-voll .takt--tage { min-height: 0; }
-  .woche-voll .takt--tage .tage li { min-height: 38vh; align-content: start; }
   .woche-voll .takt__text, .woche-voll .takt__text--breit, .woche-voll .takt--montag .takt__text { position: static; width: auto; margin-block: 0; padding: 0; background: none; }
   .woche-voll .takt--montag .takt__text { padding-top: var(--space-xl); }
+  /* Kurze Texte bleiben unter der Bühne stehen, solange ihre Einstellung läuft; lange laufen durch */
+  .woche-voll .takt--montag, .woche-voll .takt--tage, .woche-voll .takt--wand, .woche-voll .takt--weg, .woche-voll .takt--raum { min-height: 0; padding-bottom: var(--space-xl); }
+  .woche-voll .takt--montag > .container, .woche-voll .takt--wand > .container, .woche-voll .takt--weg > .container, .woche-voll .takt--raum > .container { min-height: 105vh; }
+  .woche-voll .takt--tage > .container { min-height: 400vh; }
+  .woche-voll .takt--montag .takt__text, .woche-voll .takt--tage .takt__text, .woche-voll .takt--wand .takt__text, .woche-voll .takt--weg .takt__text, .woche-voll .takt--raum .takt__text { position: sticky; top: calc(var(--mast-h) + var(--buehne-h)); padding-block: var(--space-md); background: var(--color-night); }
+  /* Fünf Tage: oben eine Leiste mit einem Feld je Tag, darunter nur der laufende Tag (für Vorleser bleibt alles da) */
+  .buehne-laeuft .takt--tage .tage ol { display: flex; flex-wrap: wrap; gap: var(--space-2xs); border-top: 0; }
+  .buehne-laeuft .takt--tage .tage li { display: contents; }
+  .buehne-laeuft .takt--tage .tage li::before { content: ""; flex: 1 1 0; height: var(--space-2xs); background: var(--color-night-rule); }
+  .buehne-laeuft .takt--tage .tage li.ist-jetzt::before { background: var(--color-accent-fill-night); }
+  .buehne-laeuft .takt--tage .tage li > * { flex: 0 0 100%; order: 1; margin-top: 0; }
+  .buehne-laeuft .takt--tage .tage li > b { margin-top: var(--space-xs); color: var(--color-accent-night); }
+  .buehne-laeuft .takt--tage .tage li:not(.ist-jetzt) > * { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .woche__leiste { left: var(--space-xs); right: var(--space-xs); bottom: var(--space-xs); justify-content: space-between; }
   .leiste__knopf { height: 2.75rem; }
   .leiste__weg { display: inline-flex; }
