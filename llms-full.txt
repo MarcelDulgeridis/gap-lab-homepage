@@ -18,8 +18,7 @@ Abläufe und Preise
 Ausgangslage | Format | Vor Ort | Ergebnis
 Ideen bleiben Folien. | InnoLab Sprint | 5 Tage | Prototyp und Pitch
 Ablauf: Tag 1: Challenge; Tag 2: Verstehen; Tag 3: Ideen; Tag 4: Umsetzen; Tag 5: Pitch
-Beispielaufbau Business Model Canvas:
-Prototyp; Pitch; Transferplan mit Verantwortlichen
+Beispielaufbau Business Model Canvas: Prototyp; Pitch; Transferplan mit Verantwortlichen
 Innovationswoche, 8 bis 12 Teilnehmende
 Räume bremsen das Lernen. | InnoLab Design | 3 Tage | Raumkonzept mit Budget
 Ablauf: Tag 1: Ist-Analyse; Tag 2: Co-Design; Tag 3: Roadmap; Abschluss: Entscheidungsvorlage
@@ -39,17 +38,19 @@ Beispielaufbau Innovation Scorecard: Nutzungskennzahlen; Lernkennzahlen; Marktke
 Kerngeschäft, Inkubator oder Stopp
 Strategieworkshop, 4 bis 10 Teilnehmende
 ### Die Themen, die wir abdecken.
-Mögliche Inhalte für Ihr Format oder Ihr eigenes Programm.
 #### Strategie, Vertrieb & Innovation
 Strategie und Zielbild; Vertrieb und Verhandlung; Innovation und Change; Rhetorik und Moderation
+Ansprechpartner: Dr. Oliver Meschkat
 #### Leadership & Organisation
 Rollen und Entscheidungswege; Führungskultur; Führungsgespräche; Veränderung führen
+Ansprechpartner: Prof. Dr. Constantin Schubart
 #### Finance & Transformation
 Finance für Nicht-Finanzer; Kennzahlen, die steuern; Business Cases, die tragen; Transformation wirtschaftlich planen
+Ansprechpartner: Prof. Dr. Marcel Dulgeridis
 ### Aus Hochschule und Praxis.
 Weiterbildung wirkt erst, wenn sie im Alltag weiterläuft.
 Zwei Professoren für Betriebswirtschaftslehre: Lehre an der IU Internationalen Hochschule.
-Promoviert zu Innovation Labs: Dr. Oliver Meschkat, Trainer und Berater seit 2010.
+Promoviert zu Innovation Labs: Dr. Oliver Meschkat, Trainer seit 2010.
 Im Realexperiment erprobt: 12 Seminarwochen im Education Innovation Lab.
 Im Verbund mit Schubart & Dulgeridis: Diagnostik bei der Muttergesellschaft, Programme bei uns.
 ### Vom Erstgespräch zum Transfer.
@@ -58,14 +59,14 @@ Per Microsoft Teams, mit dem Partner Ihres Fokusfelds.
 #### Konzept
 Ein Angebot mit klarem Leistungsumfang.
 #### Vor Ort
-Bei Ihnen, mit Ihren Teams und Ihrer Fragestellung.
+Mit Ihren Teams an Ihrer Fragestellung.
 #### Transfer
 Wirkung prüfen, nächste Schritte festlegen.
 ### Ihr KI-Gap in drei Minuten.
 Kostenlos, ohne Anmeldung, mit sofortigem Ergebnis. Check starten
-8 Aussagen aus Ihrer Sicht und der vermuteten Sicht Ihres Teams
+Aussage 7 von 8: „KI wird im Arbeitsalltag tatsächlich genutzt. Nutzung und Abbruchgründe sind sichtbar.“ Zwei Skalen (Ihre Sicht, Vermutete Teamsicht) von „Gar nicht“ bis „Voll“.
 ### Erstgespräch.
-Das Erstgespräch dauert 20 bis 30 Minuten und kostet nichts. Termin wählen Oder direkt: info@schubart-dulgeridis.de , +49 30 695 19 779
+Das Erstgespräch dauert 20 bis 30 Minuten und kostet nichts. Termin wählen
 
 ## InnoLab: Workshop-Formate mit Festpreis | THE GAP Lab
 URL: https://www.gap-lab.de/innolab
@@ -82,6 +83,7 @@ Innovation bleibt unbelegt. | Innovation Scorecard | 2 Tage | Scorecard und Ents
 #### InnoLab Sprint
 Innovationswoche
 Tag 1: Challenge, Kreative Zerstörung; Tag 2: Verstehen, Kunde und Markt; Tag 3: Ideen, Vom Einfall zum Modell; Tag 4: Umsetzen, Geschäftsmodell; Tag 5: Pitch, Auf dem Prüfstand
+Beispielaufbau Business Model Canvas: Prototyp; Pitch; Transferplan mit Verantwortlichen
 Für wen: Nachwuchs- und Führungskräfte, Trainees, Auszubildende, interdisziplinäre Projektteams
 Ergebnis: Prototyp, Business Model Canvas, Pitch, Transferplan mit Verantwortlichen
 Vor Ort: 5 Tage, 8 bis 12 Teilnehmende
@@ -90,6 +92,7 @@ Einstieg: Challenge-Klärung, 60 Minuten, kostenlos
 #### InnoLab Design
 Lernraumberatung
 Tag 1: Ist-Analyse, Reifegrad sichtbar machen; Tag 2: Co-Design, Betroffene zu Beteiligten; Tag 3: Roadmap, Wirkung vor Aufwand; Abschluss, Entscheidungsvorlage
+Beispielaufbau Entscheidungsvorlage: Reifegradprofil; Zielbild; Priorisierte Roadmap; Budgetrahmen
 Für wen: Bildungszentren, Kammern, Akademien, HR- und L&D-Abteilungen, Unternehmen mit Projektflächen
 Ergebnis: Reifegradprofil, Zielbild, priorisierte Roadmap, Budgetrahmen
 Vor Ort: 3 Tage, Projektteam
@@ -98,6 +101,7 @@ Einstieg: Raumbegehung und Bedarfsanalyse, ½ Tag vor Ort, 1.250 € netto, bei 
 #### Learning Design 4.0
 Train-the-Trainer
 Modul 1, Constructive Alignment; Modul 2, Dramaturgie; Modul 3, Game-Based Learning; Modul 4, Methodenkoffer; Modul 5, Lernen auf Augenhöhe; Transfer, Erproben und evaluieren
+Beispielaufbau Überarbeitetes Lernformat: Lernziele; Methoden; Prüfung
 Für wen: Ausbildende nach AEVO, interne Trainer, Dozierende an Akademien und Kammern, L&D-Teams
 Ergebnis: Überarbeitetes Lernformat, Methodenkoffer, Evaluationsbogen, Transferplan
 Vor Ort: 3 Tage, 6 bis 12 Teilnehmende
@@ -106,6 +110,7 @@ Einstieg: Format-Check eines Seminars, kostenlos
 #### Change Leadership
 Führungskräftetraining
 Standort, Innovationstypen; Diagnose, Widerstand verstehen; Haltung, Emotionale Intelligenz; Kommunikation, Change-Kommunikation; Nach 6 Wochen, Transfertag
+Beispielaufbau Change-Fahrplan: Stakeholder- und Widerstandsanalyse; Kommunikationsplan; Nächster Schritt; Transfertag nach sechs Wochen
 Für wen: Führungskräfte aller Ebenen, Projektleitungen, Innovations- und Change-Verantwortliche, Multiplikatoren
 Ergebnis: Stakeholder- und Widerstandsanalyse, Kommunikationsplan, persönlicher Change-Fahrplan
 Vor Ort: 2 + 1 Tage, 8 bis 14 Teilnehmende
@@ -114,6 +119,8 @@ Einstieg: Vorgespräch zu Ihrem Vorhaben, kostenlos
 #### Innovation Scorecard
 Strategieworkshop
 Tag 1: Vormittag, Standortbestimmung; Tag 1: Nachmittag, Strategie und Mandat; Tag 2: Vormittag, Kennzahlen; Tag 2: Nachmittag, Business Case
+Beispielaufbau Innovation Scorecard: Nutzungskennzahlen; Lernkennzahlen; Marktkennzahlen
+Kerngeschäft, Inkubator oder Stopp
 Für wen: Geschäftsführung, Innovations-, HR- und Bildungsverantwortliche, Controlling
 Ergebnis: Innovation Scorecard, Strategie-Canvas, Reifegrad-Roadmap, Entscheidungsvorlage
 Vor Ort: 2 Tage, 4 bis 10 Teilnehmende
@@ -137,7 +144,7 @@ Wer führt die Formate durch? Dr. Oliver Meschkat, promoviert zur Wirkung von In
 Sind die Formate förderfähig? Eine Förderung über INQA-Coaching für KMU ist auf Anfrage möglich.
 Wie beginnt die Zusammenarbeit? Mit dem kostenlosen Erstgespräch. Danach folgt der Einstieg in das gewählte Format.
 ### Erstgespräch.
-Welches Format passt, klären wir im Erstgespräch. Termin wählen Oder direkt: info@schubart-dulgeridis.de , +49 30 695 19 779
+Welches Format passt, klären wir im Erstgespräch. Termin wählen
 
 ## Fokusfelder: Vertrieb, Führung, Finance | THE GAP Lab
 URL: https://www.gap-lab.de/fokusfelder
@@ -167,7 +174,7 @@ Prof. Dr. Marcel Dulgeridis Ihr Ansprechpartner
 ### Die Fokusfelder im Zusammenspiel.
 Wirkung entsteht, wo Strategie, Führung und Zahlen auf derselben Linie liegen.
 ### Erstgespräch.
-Mit welchem Fokusfeld Sie starten, klären wir im Erstgespräch. Termin wählen Oder direkt: info@schubart-dulgeridis.de , +49 30 695 19 779
+Mit welchem Fokusfeld Sie starten, klären wir im Erstgespräch. Termin wählen
 
 ## Über uns: Partner aus Hochschule und Praxis | THE GAP Lab
 URL: https://www.gap-lab.de/ueber-uns
@@ -188,14 +195,22 @@ Aufgabe | Gesellschaft | Angebote
 Messen und beraten | Schubart & Dulgeridis GmbH | Methode THE GAP in fünf Intensitäten, von Impulse bis Advisory; Coaching
 Entwickeln und durchführen | The Gap Lab GmbH | Programme der Personalentwicklung
 ### Erstgespräch.
-Sprechen Sie direkt mit dem Partner Ihres Fokusfelds. Termin wählen Oder direkt: info@schubart-dulgeridis.de , +49 30 695 19 779
+Sprechen Sie direkt mit dem Partner Ihres Fokusfelds. Termin wählen
 
 ## Kontakt und kostenloses Erstgespräch | THE GAP Lab
 URL: https://www.gap-lab.de/kontakt
 
 Ein Erstgespräch, drei Ansprechpartner. 20 bis 30 Minuten per Microsoft Teams, kostenlos. Wählen Sie den Partner Ihres Fokusfelds. Termin wählen E-Mail schreiben
 ### Wer Sie berät.
-Strategie, Vertrieb & Innovation Die fünf Formate, Vertrieb, Verhandlung und Change Dr. Oliver Meschkat Leadership & Organisation Rollen, Entscheidungswege und Führungskultur Prof. Dr. Constantin Schubart Finance & Transformation Kennzahlen, Jahresabschluss und Business Case Prof. Dr. Marcel Dulgeridis
+#### Strategie, Vertrieb & Innovation
+Die fünf Formate, Vertrieb, Verhandlung und Change
+Ansprechpartner: Dr. Oliver Meschkat
+#### Leadership & Organisation
+Rollen, Entscheidungswege und Führungskultur
+Ansprechpartner: Prof. Dr. Constantin Schubart
+#### Finance & Transformation
+Kennzahlen, Jahresabschluss und Business Case
+Ansprechpartner: Prof. Dr. Marcel Dulgeridis
 ### Direkt erreichbar.
 E-Mail: info@schubart-dulgeridis.de
 Telefon: +49 30 695 19 779

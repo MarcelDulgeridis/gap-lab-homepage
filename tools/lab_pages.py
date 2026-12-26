@@ -1,8 +1,12 @@
 """THE GAP Lab, Fassung 3 (Dezember 2026): reduzierte Seiten im Wayfind-Look.
 Alle Fakten stammen aus siteinfo.py (Register, Partner) und pages_innolab.py (Formate, Preise, Stand September 2026).
 Nichts erfinden: keine Kundenlogos, Zitate oder Kennzahlen, die nicht belegt sind. Preise nur auf /innolab."""
+import json
+import os
+import re
+
 from siteinfo import SITE, PARTNERS, BRANCHEN, PARTNER_ORGS
-from helpers import esc, url_of
+from helpers import esc, url_of, naht
 from pages_innolab import FORMATS, BUNDLES, eur, schema_nodes as innolab_schema
 from schema_nodes import person_node
 
@@ -121,27 +125,6 @@ def zeilen(link_prefix="/innolab#", offen=None):
             "<span>Vor Ort</span><span>Ergebnis</span></div>" + "".join(rows) + "</div>")
 
 
-def naht(stufe):
-    """Der Faden: die Linie mit dem violetten Quadrat. Stufe 1 ist weit offen, Stufe 7 geschlossen."""
-    return (f'<div class="naht naht--{stufe}" aria-hidden="true"><span class="naht__l"></span>'
-            '<span class="naht__q"></span><span class="naht__l"></span></div>')
-
-
-def netz():
-    lis = []
-    for code, anchor, name, themen, pk in LINIEN:
-        p = PARTNERS[pk]
-        lis.append(
-            "<li>"
-            f'<div class="netz__name"><a href="/fokusfelder#{anchor}">{name}</a></div>'
-            f'<p class="netz__themen">{themen}</p>'
-            f'<a class="netz__wer" href="/ueber-uns#{pk}"><img src="{esc(p["img"])}" alt="" width="144" height="144" loading="lazy" decoding="async">'
-            f'<span>{esc(p["name"])}</span></a>'
-            "</li>"
-        )
-    return '<ul class="netz">' + "".join(lis) + "</ul>"
-
-
 THEMEN = {
     "strategie-vertrieb-innovation": ["Strategie und Zielbild", "Vertrieb und Verhandlung", "Innovation und Change", "Rhetorik und Moderation"],
     "leadership-organisation": ["Rollen und Entscheidungswege", "Führungskultur", "Führungsgespräche", "Veränderung führen"],
@@ -149,32 +132,72 @@ THEMEN = {
 }
 
 
-def themen():
-    cols = []
-    for _code, anchor, name, _t, _pk in LINIEN:
-        lis = "".join(f"<li>{esc(t)}</li>" for t in THEMEN[anchor])
-        cols.append(f'<div class="themen__col"><h3><a href="/fokusfelder#{anchor}">{name}</a></h3><ul>{lis}</ul></div>')
-    return '<div class="themen">' + "".join(cols) + "</div>"
+def felder(liste=True):
+    """Themen und Menschen: drei breite Zeilen. Je Fokusfeld die Themen und der verantwortliche Partner
+    mit Porträt, Name und Link. liste=False (Kontakt): Themen als ein Satz, Porträt größer."""
+    rows = []
+    for _code, anchor, name, satz, pk in LINIEN:
+        p = PARTNERS[pk]
+        if liste:
+            mitte = '<ul class="feld__themen">' + "".join(f"<li>{esc(t)}</li>" for t in THEMEN[anchor]) + "</ul>"
+            bild = f'<img src="{esc(p["img_sm"])}" alt="" width="96" height="96" loading="lazy" decoding="async">'
+        else:
+            mitte = f'<p class="feld__themen">{satz}</p>'
+            bild = f'<img src="{esc(p["img"])}" alt="" width="144" height="144" loading="lazy" decoding="async">'
+        rows.append(
+            '<li class="feld">'
+            f'<h3><a href="/fokusfelder#{anchor}">{name}</a></h3>'
+            f"{mitte}"
+            f'<a class="feld__wer" href="/ueber-uns#{pk}">{bild}<span>{esc(p["name"])}</span></a>'
+            "</li>"
+        )
+    return f'<ul class="felder{"" if liste else " felder--gross"}">' + "".join(rows) + "</ul>"
 
 
 HALTE = [
     ("Erstgespräch", "Per Microsoft Teams, mit dem Partner Ihres Fokusfelds."),
     ("Konzept", "Ein Angebot mit klarem Leistungsumfang."),
-    ("Vor Ort", "Bei Ihnen, mit Ihren Teams und Ihrer Fragestellung."),
+    ("Vor Ort", "Mit Ihren Teams an Ihrer Fragestellung."),
     ("Transfer", "Wirkung prüfen, nächste Schritte festlegen."),
 ]
 
 
-def halte():
-    return '<ol class="halte">' + "".join(f"<li><h3>{esc(t)}</h3><p>{esc(x)}</p></li>" for t, x in HALTE) + "</ol>"
+def gang(schritte):
+    """Ablauf auf der Lücken-Linie: Mit jedem Schritt wird die Öffnung kleiner, beim letzten ist die Linie geschlossen."""
+    return (f'<ol class="gang gang--{len(schritte)}">'
+            + "".join(f"<li>{naht()}<h3>{esc(t)}</h3><p>{esc(x)}</p></li>" for t, x in schritte) + "</ol>")
+
+
+def check_aussage(sid="adoption"):
+    """Eine echte Aussage aus dem KI-Check mit ihrer Skala, gelesen aus assets/ki-readiness.js (keine Abschrift)."""
+    with open(os.path.join(os.path.dirname(__file__), "..", "assets", "ki-readiness.js"), encoding="utf-8") as fh:
+        js = fh.read()
+    nr, satz = re.search(r'id: "%s", no: "(\d+)".*?prompt: "([^"]+)"' % sid, js, re.S).groups()
+    skala = json.loads(re.search(r"var SCALE = (\[[^\]]+\])", js).group(1))
+    return int(nr), len(re.findall(r'\{ id: "\w+", no: "\d+"', js)), satz, skala
+
+
+def probe():
+    """Vorschau im violetten Feld: die Aussage und ihre zwei Skalen. Die Ziffern setzt das Stylesheet, der Klick führt in den Check."""
+    nr, von, satz, skala = check_aussage()
+    zellen = '<span class="probe__zellen" aria-hidden="true">' + "<span></span>" * len(skala) + "</span>"
+    return (
+        '<figure class="probe">'
+        f"<figcaption>Aussage {nr} von {von}</figcaption>"
+        f'<p class="probe__satz">„{esc(satz)}“</p>'
+        f'<ul class="probe__skalen"><li><span>Ihre Sicht</span>{zellen}</li><li><span>Vermutete Teamsicht</span>{zellen}</li></ul>'
+        f'<p class="probe__enden"><span>{esc(skala[0])}</span><span>{esc(skala[-1])}</span></p>'
+        '<a class="probe__link" href="/ki-readiness" tabindex="-1" aria-hidden="true"></a>'
+        "</figure>"
+    )
 
 
 # ------------------------------------------------------------------ Startseite
 def branchen_partner():
     """Kleine dunkle Sektion unter dem Hero: links Branchen, rechts Partnerorganisationen, mittig geteilt."""
-    links = "".join(f"<li>{esc(b)}</li>" for b in BRANCHEN)
+    links = " ".join(f"<li>{esc(b)}</li>" for b in BRANCHEN)
     if PARTNER_ORGS:
-        rechts = "".join(f'<li><a href="{esc(u)}">{esc(n)}</a></li>' if u else f"<li>{esc(n)}</li>" for n, u in PARTNER_ORGS)
+        rechts = " ".join(f'<li><a href="{esc(u)}">{esc(n)}</a></li>' if u else f"<li>{esc(n)}</li>" for n, u in PARTNER_ORGS)
     else:
         rechts = '<li class="is-platzhalter">Partner folgt</li>' * 3  # PLATZHALTER, siehe siteinfo.PARTNER_ORGS
     return f"""
@@ -219,28 +242,31 @@ def home():
 
 
 
-<section class="sec" id="themen" aria-labelledby="themen-title">
+<section class="sec sec--naht" id="themen" aria-labelledby="themen-title">
   <div class="container">
+    {naht(3)}
     <div class="sec__head">
       <h2 id="themen-title">Die Themen, die wir abdecken.</h2>
-      <p>Mögliche Inhalte für Ihr Format oder Ihr eigenes Programm.</p>
     </div>
-    {themen()}
+    {felder()}
   </div>
 </section>
 
-<section class="sec" id="unterschied" aria-labelledby="unterschied-title">
+<section class="sec sec--naht" id="unterschied" aria-labelledby="unterschied-title">
   <div class="container">
-    <div class="sec__head">
-      <h2 id="unterschied-title">Aus Hochschule und Praxis.</h2>
-      <p>Weiterbildung wirkt erst, wenn sie im Alltag weiterläuft.</p>
+    {naht(4)}
+    <div class="side">
+      <div class="sec__head">
+        <h2 id="unterschied-title">Aus Hochschule und Praxis.</h2>
+        <p>Weiterbildung wirkt erst, wenn sie im Alltag weiterläuft.</p>
+      </div>
+      <dl class="usp">
+        <div><dt>Zwei Professoren für Betriebswirtschaftslehre</dt><dd>Lehre an der IU Internationalen Hochschule.</dd></div>
+        <div><dt>Promoviert zu Innovation Labs</dt><dd>Dr. Oliver Meschkat, Trainer seit 2010.</dd></div>
+        <div><dt>Im Realexperiment erprobt</dt><dd>12 Seminarwochen im Education Innovation Lab.</dd></div>
+        <div><dt>Im Verbund mit Schubart &amp; Dulgeridis</dt><dd>Diagnostik bei der Muttergesellschaft, Programme bei uns.</dd></div>
+      </dl>
     </div>
-    <dl class="usp">
-      <div><dt>Zwei Professoren für Betriebswirtschaftslehre</dt><dd>Lehre an der IU Internationalen Hochschule.</dd></div>
-      <div><dt>Promoviert zu Innovation Labs</dt><dd>Dr. Oliver Meschkat, Trainer und Berater seit 2010.</dd></div>
-      <div><dt>Im Realexperiment erprobt</dt><dd>12 Seminarwochen im Education Innovation Lab.</dd></div>
-      <div><dt>Im Verbund mit Schubart &amp; Dulgeridis</dt><dd>Diagnostik bei der Muttergesellschaft, Programme bei uns.</dd></div>
-    </dl>
   </div>
 </section>
 
@@ -249,7 +275,7 @@ def home():
     <div class="sec__head">
       <h2 id="ablauf-title">Vom Erstgespräch zum Transfer.</h2>
     </div>
-    {halte()}
+    {gang(HALTE)}
   </div>
 </section>
 
@@ -260,20 +286,10 @@ def home():
       <p>Kostenlos, ohne Anmeldung, mit sofortigem Ergebnis.</p>
       <div class="actions"><a class="btn" href="/ki-readiness">Check starten</a></div>
     </div>
-    <p class="schild"><b>8</b><span>Aussagen</span><small>aus Ihrer Sicht und der vermuteten Sicht Ihres Teams</small></p>
+    {probe()}
   </div>
 </section>
-
-<section class="sec schluss" aria-labelledby="schluss-title">
-  <div class="container">
-    <h2 class="visually-hidden" id="schluss-title">Erstgespräch.</h2>
-    <p class="statement">Das Erstgespräch dauert 20 bis 30 Minuten und kostet nichts.</p>
-    <div class="schluss__go">
-      <a class="btn btn--go" href="/kontakt">Termin wählen</a>
-      <p>Oder direkt: {MAIL_A}, {TEL_A}</p>
-    </div>
-  </div>
-</section>
+{schluss("Das Erstgespräch dauert 20 bis 30 Minuten und kostet nichts.")}
 """
     return {
         "path": "/", "short": "Start",
@@ -297,6 +313,7 @@ def hero(title, lead, actions, hid="hero-title"):
       <p class="lead">{lead}</p>
       <div class="actions">{actions}</div>
     </div>
+    {naht(1)}
   </div>
 </section>
 """
@@ -304,24 +321,23 @@ def hero(title, lead, actions, hid="hero-title"):
 
 def schluss(text, button="Termin wählen", href="/kontakt"):
     return f"""
-<section class="sec schluss" aria-labelledby="schluss-title">
+<section class="sec sec--naht schluss" aria-labelledby="schluss-title">
   <div class="container">
+    {naht(7)}
     <h2 class="visually-hidden" id="schluss-title">Erstgespräch.</h2>
     <p class="statement">{text}</p>
-    <div class="schluss__go">
-      <a class="btn btn--go" href="{href}">{button}</a>
-      <p>Oder direkt: {MAIL_A}, {TEL_A}</p>
-    </div>
+    <div class="schluss__go"><a class="btn btn--go" href="{href}">{button}</a></div>
   </div>
 </section>
 """
 
 
-def fragen(faqs, title="Kurz beantwortet.", sid="fragen"):
+def fragen(faqs, title="Kurz beantwortet.", sid="fragen", stufe=6):
     items = "".join(f"<details><summary>{q}</summary><div>{a}</div></details>" for q, a in faqs)
     return f"""
-<section class="sec" id="{sid}" aria-labelledby="{sid}-title">
+<section class="sec sec--naht" id="{sid}" aria-labelledby="{sid}-title">
   <div class="container fragen">
+    {naht(stufe)}
     <h2 id="{sid}-title">{title}</h2>
     <div class="fragen__list">{items}</div>
   </div>
@@ -353,10 +369,11 @@ def format_panel(f):
     facts = {k: v for k, v in f["facts"]}
     ein, ein_d, _ = f["einstieg"]
     gruppe = WER[f["id"]] + ("" if WER[f["id"]] == "Projektteam" else " Teilnehmende")
-    return f"""<section class="panel" role="tabpanel" id="{f["id"]}" aria-labelledby="tab-{f["id"]}">
+    return f"""<section class="panel panel--drei" role="tabpanel" id="{f["id"]}" aria-labelledby="tab-{f["id"]}">
   <div class="panel__head"><h3>{esc(f["name"])}</h3><p>{esc(f["kind"])}</p></div>
   <div class="panel__grid">
     <ol class="route" aria-label="Ablauf">{route}</ol>
+    {objekt(f["id"])}
     <dl class="facts">
       <div><dt>Für wen</dt><dd>{esc(facts["Für wen"])}</dd></div>
       <div><dt>Ergebnis</dt><dd>{esc(facts["Ergebnis"].replace(" · ", ", "))}</dd></div>
@@ -381,8 +398,9 @@ def preise():
         f"<li><b>{esc(n)}</b><span>{esc(BUENDEL_KURZ[n])}</span><strong>{eur(pr)} <small>statt {eur(was)}</small></strong></li>"
         for n, _t, pr, was in BUNDLES)
     return f"""
-<section class="sec" id="preise" aria-labelledby="preise-title">
+<section class="sec sec--naht" id="preise" aria-labelledby="preise-title">
   <div class="container">
+    {naht(4)}
     <div class="sec__head">
       <h2 id="preise-title">Festpreise je Format.</h2>
       <p>Netto zzgl. gesetzlicher MwSt., Stand September 2026.</p>
@@ -424,15 +442,16 @@ def formate():
         hero("Fünf Workshop-Formate, bei Ihnen vor Ort.", "Festpreise, klare Abläufe und ein Ergebnis, mit dem Ihr Team weiterarbeitet.",
              '<a class="btn btn--go" href="/kontakt">Erstgespräch buchen</a><a class="btn" href="#preise">Festpreise</a>')
         + f"""
-<section class="board" aria-labelledby="formate-title">
+<section class="board board--offen" aria-labelledby="formate-title">
   <div class="container">
     <div class="board__head"><h2 id="formate-title">Die Formate im Überblick.</h2></div>
     {tafel(link_prefix="#")}
   </div>
 </section>
 
-<section class="sec" id="ablauf" aria-labelledby="ablauf-title">
+<section class="sec sec--naht" id="ablauf" aria-labelledby="ablauf-title">
   <div class="container">
+    {naht(3)}
     <div class="sec__head"><h2 id="ablauf-title">Ablauf und Ergebnis je Format.</h2></div>
     {switch("Formate", tabs, panels)}
   </div>
@@ -440,8 +459,9 @@ def formate():
 """
         + preise()
         + f"""
-<section class="sec sec--s band" id="programm" aria-labelledby="programm-title">
+<section class="sec sec--s band sec--naht" id="programm" aria-labelledby="programm-title">
   <div class="container">
+    {naht(5)}
     <div class="sec__head">
       <h2 id="programm-title">Oder ein eigenes Programm.</h2>
       <p>Mit Themen aus den <a href="/fokusfelder">drei Fokusfeldern</a>.</p>
@@ -524,6 +544,7 @@ def fokusfelder():
 
 <section class="board board--quiet" aria-labelledby="netz2-title">
   <div class="container">
+    {naht(4)}
     <h2 class="visually-hidden" id="netz2-title">Die Fokusfelder im Zusammenspiel.</h2>
     <p class="statement statement--ink">Wirkung entsteht, wo Strategie, Führung und Zahlen auf derselben Linie liegen.</p>
   </div>
@@ -564,8 +585,9 @@ def ueber_uns():
   </div>
 </section>
 
-<section class="board" aria-labelledby="verbund-title">
+<section class="board board--offen" aria-labelledby="verbund-title">
   <div class="container">
+    {naht(4)}
     <div class="board__head"><h2 id="verbund-title">Messen bei der Muttergesellschaft, entwickeln bei uns.</h2></div>
     <table class="tafel verbund">
       <caption class="visually-hidden">Aufgabenteilung im Verbund</caption>
@@ -611,12 +633,13 @@ def kontakt():
 <section class="sec sec--s" aria-labelledby="wer-title">
   <div class="container">
     <div class="sec__head"><h2 id="wer-title">Wer Sie berät.</h2></div>
-    {netz()}
+    {felder(liste=False)}
   </div>
 </section>
 
 <section class="board" aria-labelledby="direkt-title">
   <div class="container side">
+    {naht(4)}
     <div class="board__head"><h2 id="direkt-title">Direkt erreichbar.</h2></div>
     <dl class="facts facts--ink">
       <div><dt>E-Mail</dt><dd>{MAIL_A}</dd></div>
@@ -628,7 +651,7 @@ def kontakt():
 </section>
 
 """
-        + fragen(FAQ_KONTAKT)
+        + fragen(FAQ_KONTAKT, stufe=7)
     )
     return {
         "path": "/kontakt", "short": "Kontakt",
@@ -644,8 +667,8 @@ def fehler():
     body = hero("Diese Seite gibt es nicht.", "Der Link ist veraltet, oder die Adresse wurde falsch eingegeben.",
                 '<a class="btn btn--go" href="/">Zur Startseite</a><a class="btn" href="/innolab">Zu den Formaten</a>', "f404")
     # Vercel kennt nur eine Fehlerseite: englischer Hinweis für Besucher der /en-Seiten
-    body = body.replace('</div>\n    </div>\n  </div>\n</section>',
-                        '</div>\n      <p class="hero__en" lang="en" data-keep>Page not found. <a href="/en" hreflang="en">Go to the English home page</a></p>\n    </div>\n  </div>\n</section>', 1)
+    body = body.replace('</div>\n    </div>\n    <div class="naht',
+                        '</div>\n      <p class="hero__en" lang="en" data-keep>Page not found. <a href="/en" hreflang="en">Go to the English home page</a></p>\n    </div>\n    <div class="naht', 1)
     assert 'hero__en' in body
     return {
         "path": "/404", "short": "Seite nicht gefunden", "title": "Seite nicht gefunden | THE GAP Lab",

@@ -85,12 +85,19 @@ def cta_band(title, text, primary_text="Erstgespräch vereinbaren", primary_href
 
 
 
+def naht(stufe=None):
+    """Der Faden: die Linie mit dem violetten Quadrat. Stufe 1 ist weit offen, Stufe 7 geschlossen.
+    Ohne Stufe bestimmt der Baustein die Öffnung (Schritte im Ablauf)."""
+    return (f'<div class="naht{f" naht--{stufe}" if stufe else ""}" aria-hidden="true"><span class="naht__l"></span>'
+            '<span class="naht__q"></span><span class="naht__l"></span></div>')
+
+
 def page_hero(page, h1, lead=""):
     lead_html = f'<p class="lead">{lead}</p>' if lead else ""
     return (
         '<section class="page-hero"><div class="container">'
         + breadcrumb_html(page)
-        + f"<h1>{h1}</h1>{lead_html}"
+        + f"<h1>{h1}</h1>{lead_html}{naht(7)}"
         + "</div></section>"
     )
 

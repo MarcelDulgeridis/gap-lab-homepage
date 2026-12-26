@@ -239,6 +239,7 @@ def footer_html(page=None):
         '<footer class="letter"><div class="container">'
         '<p class="letter__sign">Wir freuen uns auf Ihr Vorhaben.'
         '<b>Constantin Schubart, Oliver Meschkat und Marcel Dulgeridis</b>'
+        f'<span class="letter__direkt">{lab_pages.MAIL_A}{lab_pages.TEL_A}</span>'
         f'<small><time datetime="{iso}">{esc(SITE["city"])}, Stand {de_date(iso)}</time></small></p>'
         f'<nav class="letter__nav" aria-label="Fußzeile"><ul>{lis}</ul></nav>'
         f'<p class="letter__legal">© 2026 {esc(SITE["legal_name"])}, {esc(SITE["hrb"])}, {esc(SITE["court"])}.</p>'
@@ -495,7 +496,8 @@ def llms_full(pages):
             continue
         if p["path"] == "/ki-readiness":
             # Werkzeug: Bedienelemente und Beispielzahlen sind kein Inhalt, daher kuratierte Textfassung
-            steps = re.findall(r'<li><h3[^>]*>(.*?)</h3><p>(.*?)</p></li>', p["body"])
+            steps = re.findall(r'<li>(?:<div class="naht.*?</div>)?<h3[^>]*>(.*?)</h3><p>(.*?)</p></li>', p["body"])
+            assert steps, "KI-Seite: Schritte für llms-full.txt nicht gefunden"
             out += [f"## {p['title']}", f"URL: {url_of(p['path'])}", "", p["description"],
                     "So funktioniert der Check: " + " ".join(f"{i}. {html.unescape(h)}: {html.unescape(t)}" for i, (h, t) in enumerate(steps, 1)),
                     "Das Ergebnis berechnet der Browser; die Antworten verlassen das Gerät nicht. Die vollständige Auswertung mit 90-Tage-Plan ist kostenlos und wird mit der E-Mail-Adresse direkt auf der Seite freigeschaltet."]
@@ -516,6 +518,12 @@ def llms_full(pages):
         body = re.sub(r'<ol class="strecke">(.*?)</ol>', lambda m: "<p>Ablauf: " + "; ".join(
             f"{a}: {b}" for a, b in re.findall(r"<li><span>(.*?)</span><b>(.*?)</b></li>", m.group(1))) + "</p>¶", body, flags=re.S)
         body = re.sub(r'<figcaption><b>(.*?)</b><span class="objekt__tag">(.*?)</span></figcaption>', r"<p>\2 \1:</p>", body)
+        body = re.sub(r'<div class="objekt__canvas".*?</div>', "", body, flags=re.S)
+        # Themenzeilen: der Partner als benannte Angabe; KI-Feld: Aussage und Skalen als ein Satz
+        body = re.sub(r'<a class="feld__wer"[^>]*><img[^>]*><span>(.*?)</span></a>', r"¶<p>Ansprechpartner: \1</p>", body)
+        body = re.sub(r'<figure class="probe"><figcaption>(.*?)</figcaption><p class="probe__satz">(.*?)</p><ul class="probe__skalen"><li><span>(.*?)</span>.*?</li>'
+                      r'<li><span>(.*?)</span>.*?</li></ul><p class="probe__enden"><span>(.*?)</span><span>(.*?)</span></p>.*?</figure>',
+                      r"<p>\1: \2 Zwei Skalen (\3, \4) von „\5“ bis „\6“.</p>", body, flags=re.S)
         body = re.sub(r'<div class="zeile__fakt"><p><b>(.*?)</b> <span>(.*?)</span></p><a [^>]*>.*?</a></div>', r"¶<p>\1, \2</p>", body)
         # Einfache Listen: Einträge mit Semikolon trennen, damit die Grenzen erkennbar bleiben
         body = re.sub(r"<li>([^<]{1,160})</li>\s*(?=<li>[^<]{1,160}</li>)", r"<li>\1;</li>", body)

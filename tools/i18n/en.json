@@ -2113,5 +2113,14 @@
  "<g0>Train-the-Trainer</g0> <g1>6 bis 12 Teilnehmende</g1>": "<g0>Train the Trainer</g0> <g1>6 to 12 participants</g1>",
  "<g0>Führungskräftetraining</g0> <g1>8 bis 14 Teilnehmende</g1>": "<g0>Leadership training</g0> <g1>8 to 14 participants</g1>",
  "<g0>Strategieworkshop</g0> <g1>4 bis 10 Teilnehmende</g1>": "<g0>Strategy workshop</g0> <g1>4 to 10 participants</g1>",
- "Ablauf und Preis": "Schedule and price"
+ "Ablauf und Preis": "Schedule and price",
+ "Mit Ihren Teams an Ihrer Fragestellung.": "With your teams, working on your question.",
+ "Dr. Oliver Meschkat, Trainer seit 2010.": "Dr. Oliver Meschkat, trainer since 2010.",
+ "Aussage 7 von 8": "Statement 7 of 8",
+ "„KI wird im Arbeitsalltag tatsächlich genutzt. Nutzung und Abbruchgründe sind sichtbar.“": "“AI is actually used in everyday work. Usage and reasons for abandoning it are visible.”",
+ "<g0>Ihre Sicht</g0><g1><g2></g2><g3></g3><g4></g4><g5></g5><g6></g6></g1>": "<g0>Your view</g0><g1><g2></g2><g3></g3><g4></g4><g5></g5><g6></g6></g1>",
+ "<g0>Vermutete Teamsicht</g0><g1><g2></g2><g3></g3><g4></g4><g5></g5><g6></g6></g1>": "<g0>Assumed team view</g0><g1><g2></g2><g3></g3><g4></g4><g5></g5><g6></g6></g1>",
+ "<g0>Gar nicht</g0><g1>Voll</g1>": "<g0>Not at all</g0><g1>Fully</g1>",
+ "<g0>Termin wählen</g0>": "<g0>Choose a time</g0>",
+ "Wir freuen uns auf Ihr Vorhaben.<g0>Constantin Schubart, Oliver Meschkat und Marcel Dulgeridis</g0><g1><g2>info@schubart-dulgeridis.de</g2><g3>+49 30 695 19 779</g3></g1><g4><g5>Altdorf bei Nürnberg, Stand {date}</g5></g4>": "We look forward to hearing about your project.<g0>Constantin Schubart, Oliver Meschkat and Marcel Dulgeridis</g0><g1><g2>info@schubart-dulgeridis.de</g2><g3>+49 30 695 19 779</g3></g1><g4><g5>Altdorf bei Nürnberg, as of {date}</g5></g4>"
 }

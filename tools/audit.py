@@ -209,6 +209,12 @@ for f, (txt, p_) in pages.items():
     body = re.sub(r'<script type="application/ld\+json">.*?</script>', "", txt, flags=re.S)
     if re.search(r"\d[\d.,]*\s*(?:&nbsp;)?(?:€|Euro)", html.unescape(re.sub(r"<[^>]+>", " ", body))): errors.append(f"{rel}: Preis oder Festpreis außerhalb der InnoLab-Seite")
 
+# Vorschau im KI-Feld der Startseite: Die Aussage steht wörtlich im KI-Check (Deutsch und Englisch)
+for rel, js in (("index.html", "assets/ki-readiness.js"), ("en.html", "assets/ki-readiness.en.js")):
+    satz = re.search(r'class="probe__satz">.(.*?).</p>', open(os.path.join(ROOT, rel), encoding="utf-8").read())
+    if not satz or f'prompt: "{html.unescape(satz.group(1))}"' not in open(os.path.join(ROOT, js), encoding="utf-8").read():
+        errors.append(f"{rel}: Aussage im KI-Feld steht nicht wörtlich in {js}")
+
 print()
 for w in warns: print("WARN ", w)
 for e in errors: print("FEHLER", e)
