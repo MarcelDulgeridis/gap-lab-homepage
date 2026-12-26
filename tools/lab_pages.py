@@ -223,7 +223,7 @@ def home():
     </div>
     <figure class="gapline" aria-label="Zwischen dem, was beschlossen wird, und dem, was im Arbeitsalltag gelebt wird, liegt eine Lücke. THE GAP Lab schließt sie.">
       <div class="gapline__side"><b>Beschlossen</b><span class="gapline__bar" aria-hidden="true"></span></div>
-      <div class="gapline__lab"><span class="gapline__sq" aria-hidden="true"></span><b>THE GAP Lab</b></div>
+      <div class="gapline__lab"><span class="gapline__sq" aria-hidden="true"></span><b translate="no">THE GAP Lab</b></div>
       <div class="gapline__side gapline__side--r"><b>Gelebt</b><span class="gapline__bar" aria-hidden="true"></span></div>
     </figure>
   </div>

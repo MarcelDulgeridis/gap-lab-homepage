@@ -1,6 +1,40 @@
 [
  {
   "shape": "13 index-first",
+  "theme": "ultraviolet",
+  "axes": "light/geometric-sans/cool",
+  "hero": "Banner with gap graphic",
+  "nav": "masthead",
+  "footer": "letter close",
+  "imagery": "the partners own portraits, result objects built in HTML and CSS",
+  "photos": [],
+  "entry": "split head, lead, one action, the gap graphic",
+  "fingerprint": "index-first/ultraviolet/banner-gap/masthead/letter/board-rows",
+  "sections": [
+   "Banner hero with gap graphic",
+   "Two calm text lines on night",
+   "Board with rows that open",
+   "Rows topics with portraits",
+   "Side proof list",
+   "Steps on the closing line",
+   "Band signal with a real statement",
+   "Statement close"
+  ],
+  "signature": "the gap closes: a line with a violet square, open in the hero and closed at the end",
+  "waived": [
+   "49b"
+  ],
+  "dismissed": [
+   "58 collapsed rows counted as visible",
+   "F4",
+   "23"
+  ],
+  "prompt": "Masterprompt: gap-lab.de aufwerten, the system stays, the staging changes",
+  "date": "2026-12-26",
+  "mode": "redesign"
+ },
+ {
+  "shape": "13 index-first",
   "theme": "wayfind",
   "axes": "light/mono/cool",
   "hero": "Banner",

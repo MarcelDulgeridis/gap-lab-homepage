@@ -221,7 +221,7 @@ def header_html(page, lang="de"):
     items.append(f'<li><a class="btn btn--sm" href="/kontakt"{cur}>Erstgespräch</a></li>')
     return (
         '<header class="mast"><div class="container mast__bar">'
-        '<a class="wm" href="/" aria-label="THE GAP Lab, zur Startseite">THE GAP <b>Lab</b></a>'
+        '<a class="wm" href="/" aria-label="THE GAP Lab, zur Startseite" translate="no">THE GAP <b>Lab</b></a>'
         f'<nav class="mast__nav" id="mast-menu" aria-label="Hauptnavigation"><ul class="mast__links">{"".join(items)}</ul></nav>'
         + i18n.lang_cells(page["path"], "de") +
         '<button class="mast__toggle" type="button" aria-expanded="false" aria-controls="mast-menu">Menü</button>'

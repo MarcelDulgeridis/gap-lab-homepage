@@ -1,12 +1,16 @@
-/* Hallmark · shape: Index-First · genre: modern-minimal · theme: Ultraviolet (deal manual, by request: original violet, mixed night and lavender, square, sentence case) · job: book · draw: 851c24
- * hero: Banner · nav: masthead · footer: letter close · imagery: the partners' own portraits, no stand-ins · signature: the five formats as a table of uses on the night band, days in light Outfit · ultraviolet: the original violet, night on the first screen and lavender below, square and in normal German spelling by request (no pills, no 16px radius, no lowercase transform)
+/* Hallmark · shape: Index-First · genre: modern-minimal · theme: Ultraviolet (deal manual, by request: original violet, mixed night and lavender, square, sentence case) · job: book · draw: 851c24 · mode: redesign, the system stays and the staging changes
+ * hero: Banner with the gap graphic · nav: masthead · footer: letter close with mail and phone · imagery: the partners' own portraits, cropped only; result objects built in HTML and CSS from terms on the site, each marked as a sample structure · signature: the gap closes, a line with a violet square that is wide open in the hero, narrower at every seam and closed at the last step and the closing section; the five formats as a board whose rows open
  * axes: light/geometric-sans/cool · posture: committed · contrast: pass · fold: pass · v2.0.0 */
-/* Hallmark · pre-emit critique: P4 H5 E4 S4 R5 V4 · weakest: P, the hero is a claim; the formats table under it proves it on the first screen */
-/* Hallmark · finish-review: subagent · 7 findings · 7 resolved (USP rebuilt from facts, h1 hyphenation, formats tied to focus areas, problems set large, no violet tile, no marker squares, phone number kept whole); portraits stay untinted by choice · gap: none */
-/* Hallmark · dismissed 58 · the first screen holds the five-row formats table with its column heads; the hero itself is the head, one line and one action */
+/* Hallmark · pre-emit critique: P5 H4 E4 S5 R4 V3 · weakest: V, by brief the shape, nav and footer of the last build stay; the difference is carried by the closing line, the opening rows and the result objects */
+/* Hallmark · finish-review: self, every page viewed at 1440, 1024, 768, 390 and 320 · 9 findings · 9 resolved (doubled seams on subpages, doubled section gap before the steps, footer link past the container edge at 1024, topic blocks on the focus page set readable, preview caption contrast, proof list on phones, scale labels at 1024, three link targets under 24px, clipped text at 320 with user text spacing) · gap: no fresh-context reviewer was run for the redesign */
+/* Hallmark · dismissed 58 · the first screen holds the claim, one sentence, one action and the gap graphic; the linter also counts the text of the five closed rows (native details), which no reader sees until a row is opened */
 /* Hallmark · dismissed F4 · the filled cell is the selected tab of a choice set (.seg), and the paper button in the accent band is the record field's own control, not a second primary */
 /* Hallmark · dismissed 23 · the accent rule flagged is base.css's photo tint for data-slot frames; no page here carries a data-slot */
 /* Hallmark · waive 49b · the board's format-name links wrap to two lines at most only below 22rem · Learning Design 4.0 and Innovation Scorecard are product names that cannot shorten beside their day figure */
+/* Hallmark · answered 58 · visible words per 900px screen at 1440, measured with the rows closed: home 84 (85 before), /en 93 (95), /innolab 79 (76), /en/innolab 101 (91), AI check 119 (114); privacy and check wording are fixed by brief; the English format panel carries the result object the brief asks for beside the unchanged facts */
+/* Hallmark · waive 77 · "Branchen. | Partner." is the small dark band the owner asked for between hero and board, two calm text lines; Impressum and Datenschutz are long legal documents held at reading measure */
+/* Hallmark · waive 78 · Impressum and Datenschutz · their h2 are the numbered clauses of a legal text, set at --text-2xl; section size would put eleven 52px heads on one page */
+/* Hallmark · waive 79 · AI check · the first screen shows the hero, the gap line and the head of the sample gap board directly under it; the check itself opens in that place */
 @import url("./tokens.css");
 @import url("./base.css");
 
@@ -94,7 +98,7 @@ h1, h2 { hyphens: manual; }
 .board h2 { color: var(--color-on-night); }
 .board__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-lg); margin-bottom: var(--space-lg); }
 .board__head h2 { font-size: var(--text-2xl); }
-.board__head a { color: var(--color-on-night); font: 500 var(--text-md)/1.2 var(--font-display); }
+.board__head a { padding-block: var(--space-2xs); color: var(--color-on-night); font: 500 var(--text-md)/1.2 var(--font-display); }
 .board__head a:hover { color: var(--color-accent-night); }
 .board__head a:focus-visible { outline: 2px solid var(--color-accent-night); outline-offset: var(--space-2xs); }
 .tafel { width: 100%; border-collapse: collapse; }
@@ -172,8 +176,8 @@ p.feld__themen { max-width: 34ch; color: var(--color-ink-2); font: 400 var(--tex
 .side > .sec__head p { margin-top: var(--space-lg); max-width: 22ch; color: var(--color-ink); font: 500 var(--text-2xl)/1.15 var(--font-display); letter-spacing: -0.02em; text-wrap: balance; }
 .usp { margin: 0; border-top: var(--rule-hair) solid var(--color-ink); }
 @media (min-width: 60.0625rem) { .side > .usp { grid-column: 7 / span 6; } }
-.usp > div { display: grid; gap: var(--space-2xs); padding-block: var(--space-lg); border-bottom: var(--rule-hair) solid var(--color-rule); }
-.usp dt { font: 500 var(--text-xl)/1.2 var(--font-display); letter-spacing: -0.02em; }
+.usp > div { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-2xs); padding-block: var(--space-lg); border-bottom: var(--rule-hair) solid var(--color-rule); }
+.usp dt { font: 500 var(--text-xl)/1.2 var(--font-display); letter-spacing: -0.02em; overflow-wrap: break-word; hyphens: auto; }
 .usp dd { margin: 0; color: var(--color-ink-2); }
 
 /* ---------- Marken der Fokusfelder (Reiter) ---------- */
@@ -230,7 +234,7 @@ p.feld__themen { max-width: 34ch; color: var(--color-ink-2); font: 400 var(--tex
 .letter__sign { grid-column: 1 / span 6; margin: 0; font-size: var(--text-lead); line-height: 1.45; }
 .letter__sign b { display: block; margin-top: var(--space-sm); }
 .letter__direkt { display: flex; flex-wrap: wrap; gap: var(--space-2xs) var(--space-lg); margin-top: var(--space-sm); font-size: var(--text-md); }
-.letter__direkt a { color: var(--color-ink); }
+.letter__direkt a { padding-block: var(--space-2xs); color: var(--color-ink); }
 .letter__direkt a:hover { color: var(--color-accent); }
 .letter__direkt a:focus-visible { outline: 2px solid var(--color-focus); outline-offset: var(--space-3xs); }
 .letter__nav { grid-column: 7 / span 6; }
@@ -240,6 +244,8 @@ p.feld__themen { max-width: 34ch; color: var(--color-ink-2); font: 400 var(--tex
 .letter__nav a:hover { color: var(--color-accent); text-decoration: underline; }
 .letter__nav a:focus-visible { outline: 2px solid var(--color-focus); outline-offset: var(--space-3xs); }
 .letter__legal { grid-column: 1 / -1; padding-top: var(--space-md); border-top: var(--rule-hair) solid var(--color-rule); color: var(--color-muted); font-size: var(--text-sm); }
+/* Schmaler Desktop: die Navigation braucht eine Spalte mehr, sonst ragt der längste Eintrag über die Kante */
+@media (max-width: 72rem) { .letter__sign { grid-column: 1 / span 5; } .letter__nav { grid-column: 6 / span 7; } }
 @media (max-width: 60rem) { .letter__sign, .letter__nav { grid-column: 1 / -1; } }
 @media (max-width: 40rem) { .letter__nav ul { columns: 1; } }
 
@@ -276,6 +282,7 @@ p.feld__themen { max-width: 34ch; color: var(--color-ink-2); font: 400 var(--tex
 .facts--ink dt { color: var(--color-on-night-muted); }
 .facts--ink a { color: var(--color-on-night); }
 .facts--ink a:hover { color: var(--color-accent-night); }
+.facts a { padding-block: var(--space-3xs); }
 .facts a:focus-visible { outline: 2px solid var(--color-focus); outline-offset: var(--space-3xs); }
 .facts--ink a:focus-visible { outline-color: var(--color-accent-night); }
 .person { grid-column: 9 / span 4; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-md); align-items: start; color: var(--color-ink); text-decoration: none; }
@@ -368,7 +375,7 @@ p.feld__themen { max-width: 34ch; color: var(--color-ink-2); font: 400 var(--tex
 .page-hero .lead, .page-hero p { margin-top: var(--space-md); color: var(--color-muted); }
 .breadcrumb ol { display: flex; flex-wrap: wrap; gap: var(--space-xs); margin: 0 0 var(--space-lg); padding: 0; list-style: none; font: 500 var(--text-sm)/1.3 var(--font-display); }
 .breadcrumb li + li::before { content: "/"; margin-right: var(--space-xs); color: var(--color-muted); }
-.breadcrumb a { color: var(--color-ink); }
+.breadcrumb a { padding-block: var(--space-2xs); color: var(--color-ink); }
 .breadcrumb a:focus-visible { outline: 2px solid var(--color-focus); outline-offset: var(--space-3xs); }
 .section { padding-block: var(--space-2xl) var(--section-gap-s); }
 .prose { max-width: 72ch; line-height: 1.7; }
@@ -537,6 +544,8 @@ main .kic .field input:focus-visible, main .kic .field select:focus-visible { ou
 .sec--naht { padding-top: var(--space-3xl); }
 .sec + .sec--naht { padding-top: 0; }
 .band + .sec--naht { padding-top: var(--space-3xl); }
+/* Folgt ein Abschnitt ohne eigene Linie auf einen mit Linie, zählt der Abstand nur einmal */
+.sec--naht + .sec--s:not(.sec--naht):not(.band) { padding-top: 0; }
 @media (max-width: 40rem) { .naht { margin-bottom: var(--space-xl); } .sec--naht { padding-top: var(--space-2xl); } }
 
 /* ---------- Aufwertung: Tafel als Herzstück. Jede Zeile lässt sich öffnen (natives details) ---------- */
@@ -779,6 +788,13 @@ html { background: var(--color-paper-2); }
   .mast__bar { flex-wrap: wrap; row-gap: var(--space-xs); padding-block: var(--space-xs); }
   .ki-demo__row { grid-template-columns: minmax(0, 1fr) auto; }
   .ki-demo__bar { grid-column: 1 / -1; order: 3; }
+}
+/* 320 px mit vom Nutzer vergrößertem Textabstand (WCAG 1.4.12): umbrechen statt abschneiden.
+   Solange alles in die Zeile passt, ändert sich an der normalen Darstellung nichts. */
+@media (max-width: 20rem) {
+  .mast__bar { flex-wrap: wrap; row-gap: var(--space-xs); }
+  .btn { white-space: normal; text-align: center; }
+  .seg button { max-width: 100%; }
 }
 /* Druck: alle Formate bzw. Fokusfelder statt nur des gewählten Reiters */
 @media print {
