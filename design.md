@@ -108,3 +108,27 @@ für Überschriften und eines für Text, alle Ecken sind eckig. Die Schwäche li
 Inszenierung: Abschnitte haben fast dasselbe Gewicht, die Schriftstufen zwischen 1 rem und 1.5625 rem tragen fast
 alles, und Bewegung fehlt. Die Aufwertung nutzt deshalb vorhandene Tokens stärker (Display-Stufen, `--dur-long`,
 `--section-gap-l`) und führt keine neuen Farben, Schriften oder Radien ein.
+
+## Verbotsliste aus der Marktschau (Eskalation)
+
+Stand 26.12.2026. Angesehen wurden die Startseiten von neun Anbietern, je Desktop und Handy: Haufe Akademie,
+Management Circle, TÜV Rheinland Akademie, HPI d-school (Professionals), Kraus & Partner, launchlabs, Dark Horse,
+Board of Innovation, Strategyzer. Die zehnte, ideeologen.de, war beim Anbieter nicht erreichbar. Bilder von fremden
+Bildservern luden in der Prüfumgebung nicht; bei Dark Horse sind deshalb nur Text und Aufbau belegt.
+Von keiner Seite wird Gestaltung oder Text übernommen.
+
+Das machen alle neun, und deshalb macht es gap-lab.de nicht:
+
+1. Die Seite ist ein Stapel unabhängiger Abschnitte. Keiner baut auf dem vorigen auf.
+2. Der Einstieg ist ein Behauptungssatz auf Foto oder Farbfläche mit Knopf oder Suchfeld. Es passiert nichts.
+3. Das Angebot steht als Liste oder Kartenraster von Themen und Leistungen da.
+4. Man kann nichts ausprobieren. Zu bedienen sind nur Suche, Menü, Karussell und Aufklapper.
+5. Der Text spricht von Zukunft, Future oder Transformation.
+6. Die Seite endet mit einem Newsletter- oder Kontaktband über einem großen Fuß.
+7. Fremddienste laden mit: Cookie-Banner, Zählpixel, eingebettete Dienste.
+
+Bei acht von neun, also ebenfalls gemieden: Beweis durch Kundenlogos, große Zahlen, Siegel oder Zitate;
+Menschen als Porträtreihe oder Workshop-Foto; Kacheln mit Neuigkeiten, Blog oder Magazin.
+
+Wo der Auftrag selbst eine Ausnahme setzt: der Kernsatz mit „Erstgespräch buchen“ im ersten Bild, die Formate-Tafel,
+die drei Partner als echte Fotos am Tisch, Branchen und Partner unter den heutigen Überschriften.
