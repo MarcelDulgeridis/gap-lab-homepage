@@ -53,6 +53,80 @@ def tafel(link_prefix="/innolab#", gruppe=False, art=False):
             + "".join(rows) + "</tbody></table>")
 
 
+
+# ---------- Aufwertung: Tafel mit aufklappbaren Zeilen ----------
+# Ergebnisobjekte als Beispielaufbau. Jeder Begriff steht wörtlich auf /innolab (pages_innolab.py), keine Zahlen.
+OBJEKT = {
+    "sprint": ("canvas", "Business Model Canvas", ["Prototyp", "Pitch", "Transferplan mit Verantwortlichen"], ""),
+    "design": ("gliederung", "Entscheidungsvorlage", ["Reifegradprofil", "Zielbild", "Priorisierte Roadmap", "Budgetrahmen"], ""),
+    "learning-design": ("gliederung", "Überarbeitetes Lernformat", ["Lernziele", "Methoden", "Prüfung"], ""),
+    "change-leadership": ("fahrplan", "Change-Fahrplan", ["Stakeholder- und Widerstandsanalyse", "Kommunikationsplan", "Nächster Schritt", "Transfertag nach sechs Wochen"], ""),
+    "scorecard": ("raster", "Innovation Scorecard", ["Nutzungskennzahlen", "Lernkennzahlen", "Marktkennzahlen"], "Kerngeschäft, Inkubator oder Stopp"),
+}
+
+
+def stationen(f):
+    """Tage, Module oder Bausteine eines Formats als (Marke, Titel), aus dem Ablauf in pages_innolab.py."""
+    out = []
+    for marke, titel, _text in f["ablauf"]:
+        if " · " in marke:
+            a, b = marke.split(" · ", 1)
+            out.append((f"{a}, {b}", titel) if b in ("Vormittag", "Nachmittag") else (a, b))
+        else:
+            out.append((marke, titel))
+    return out
+
+
+def objekt(fid):
+    art, titel, teile, fuss = OBJEKT[fid]
+    li = "".join(f"<li>{esc(t)}</li>" for t in teile)
+    if art == "canvas":
+        bild = '<div class="objekt__canvas" aria-hidden="true">' + "<span></span>" * 9 + "</div>" + f'<ul class="objekt__teile">{li}</ul>'
+    elif art == "raster":
+        bild = f'<ul class="objekt__raster">{li}</ul>'
+    elif art == "fahrplan":
+        bild = f'<ol class="strecke strecke--hoch">{li}</ol>'
+    else:
+        bild = f'<ol class="objekt__gliederung">{li}</ol>'
+    if fuss:
+        bild += f'<p class="objekt__fuss">{esc(fuss)}</p>'
+    return (f'<figure class="objekt objekt--{art}"><figcaption><b>{esc(titel)}</b>'
+            f'<span class="objekt__tag">Beispielaufbau</span></figcaption><div class="objekt__blatt">{bild}</div></figure>')
+
+
+def zeilen(link_prefix="/innolab#", offen=None):
+    """Die Tafel als Herzstück: Jede Zeile lässt sich öffnen und zeigt Stationen und Ergebnis. Natives details, ohne Skript bedienbar."""
+    rows = []
+    for fid, wenn, ziel, wer in TAFEL:
+        f = FM[fid]
+        halt = "".join(f"<li><span>{esc(a)}</span><b>{esc(b)}</b></li>" for a, b in stationen(f))
+        gruppe = f"{wer} Teilnehmende" if wer[0].isdigit() else wer
+        rows.append(
+            f'<details class="zeile"{" open" if fid == offen else ""}>'
+            "<summary>"
+            f'<span class="zeile__wenn">{esc(wenn)}</span> '
+            f'<span class="zeile__fmt">{esc(f["name"])}</span> '
+            f'<span class="zeile__tage"><b>{tage(f)}</b> <span>Tage</span></span> '
+            f'<span class="zeile__ziel">{esc(ziel)}</span>'
+            "</summary>"
+            '<div class="zeile__panel">'
+            f'<ol class="strecke">{halt}</ol>'
+            f'{objekt(fid)}'
+            f'<div class="zeile__fakt"><p><b>{esc(f["kind"])}</b> <span>{esc(gruppe)}</span></p>'
+            f'<a class="btn" href="{link_prefix}{fid}">Ablauf und Preis</a></div>'
+            "</div>"
+            "</details>"
+        )
+    return ('<div class="zeilen"><div class="zeilen__kopf" aria-hidden="true"><span>Ausgangslage</span><span>Format</span>'
+            "<span>Vor Ort</span><span>Ergebnis</span></div>" + "".join(rows) + "</div>")
+
+
+def naht(stufe):
+    """Der Faden: die Linie mit dem violetten Quadrat. Stufe 1 ist weit offen, Stufe 7 geschlossen."""
+    return (f'<div class="naht naht--{stufe}" aria-hidden="true"><span class="naht__l"></span>'
+            '<span class="naht__q"></span><span class="naht__l"></span></div>')
+
+
 def netz():
     lis = []
     for code, anchor, name, themen, pk in LINIEN:
@@ -115,30 +189,31 @@ def branchen_partner():
 
 def home():
     body = f"""
-<section class="hero" aria-labelledby="hero-title">
+<section class="hero hero--luecke" aria-labelledby="hero-title">
   <div class="container hero__grid">
     <h1 id="hero-title">Wir schließen die Lücke zwischen Beschluss und Alltag.</h1>
     <div class="hero__side">
-      <p class="lead">Personalentwicklung in fünf Workshop-Formaten: bei Ihnen vor Ort, an Ihrer echten Aufgabe, zum Festpreis.</p>
+      <p class="lead">Personalentwicklung in fünf Workshop-Formaten: vor Ort, an Ihrer echten Aufgabe, zum Festpreis.</p>
       <div class="actions">
         <a class="btn btn--go" href="/kontakt">Erstgespräch buchen</a>
       </div>
     </div>
     <figure class="gapline" aria-label="Zwischen dem, was beschlossen wird, und dem, was im Arbeitsalltag gelebt wird, liegt eine Lücke. THE GAP Lab schließt sie.">
-      <div class="gapline__side"><span class="gapline__bar" aria-hidden="true"></span><b>Beschlossen</b></div>
+      <div class="gapline__side"><b>Beschlossen</b><span class="gapline__bar" aria-hidden="true"></span></div>
       <div class="gapline__lab"><span class="gapline__sq" aria-hidden="true"></span><b>THE GAP Lab</b></div>
-      <div class="gapline__side gapline__side--r"><span class="gapline__bar" aria-hidden="true"></span><b>Gelebt</b></div>
+      <div class="gapline__side gapline__side--r"><b>Gelebt</b><span class="gapline__bar" aria-hidden="true"></span></div>
     </figure>
   </div>
 </section>
 {branchen_partner()}
-<section class="board" id="formate" aria-labelledby="formate-title">
+<section class="board board--offen" id="formate" aria-labelledby="formate-title">
   <div class="container">
+    {naht(2)}
     <div class="board__head">
       <h2 id="formate-title">Die fünf Formate.</h2>
       <a href="/innolab">Abläufe und Preise</a>
     </div>
-    {tafel()}
+    {zeilen()}
   </div>
 </section>
 

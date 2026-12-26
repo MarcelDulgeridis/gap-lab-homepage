@@ -509,6 +509,14 @@ def llms_full(pages):
         body = re.sub(r"<input\b[^>]*>", "", body)
         # Grafiken mit Beschreibung (aria-label) als Satz statt loser Beschriftungen
         body = re.sub(r'<figure\b[^>]*aria-label="([^"]+)"[^>]*>.*?</figure>', r"<p>\1</p>", body, flags=re.S)
+        # Tafel mit aufklappbaren Zeilen: je Zeile die vier Angaben mit Strich, Stationen und Ergebnis als lesbare Zeilen
+        body = re.sub(r'<div class="zeilen__kopf".*?</div>', "¶<p>Ausgangslage | Format | Vor Ort | Ergebnis</p>¶", body, flags=re.S)
+        body = re.sub(r'<summary><span class="zeile__wenn">(.*?)</span> <span class="zeile__fmt">(.*?)</span> <span class="zeile__tage"><b>(.*?)</b> <span>(.*?)</span></span> '
+                      r'<span class="zeile__ziel">(.*?)</span></summary>', r"<p>\1 | \2 | \3 \4 | \5</p>¶", body)
+        body = re.sub(r'<ol class="strecke">(.*?)</ol>', lambda m: "<p>Ablauf: " + "; ".join(
+            f"{a}: {b}" for a, b in re.findall(r"<li><span>(.*?)</span><b>(.*?)</b></li>", m.group(1))) + "</p>¶", body, flags=re.S)
+        body = re.sub(r'<figcaption><b>(.*?)</b><span class="objekt__tag">(.*?)</span></figcaption>', r"<p>\2 \1:</p>", body)
+        body = re.sub(r'<div class="zeile__fakt"><p><b>(.*?)</b> <span>(.*?)</span></p><a [^>]*>.*?</a></div>', r"¶<p>\1, \2</p>", body)
         # Einfache Listen: Einträge mit Semikolon trennen, damit die Grenzen erkennbar bleiben
         body = re.sub(r"<li>([^<]{1,160})</li>\s*(?=<li>[^<]{1,160}</li>)", r"<li>\1;</li>", body)
         # Begriff und Erklärung sowie Tagesschritte lesbar trennen ("Tag 1: Challenge, Kreative Zerstörung; Tag 2: …")

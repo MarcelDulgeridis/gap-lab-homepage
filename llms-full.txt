@@ -2,12 +2,12 @@
 
 > THE GAP Lab ist die Marke der The Gap Lab GmbH (Altdorf bei Nürnberg, HRB 46649, Amtsgericht Nürnberg). Der Name steht für die Lücke zwischen dem, was beschlossen wird, und dem, was im Arbeitsalltag ankommt; THE GAP Lab schließt sie. Was: Personalentwicklung in fünf Workshop-Formaten (InnoLab) bei Kunden vor Ort, zum Festpreis. Wie: an einer echten Aufgabe des Unternehmens, mit festem Ablauf und Ergebnis, Themen aus drei Fokusfeldern: „Strategie, Vertrieb & Innovation“, „Leadership & Organisation“ und „Finance & Transformation“. Warum: drei Partner aus Hochschule und Praxis, zwei Professoren für Betriebswirtschaftslehre, Formate im Realexperiment erprobt (12 Seminarwochen im Education Innovation Lab). Tochtergesellschaft der Schubart & Dulgeridis GmbH.
 
-Stand: 2026-12-11. Quelle: https://www.gap-lab.de
+Stand: 2026-12-26. Quelle: https://www.gap-lab.de
 
 ## Personalentwicklung & Workshops in Nürnberg | THE GAP Lab
 URL: https://www.gap-lab.de/
 
-Wir schließen die Lücke zwischen Beschluss und Alltag. Personalentwicklung in fünf Workshop-Formaten: bei Ihnen vor Ort, an Ihrer echten Aufgabe, zum Festpreis. Erstgespräch buchen
+Wir schließen die Lücke zwischen Beschluss und Alltag. Personalentwicklung in fünf Workshop-Formaten: vor Ort, an Ihrer echten Aufgabe, zum Festpreis. Erstgespräch buchen
 Zwischen dem, was beschlossen wird, und dem, was im Arbeitsalltag gelebt wird, liegt eine Lücke. THE GAP Lab schließt sie.
 ### Branchen.
 Finanzdienstleister; Mittelstand; Kammern und Bildungszentren; Kanzleien; Professional Services
@@ -17,10 +17,27 @@ Sparkasse; Volks- und Raiffeisenbanken; Handwerkskammer; PSD Banken; Jost AG; Fu
 Abläufe und Preise
 Ausgangslage | Format | Vor Ort | Ergebnis
 Ideen bleiben Folien. | InnoLab Sprint | 5 Tage | Prototyp und Pitch
+Ablauf: Tag 1: Challenge; Tag 2: Verstehen; Tag 3: Ideen; Tag 4: Umsetzen; Tag 5: Pitch
+Beispielaufbau Business Model Canvas:
+Prototyp; Pitch; Transferplan mit Verantwortlichen
+Innovationswoche, 8 bis 12 Teilnehmende
 Räume bremsen das Lernen. | InnoLab Design | 3 Tage | Raumkonzept mit Budget
+Ablauf: Tag 1: Ist-Analyse; Tag 2: Co-Design; Tag 3: Roadmap; Abschluss: Entscheidungsvorlage
+Beispielaufbau Entscheidungsvorlage: Reifegradprofil; Zielbild; Priorisierte Roadmap; Budgetrahmen
+Lernraumberatung, Projektteam
 Seminare vermitteln nur Stoff. | Learning Design 4.0 | 3 Tage | Neues Lernformat
+Ablauf: Modul 1: Constructive Alignment; Modul 2: Dramaturgie; Modul 3: Game-Based Learning; Modul 4: Methodenkoffer; Modul 5: Lernen auf Augenhöhe; Transfer: Erproben und evaluieren
+Beispielaufbau Überarbeitetes Lernformat: Lernziele; Methoden; Prüfung
+Train-the-Trainer, 6 bis 12 Teilnehmende
 Wandel stockt im Team. | Change Leadership | 2 + 1 Tage | Change-Fahrplan
+Ablauf: Standort: Innovationstypen; Diagnose: Widerstand verstehen; Haltung: Emotionale Intelligenz; Kommunikation: Change-Kommunikation; Nach 6 Wochen: Transfertag
+Beispielaufbau Change-Fahrplan: Stakeholder- und Widerstandsanalyse; Kommunikationsplan; Nächster Schritt; Transfertag nach sechs Wochen
+Führungskräftetraining, 8 bis 14 Teilnehmende
 Innovation bleibt unbelegt. | Innovation Scorecard | 2 Tage | Scorecard und Entscheidungsvorlage
+Ablauf: Tag 1, Vormittag: Standortbestimmung; Tag 1, Nachmittag: Strategie und Mandat; Tag 2, Vormittag: Kennzahlen; Tag 2, Nachmittag: Business Case
+Beispielaufbau Innovation Scorecard: Nutzungskennzahlen; Lernkennzahlen; Marktkennzahlen
+Kerngeschäft, Inkubator oder Stopp
+Strategieworkshop, 4 bis 10 Teilnehmende
 ### Die Themen, die wir abdecken.
 Mögliche Inhalte für Ihr Format oder Ihr eigenes Programm.
 #### Strategie, Vertrieb & Innovation

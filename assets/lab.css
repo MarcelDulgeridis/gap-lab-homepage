@@ -483,20 +483,147 @@ main .kic .field input:focus-visible, main .kic .field select:focus-visible { ou
   .duo__half + .duo__half { margin-top: var(--space-lg); padding: var(--space-lg) 0 0; border-left: 0; border-top: var(--rule-hair) solid var(--color-night-rule); }
 }
 
-/* Startseite, Hero: Lücken-Grafik im Logo-Motiv (zwei Balken, dazwischen das Lab-Quadrat) */
-.gapline { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: start; gap: var(--space-lg); margin: var(--space-xl) 0 0; padding: 0; }
-.gapline__side { display: grid; gap: var(--space-sm); }
+/* ---------- Aufwertung „Die Lücke schließt sich“: Einstieg ---------- */
+/* Der Einstieg füllt den ersten Bildschirm. Die Lücken-Grafik im Logo-Motiv (zwei Balken, dazwischen das Lab-Quadrat) ist das Hauptmotiv. */
+.hero--luecke { display: grid; align-items: center; min-height: min(calc(100svh - 72px - var(--rule-hair)), 60rem); padding-block: var(--space-2xl); }
+.hero--luecke .hero__grid { row-gap: var(--space-3xl); }
+.gapline { --sq: clamp(3.5rem, 7vw, 6.5rem); --bar: clamp(0.5rem, 1vw, 0.875rem); grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); column-gap: clamp(var(--space-md), 4vw, var(--space-2xl)); align-items: center; margin: 0; padding: 0; }
+/* Drei Zeilen je Spalte, die äußeren gleich hoch: So liegen Balken und Quadrat auf einer Achse, die Beschriftung sitzt direkt am Zeichen. */
+.gapline__side { display: grid; grid-template-rows: 1fr var(--bar) 1fr; row-gap: var(--space-sm); }
+.gapline__side b { align-self: end; }
+.gapline__lab { display: grid; grid-template-rows: 1fr var(--sq) 1fr; row-gap: var(--space-md); }
+.gapline__lab .gapline__sq { grid-row: 2; }
+.gapline__lab b { grid-row: 3; align-self: start; }
 .gapline__side--r { text-align: right; }
-.gapline__bar { display: block; height: 8px; background: var(--color-on-night); }
-.gapline b { font: 500 var(--text-lg)/1.2 var(--font-display); }
+.gapline b { font: 500 var(--text-xl)/1.1 var(--font-display); letter-spacing: -0.02em; }
 .gapline__side b { color: var(--color-on-night); }
-.gapline__lab { display: grid; justify-items: center; gap: var(--space-sm); margin-top: calc(-1 * var(--space-xs)); padding-inline: var(--space-lg); text-align: center; }
-.gapline__sq { display: block; width: 24px; height: 24px; background: var(--color-accent-fill-night); }
+.gapline__bar { display: block; height: var(--bar); background: var(--color-on-night); transform-origin: left center; }
+.gapline__side--r .gapline__bar { transform-origin: right center; }
+.gapline__lab { justify-items: center; text-align: center; }
 .gapline__lab b { color: var(--color-accent-night); white-space: nowrap; }
+.gapline__sq { display: block; width: var(--sq); height: var(--sq); background: var(--color-accent-fill-night); }
+/* Einmal beim Laden: Die Balken laufen aufeinander zu, das Quadrat rastet ein. Ohne Skript und bei reduzierter Bewegung steht das Endbild. */
+@keyframes luecke-balken { from { transform: scaleX(0.56); } }
+@keyframes luecke-quadrat { from { opacity: 0; transform: translateY(-30%); } }
+@media (prefers-reduced-motion: no-preference) {
+  .js .gapline__bar { animation: luecke-balken 720ms var(--ease-out) 120ms backwards; }
+  .js .gapline__sq { animation: luecke-quadrat 320ms var(--ease-out) 780ms backwards; }
+}
+@media (max-width: 72rem) { .hero--luecke .hero__grid { row-gap: var(--space-2xl); } }
+/* Niedrige Bildschirme (Laptop 768 px hoch): Grafik samt Beschriftung bleibt auf dem ersten Bildschirm */
+@media (min-width: 60.01rem) and (max-height: 50rem) { .hero--luecke { padding-block: var(--space-xl); } .hero--luecke .hero__grid { row-gap: var(--space-xl); } }
+@media (max-width: 60rem) {
+  .hero--luecke { min-height: 0; padding-block: var(--space-xl) var(--space-2xl); }
+  .hero--luecke .hero__grid { row-gap: var(--space-xl); }
+  .gapline { margin-top: var(--space-lg); }
+}
 @media (max-width: 40rem) {
-  .gapline { gap: var(--space-sm); }
-  .gapline__lab { padding-inline: var(--space-xs); }
+  .gapline { --sq: 3rem; column-gap: var(--space-sm); }
   .gapline b { font-size: var(--text-md); }
+  .gapline__side, .gapline__lab { row-gap: var(--space-xs); }
+}
+
+/* ---------- Aufwertung: der Faden. Die Linie mit dem Quadrat, von Abschnitt zu Abschnitt enger, am Schluss geschlossen ---------- */
+.naht { --weite: 44%; display: grid; grid-template-columns: minmax(0, 1fr) var(--weite) minmax(0, 1fr); align-items: center; margin-bottom: var(--space-2xl); color: var(--color-ink); }
+.naht__l { height: 2px; background: currentColor; }
+.naht__q { justify-self: center; width: var(--space-sm); height: var(--space-sm); background: var(--color-accent); }
+.naht--2 { --weite: 36%; } .naht--3 { --weite: 28%; } .naht--4 { --weite: 20%; } .naht--5 { --weite: 12%; } .naht--6 { --weite: 6%; } .naht--7 { --weite: var(--space-sm); }
+.board .naht { color: var(--color-on-night); }
+.board .naht__q { background: var(--color-accent-fill-night); }
+
+/* ---------- Aufwertung: Tafel als Herzstück. Jede Zeile lässt sich öffnen (natives details) ---------- */
+.board--offen { padding-block: var(--space-2xl) var(--section-gap-s); }
+.board--offen .board__head { align-items: end; margin-bottom: var(--space-2xl); }
+.board--offen .board__head h2 { font-size: var(--text-section); }
+.zeilen__kopf, .zeile summary { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 3fr) minmax(0, 2fr) minmax(0, 3fr) var(--space-xl); column-gap: var(--gap-columns); align-items: center; }
+.zeilen__kopf { padding-bottom: var(--space-sm); border-bottom: var(--rule-hair) solid var(--color-on-night-muted); color: var(--color-on-night-muted); font: 500 var(--text-sm)/1.2 var(--font-display); }
+.zeile { border-bottom: var(--rule-hair) solid var(--color-night-rule); }
+.zeile summary { min-height: var(--space-3xl); margin-inline: calc(-1 * var(--space-md)); padding: var(--space-md); cursor: pointer; list-style: none; transition: background-color var(--dur-micro) var(--ease-out); }
+.zeile summary::-webkit-details-marker { display: none; }
+.zeile summary::after { content: "+"; display: inline-flex; align-items: center; justify-content: center; width: var(--space-xl); height: var(--space-xl); box-shadow: inset 0 0 0 var(--rule-ctl) var(--color-on-night-muted); color: var(--color-on-night); font: 300 var(--text-2xl)/1 var(--font-display); transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out); }
+.zeile[open] summary::after { content: "\2212"; background: var(--color-on-night); box-shadow: none; color: var(--color-night); }
+@media (hover: hover) { .zeile summary:hover { background: var(--color-night-2); } .zeile summary:hover .zeile__tage b { color: var(--color-accent-night); } }
+.zeile summary:active { background: var(--color-night-2); }
+.zeile summary:focus-visible { outline: 2px solid var(--color-focus-night); outline-offset: calc(-1 * var(--space-3xs)); }
+.zeile__wenn { font: 500 var(--text-2xl)/1.1 var(--font-display); letter-spacing: -0.03em; text-wrap: balance; }
+.zeile__fmt { font: 500 var(--text-xl)/1.2 var(--font-display); letter-spacing: -0.02em; overflow-wrap: break-word; }
+.zeile__tage { white-space: nowrap; }
+.zeile__tage b { font: 300 var(--text-3xl)/1 var(--font-display); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; transition: color var(--dur-micro) var(--ease-out); }
+.zeile__tage span { margin-left: var(--space-2xs); color: var(--color-on-night-muted); font: 500 var(--text-sm)/1 var(--font-display); }
+.zeile__ziel { font: 500 var(--text-lg)/1.25 var(--font-display); overflow-wrap: break-word; hyphens: auto; }
+.zeile[open] .zeile__tage b { color: var(--color-accent-night); }
+.zeile__panel { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--space-xl) var(--gap-columns); padding-block: var(--space-lg) var(--space-2xl); }
+@keyframes zeile-auf { from { opacity: 0; transform: translateY(calc(-1 * var(--space-xs))); } }
+@media (prefers-reduced-motion: no-preference) { .js .zeile[open] > .zeile__panel { animation: zeile-auf var(--dur-short) var(--ease-out) backwards; } }
+
+/* Stationen auf der Linie: Tage, Module oder Bausteine. Die Linie endet am violetten Quadrat des Ergebnisses. */
+.strecke { grid-column: 1 / span 8; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); margin: 0 calc(-1 * var(--gap-columns)) 0 0; padding: 0; list-style: none; }
+.strecke li { position: relative; display: grid; align-content: start; gap: var(--space-2xs); padding: var(--space-lg) var(--space-sm) 0 0; border-top: 2px solid var(--color-on-night); overflow-wrap: break-word; hyphens: auto; }
+.strecke li::before { content: ""; position: absolute; top: calc(-1 * (var(--space-sm) + 2px) / 2); left: 0; width: var(--space-sm); height: var(--space-sm); background: var(--color-on-night); }
+.strecke span { color: var(--color-on-night-muted); font-size: var(--text-sm); line-height: 1.3; }
+.strecke b { font: 500 var(--text-md)/1.3 var(--font-display); }
+.strecke--hoch, .objekt .strecke { grid-column: auto; grid-auto-flow: row; margin: 0; }
+.strecke--hoch li { padding: 0 0 var(--space-md) var(--space-lg); border-top: 0; border-left: 2px solid var(--color-on-night); font: 500 var(--text-md)/1.25 var(--font-display); }
+.strecke--hoch li::before { top: 0; left: calc(-1 * (var(--space-sm) + 2px) / 2); }
+.strecke--hoch li:last-child { padding-bottom: 0; border-left-color: transparent; }
+.strecke--hoch li:last-child::before { background: var(--color-accent-fill-night); }
+
+/* Ergebnisobjekt: schlichter Beispielaufbau aus Linien und Feldern, ohne Zahlen */
+.objekt { grid-column: 9 / -1; grid-row: 1 / span 2; position: relative; margin: 0; padding-top: var(--space-lg); border-top: 2px solid var(--color-accent-fill-night); }
+.objekt::before { content: ""; position: absolute; top: calc(-1 * (var(--space-lg) + 2px) / 2); left: 0; width: var(--space-lg); height: var(--space-lg); background: var(--color-accent-fill-night); }
+.objekt figcaption { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-2xs) var(--space-md); margin-bottom: var(--space-md); }
+.objekt figcaption b { color: var(--color-accent-night); font: 500 var(--text-lg)/1.2 var(--font-display); letter-spacing: -0.02em; }
+.objekt__tag { color: var(--color-on-night-muted); font-size: var(--text-sm); }
+.objekt__blatt { padding: var(--space-lg); background: var(--color-night-2); box-shadow: inset 0 0 0 var(--rule-hair) var(--color-night-rule); }
+.objekt ul, .objekt ol { margin: 0; padding: 0; list-style: none; }
+.objekt__canvas { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); grid-template-rows: repeat(3, var(--space-xl)); gap: var(--rule-hair); padding: var(--rule-hair); background: var(--color-on-night-muted); }
+.objekt__canvas span { background: var(--color-night-2); }
+.objekt__canvas span:nth-child(1) { grid-area: 1 / 1 / 3 / 3; } .objekt__canvas span:nth-child(2) { grid-area: 1 / 3 / 2 / 5; } .objekt__canvas span:nth-child(3) { grid-area: 2 / 3 / 3 / 5; }
+.objekt__canvas span:nth-child(4) { grid-area: 1 / 5 / 3 / 7; } .objekt__canvas span:nth-child(5) { grid-area: 1 / 7 / 2 / 9; } .objekt__canvas span:nth-child(6) { grid-area: 2 / 7 / 3 / 9; }
+.objekt__canvas span:nth-child(7) { grid-area: 1 / 9 / 3 / 11; } .objekt__canvas span:nth-child(8) { grid-area: 3 / 1 / 4 / 6; } .objekt__canvas span:nth-child(9) { grid-area: 3 / 6 / 4 / 11; }
+.objekt__teile { display: flex; flex-wrap: wrap; gap: var(--space-2xs) var(--space-lg); margin-top: var(--space-md); font: 500 var(--text-md)/1.3 var(--font-display); }
+.objekt__teile li { display: flex; align-items: center; gap: var(--space-xs); }
+.objekt__teile li::before { content: ""; flex: none; width: var(--space-xs); height: var(--space-xs); background: var(--color-on-night-muted); }
+.objekt__raster li { display: grid; grid-template-columns: minmax(0, 12rem) minmax(0, 1fr); align-items: center; gap: var(--space-md); padding-block: var(--space-sm); border-bottom: var(--rule-hair) solid var(--color-night-rule); font: 500 var(--text-md)/1.25 var(--font-display); }
+.objekt__raster li:first-child { border-top: var(--rule-hair) solid var(--color-on-night-muted); }
+.objekt__raster li::after { content: ""; height: var(--space-sm); box-shadow: inset 0 0 0 var(--rule-hair) var(--color-on-night-muted); }
+.objekt__gliederung { counter-reset: teil; }
+.objekt__gliederung li { counter-increment: teil; display: grid; grid-template-columns: var(--space-xl) minmax(0, 1fr); align-items: baseline; padding-block: var(--space-sm); border-bottom: var(--rule-hair) solid var(--color-night-rule); font: 500 var(--text-md)/1.25 var(--font-display); }
+.objekt__gliederung li:first-child { border-top: var(--rule-hair) solid var(--color-on-night-muted); }
+.objekt__gliederung li::before { content: counter(teil); color: var(--color-on-night-muted); font-variant-numeric: tabular-nums; }
+.objekt__fuss { margin-top: var(--space-md); color: var(--color-on-night-muted); font-size: var(--text-sm); }
+.zeile__fakt { grid-column: 1 / span 8; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-md) var(--space-xl); align-self: end; }
+.zeile__fakt p { display: grid; gap: var(--space-3xs); }
+.zeile__fakt b { font: 500 var(--text-lg)/1.2 var(--font-display); letter-spacing: -0.02em; }
+.zeile__fakt span { color: var(--color-on-night-muted); }
+.zeile .btn { box-shadow: inset 0 0 0 var(--rule-ctl) var(--color-on-night); color: var(--color-on-night); }
+.zeile .btn:hover { background: var(--color-on-night); color: var(--color-night); }
+.zeile .btn:active { background: var(--color-on-night-muted); color: var(--color-night); }
+.zeile .btn:focus-visible { outline-color: var(--color-focus-night); }
+@media (max-width: 60rem) {
+  .board--offen .board__head { margin-bottom: var(--space-xl); }
+  .zeilen__kopf { display: none; }
+  .zeilen { border-top: var(--rule-hair) solid var(--color-on-night-muted); }
+  .zeile summary { grid-template-columns: minmax(0, 1fr) auto var(--space-xl); grid-template-areas: "wenn wenn auf" "fmt tage tage" "ziel tage tage"; row-gap: var(--space-2xs); column-gap: var(--space-sm); align-items: start; }
+  .zeile summary::after { grid-area: auf; }
+  .zeile__wenn { grid-area: wenn; font-size: var(--text-xl); }
+  .zeile__fmt { grid-area: fmt; font-size: var(--text-md); }
+  .zeile__ziel { grid-area: ziel; color: var(--color-on-night-muted); font-size: var(--text-sm); }
+  .zeile__tage { grid-area: tage; align-self: end; text-align: right; }
+  .zeile__tage b { font-size: var(--text-2xl); }
+}
+@media (max-width: 79.99rem) {
+  .zeile__panel { grid-template-columns: minmax(0, 1fr); gap: 0; max-width: 44rem; padding-block: var(--space-md) var(--space-xl); }
+  .strecke, .objekt, .zeile__fakt { grid-column: 1; grid-row: auto; }
+  .strecke { grid-auto-flow: row; margin: 0 0 0 calc((var(--space-lg) - 2px) / 2); }
+  .objekt { margin-bottom: var(--space-xl); }
+  .strecke li { grid-template-columns: minmax(0, 7.5rem) minmax(0, 1fr); align-items: baseline; gap: var(--space-sm); padding: 0 0 var(--space-md) var(--space-lg); border-top: 0; border-left: 2px solid var(--color-on-night); }
+  .strecke li::before { top: 0; left: calc(-1 * (var(--space-sm) + 2px) / 2); }
+  .strecke > li:last-child { padding-bottom: var(--space-xl); }
+  .objekt .strecke { margin: 0; }
+  .objekt .strecke li { grid-template-columns: minmax(0, 1fr); }
+  .objekt .strecke > li:last-child { padding-bottom: 0; }
+  .objekt__raster li { grid-template-columns: minmax(0, 1fr) minmax(0, 5rem); }
 }
 
 /* ---------- KI-Readiness-Check im Seiten-Theme ---------- */
