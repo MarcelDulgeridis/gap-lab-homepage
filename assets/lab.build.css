@@ -920,7 +920,7 @@ html { background: var(--color-paper-2); }
 .takt__text a:not(.btn):hover { color: var(--color-accent-night); }
 .takt__text a:focus-visible, .takt__text button:focus-visible, .takt__text input:focus-visible { outline: 2px solid var(--color-accent-night); outline-offset: var(--space-2xs); }
 .takt__text .btn { box-shadow: inset 0 0 0 var(--rule-ctl) var(--color-on-night); color: var(--color-on-night); }
-.takt__text .btn--go { box-shadow: none; background: var(--color-accent-fill-night); color: var(--color-on-night); }
+.takt__text .btn--go { box-shadow: none; background: var(--color-accent-fill-night); color: var(--color-accent-ink); }
 .takt__klein { color: var(--color-on-night-muted); font-size: var(--text-sm); }
 .takt__text .statement { font-size: var(--text-2xl); }
 .takt__text .board__head { margin-bottom: 0; }
@@ -1061,8 +1061,8 @@ html:not(.js) .thema { cursor: default; }
 .woche-voll .takt--tage .takt__text { margin-bottom: 18vh; }
 .woche-voll .takt--umklappen .takt__text { width: min(47rem, 100%); }
 .woche-voll .duo { position: relative; z-index: 1; }
-.wuerfelknopf.ist-wuerfel { position: fixed; z-index: 2; min-height: 0; padding: 0; background: none; box-shadow: none; color: var(--color-on-night); font-size: var(--text-xl); }
-.wuerfelknopf.ist-wuerfel:hover { background: none; box-shadow: inset 0 0 0 3px var(--color-on-night); }
+.wuerfelknopf.ist-wuerfel { position: fixed; z-index: 2; min-height: 0; padding: 0; background: none; box-shadow: none; color: var(--color-accent-ink); font-size: var(--text-xl); }
+.wuerfelknopf.ist-wuerfel:hover { background: none; box-shadow: inset 0 0 0 3px var(--color-accent-ink); color: var(--color-accent-ink); }
 
 /* Schmale Bildschirme: Die Bühne steht oben, der Text läuft darunter durch */
 @media (max-width: 60rem) {
