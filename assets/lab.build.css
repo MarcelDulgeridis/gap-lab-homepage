@@ -333,6 +333,16 @@ p.feld__themen { max-width: 34ch; color: var(--color-ink-2); font: 400 var(--tex
 @media (max-width: 60rem) { .gang--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .gang li { min-height: 0; } }
 @media (max-width: 48rem) { .gang--3 { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 40rem) { .gang--4 { grid-template-columns: minmax(0, 1fr); } }
+/* Handy: aus den hohen Kästchen werden schmale Zeilen. Die Ziffer steht links neben Titel und Satz,
+   die Lücken-Linie bleibt als Kopf jeder Zeile und schließt sich weiter von Schritt zu Schritt. */
+@media (max-width: 40rem) {
+  .gang li { grid-template-columns: var(--space-xl) minmax(0, 1fr); gap: var(--space-2xs) var(--space-md); padding: var(--space-md) var(--space-lg) var(--space-lg); }
+  .gang .naht { --q: var(--space-xs); grid-column: 1 / -1; margin-bottom: var(--space-sm); }
+  .gang li::before { content: counter(halt); grid-column: 1; grid-row: 2 / span 2; font: 300 var(--text-display-s)/0.9 var(--font-display); letter-spacing: -0.04em; }
+  .gang li:first-child::before { color: var(--color-accent-night); }
+  .gang h3::before { content: none; }
+  .gang h3, .gang p { grid-column: 2; }
+}
 
 /* ---------- KI-Band (Farbfeld) ---------- */
 .signal { background: var(--color-accent); color: var(--color-accent-ink); padding-block: var(--section-gap-s); }

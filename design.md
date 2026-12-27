@@ -108,6 +108,7 @@ Abschnitt, Titel und Vorspann enden bei dem Wert, den sie bei 1440 px Fensterbre
 - Niedrige Fenster (Höhe bis 28rem: Handy im Querformat, 400 % Zoom): der Kopf (`.mast`) scrollt mit, statt feststehend 17 bis 40 % der Höhe zu belegen.
 - Sehr große Browser-Schrift am Handy (Breite bis 19.5rem): Telefonnummern dürfen umbrechen; im Partner-Kästchen (`.feld__mensch`) steht das Porträt über dem Namen.
 - Themen am Handy (bis 40rem, mit Skript): Die drei Kästchen klappen auf und zu, das erste ist offen. Der Knopf (`.feld__auf`) liegt über der Kopfzeile, heißt wie das Fokusfeld und zeigt Plus oder Minus wie die Formate-Tafel. Ohne Skript und ab 40rem steht alles offen, der Wortlaut bleibt vollständig im HTML. Unter 360 px ist der Name eine Stufe kleiner, bei sehr großer Schrift steht das Zeichen über dem Namen.
+- Ablauf am Handy (bis 40rem): schmale Zeilen statt hoher Kästchen. Die Ziffer steht links neben Titel und Satz, die Lücken-Linie bleibt als Kopf jeder Zeile.
 - Nur belegte Angaben. Preise nur auf `/innolab`.
 - Quellen sind `tools/` und `assets/`. Die erzeugten HTML-Dateien und `lab.build.css` werden nie von Hand geändert.
 
