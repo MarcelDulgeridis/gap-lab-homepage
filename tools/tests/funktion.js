@@ -211,7 +211,7 @@ const res = []; const ok = (c, m) => res.push((c ? 'OK     ' : 'FEHLER ') + m);
       ok(w.knopf === 0 && w.themen === 12 && w.termin === 3 && o.knopf === 0 && o.themen === 12 && o.termin === 3, `${u}: breit und ohne Skript alle zwölf Themen und drei Terminbuttons offen, kein Knopf (breit ${w.themen}/${w.termin}, ohne Skript ${o.themen}/${o.termin})`); }
   }
   // Handy: Band, Werdegang und KI-Auswertung klappen auf; breit und ohne Skript steht alles offen und kein Knopf ist zu sehen
-  { const FAELLE = [['/', '.duo .auf', '.duo__list, .duo__claim, .duo__dock', 'false,true,false'], ['/ueber-uns', '.team .auf', '.team__bio', 'true,false,false'], ['/ki-readiness', '.ki-get .auf', '#auswertung-liste', 'false']];
+  { const FAELLE = [['/', '.duo .auf', '.duo__list, .duo__claim, .duo__dock', 'false,true,false'], ['/ueber-uns', '.team .auf', '.team__bio, .team__links', 'false,false,false'], ['/ki-readiness', '.ki-get .auf', '#auswertung-liste', 'false']];
     const EN = { '/': '/en', '/ueber-uns': '/en/about-us', '/ki-readiness': '/en/ai-readiness' };
     for (const [de, knopf, inhalt, start] of FAELLE) for (const u of [de, EN[de]]) {
       const lage = q => q.evaluate(([k, i]) => { const s = e => e.checkVisibility(); const ks = [...document.querySelectorAll(k)]; const is = [...document.querySelectorAll(i)];
@@ -227,11 +227,21 @@ const res = []; const ok = (c, m) => res.push((c ? 'OK     ' : 'FEHLER ') + m);
     const c = await ctxNew({ ...devices['iPhone 13'] }); const p = await c.newPage();
     await p.goto(B + '/ueber-uns#marcel-dulgeridis', { waitUntil: 'networkidle' }); ok(await p.isVisible('#text-marcel-dulgeridis'), '/ueber-uns#marcel-dulgeridis: der Werdegang steht offen');
     for (const u of ['/', '/innolab', '/kontakt', '/ki-readiness']) { await p.goto(B + u, { waitUntil: 'networkidle' }); ok(!(await p.isVisible('.letter__direkt')) && await p.locator('main a[href^="tel:"]:visible').count() > 0, `${u} Handy: Telefon steht im Inhalt, nicht doppelt im Fuß`); }
-    await p.tap('.zwischenknopf [data-start]'); await p.waitForTimeout(300); ok(await p.evaluate(() => !document.getElementById('viewQuestion').hidden) && await p.isVisible('.letter__direkt'), '/ki-readiness Handy: „Check starten“ nach den Schritten startet den Check, E-Mail und Telefon dann wieder im Fuß');
+    await p.tap('.zwischenknopf [data-start]'); await p.waitForTimeout(300); ok(await p.evaluate(() => !document.getElementById('viewQuestion').hidden) && await p.isVisible('.letter__direkt'), '/ki-readiness Handy: „Check starten“ nach den acht Signalen startet den Check, E-Mail und Telefon dann wieder im Fuß');
     for (const u of ['/impressum', '/datenschutz']) { await p.goto(B + u, { waitUntil: 'networkidle' }); ok(await p.isVisible('.letter__direkt'), `${u} Handy: E-Mail und Telefon im Fuß`); }
     await p.goto(B + '/innolab', { waitUntil: 'networkidle' }); const tabs = p.locator('[data-switch] [role="tab"]'); let gut = 0;
     for (let i = 0; i < 5; i++) { await tabs.nth(i).tap(); if (await p.locator('.panel__wenn:visible').count() === 1 && await p.locator('.panel .zwischenknopf a[href="/kontakt"]:visible').count() === 1) gut++; }
     ok(gut === 5 && await p.locator('.preise td.num:nth-child(3):visible').count() === 5, `/innolab Handy: je Reiter Problem und Terminknopf (${gut} von 5), fünf Festpreise offen`); await c.close(); }
+  // Handy: verdichtete Bausteine zeigen ihre Angaben offen, breit bleibt die ausführliche Form
+  for (const [ho, inno, ki, ff] of [['/', '/innolab', '/ki-readiness', '/fokusfelder'], ['/en', '/en/innolab', '/en/ai-readiness', '/en/focus-areas']]) {
+    const sicht = async (opt) => { const c = await ctxNew(opt); const p = await c.newPage(); const o = {};
+      await p.goto(B + ho); o.ablauf = await p.locator('.gang--4 li p:visible').count(); o.knopf = await p.locator('#formate .zwischenknopf a:visible').count();
+      await p.goto(B + inno); o.tage = await p.$$eval('.preise td[data-tage]', ts => ts.map(t => [t.dataset.tage, (t.textContent.match(/\d+/g) || []).join('+')]).every(([a, b]) => a === b)); o.kette = await p.locator('.kette > span:visible').count(); o.person = await p.locator('.preise .mobil:visible').count();
+      await p.goto(B + ki); o.schritte = await p.locator('.gang--3 li:visible').count(); o.signale = await p.locator('#fieldList li:visible').count();
+      await p.goto(B + ff); o.linie = await p.locator('.linie li:visible').count(); await c.close(); return JSON.stringify(o); };
+    const h = await sicht({ ...devices['iPhone 13'] }), b = await sicht({ viewport: { width: 1440, height: 900 } });
+    ok(h === '{"ablauf":4,"knopf":1,"tage":true,"kette":5,"person":8,"schritte":0,"signale":8,"linie":3}', `${ho} Handy: Ablauf, Tage, Bündel, Signale und Linie vollständig (${h})`);
+    ok(b === '{"ablauf":4,"knopf":0,"tage":true,"kette":5,"person":0,"schritte":3,"signale":8,"linie":3}', `${ho} breit: ausführliche Form unverändert (${b})`); }
   // Schlussband: kein Wort bricht mitten im Wort um (je Wort ein Range; mehr als eine Zeile wäre ein Umbruch im Wort)
   { const bad = [];
     for (const w of [320, 360, 375, 390, 1024]) { const ctx = await ctxNew({ viewport: { width: w, height: 800 } }); const p = await ctx.newPage();

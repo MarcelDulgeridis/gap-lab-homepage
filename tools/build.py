@@ -571,6 +571,9 @@ def llms_full(pages):
         body = fest(r'<div class="zeile__fakt"><p><b>(.*?)</b> <span>(.*?)</span></p><a [^>]*>.*?</a></div>', r"¶<p>\1, \2</p>", body, 'class="zeile__fakt"')
         # Einfache Listen: Einträge mit Semikolon trennen, damit die Grenzen erkennbar bleiben
         body = re.sub(r"<li>([^<]{1,160})</li>\s*(?=<li>[^<]{1,160}</li>)", r"<li>\1;</li>", body)
+        body = re.sub(r'<span class="mobil">.*?</span>', "", body)
+        body = fest(r'<span class="kette">(.*?\.</i>)</span>', lambda m: "<span>" + re.sub(r"<[^>]+>", "", m.group(1)) + "</span>", body, 'class="kette"')
+        body = re.sub(r"<dt><b><i>(\w+)</i> (\d+)</b>([^<]*)</dt>", r"<dt>\1 \2\3</dt>", body)
         body = re.sub(r"<dt>([^<]*)<b>(\d+)</b>([^<]*)</dt>", r"<dt>\1\2\3</dt>", body)  # Belege mit Ziffer
         # Begriff und Erklärung sowie Tagesschritte lesbar trennen ("Tag 1: Challenge, Kreative Zerstörung; Tag 2: …")
         body = re.sub(r"<dt\b[^>]*>(.*?)</dt>\s*<dd\b[^>]*>", r"<dt>\1: </dt><dd>", body, flags=re.S)

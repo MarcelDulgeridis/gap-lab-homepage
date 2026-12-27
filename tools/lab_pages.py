@@ -227,7 +227,7 @@ def check_anzahl():
 
 
 def gesichter():
-    """Die drei Partner als kleine Porträts im Termin-Kästchen: zeigt, mit wem man spricht. Rein dekorativ, die Namen stehen im Fuß."""
+    """Die drei Partner als kleine Porträts im Termin-Kästchen: zeigt, mit wem man spricht. Rein dekorativ, die Namen stehen auf der Seite."""
     return ('<i class="weg__wer" aria-hidden="true">' + "".join(
         f'<img src="{esc(PARTNERS[k]["img_sm"])}" alt="" width="64" height="64" loading="lazy" decoding="async">'
         for k in ("constantin-schubart", "oliver-meschkat", "marcel-dulgeridis")) + "</i>")
@@ -300,6 +300,7 @@ def home():
       <a href="/innolab">Abläufe und Preise</a>
     </div>
     {zeilen()}
+    {ZWISCHENKNOPF}
   </div>
 </section>
 
@@ -324,10 +325,10 @@ def home():
         <p>Weiterbildung wirkt erst, wenn sie im Alltag weiterläuft.</p>
       </div>
       <dl class="usp">
-        <div><dt><b>2</b> Professoren für Betriebswirtschaftslehre</dt><dd>Lehre an der IU Internationalen Hochschule.</dd></div>
-        <div><dt>Trainer seit <b>2010</b></dt><dd>Dr. Oliver Meschkat, promoviert zu Innovation Labs.</dd></div>
+        <div><dt><b>2</b> Professoren für Betriebswirtschaftslehre</dt><dd>An der IU Internationalen Hochschule.</dd></div>
+        <div><dt><b><i>Seit</i> 2010</b> Trainer und Berater</dt><dd>Dr. Oliver Meschkat, promoviert zu Innovation Labs.</dd></div>
         <div><dt><b>12</b> Seminarwochen im Realexperiment</dt><dd>Erprobt im Education Innovation Lab.</dd></div>
-        <div><dt>Im Verbund mit Schubart &amp; Dulgeridis</dt><dd>Diagnostik bei der Muttergesellschaft, Programme bei uns.</dd></div>
+        <div><dt>Im Verbund mit Schubart &amp; Dulgeridis</dt><dd>Diagnostik dort, Programme bei uns.</dd></div>
       </dl>
     </div>
   </div>
@@ -352,7 +353,7 @@ def home():
     <p class="schild"><b>{check_anzahl()}</b><span>Aussagen</span><small>aus Ihrer Sicht und der vermuteten Sicht Ihres Teams</small></p>
   </div>
 </section>
-{schluss("Das Erstgespräch dauert 20&nbsp;bis&nbsp;30 Minuten und kostet nichts.")}
+{schluss("Das Erstgespräch: 20&nbsp;bis&nbsp;30&nbsp;Minuten, kostenlos.")}
 """
     return {
         "path": "/", "short": "Start",
@@ -445,17 +446,28 @@ def format_panel(f):
 </section>"""
 
 
-BUENDEL_KURZ = {"InnoLab Journey": "Innovation Scorecard, InnoLab Design und InnoLab Sprint.",
-                "Change & Learning": "Change Leadership und Learning Design 4.0."}
+BUENDEL_KURZ = {"InnoLab Journey": ["Innovation Scorecard", "InnoLab Design", "InnoLab Sprint"],
+                "Change & Learning": ["Change Leadership", "Learning Design 4.0"]}
+
+
+def kette(namen):
+    """Formate eines Bündels: breit ein Satz („A, B und C.“), am Handy verbundene Stationen (die Bindewörter blendet das Stylesheet aus)."""
+    teile = [f"<span>{esc(n)}</span>" for n in namen]
+    return '<span class="kette">' + "<i>, </i>".join(teile[:-1]) + "<i> und </i>" + teile[-1] + "<i>.</i></span>"
+
+
+def tage_zahl(f):
+    """Tage vor Ort für die Quadrate der Preisliste am Handy: „5“, bei „2 + 1 Tage“ „2+1“."""
+    return "+".join(re.findall(r"\d+", f["dur"]))
 
 
 def preise():
     rows = "".join(
-        f'<tr><th scope="row"><a href="#{f["id"]}">{esc(f["name"])}</a></th><td data-label="Vor Ort">{esc(f["dur"].replace(" vor Ort", ""))}</td>'
-        f'<td class="num" data-label="Festpreis"><b>{eur(f["price"])}</b></td><td class="num" data-label="Pro Person*">{esc(f["pp"]) if f["pp"] else "Projektpreis"}</td></tr>'
+        f'<tr><th scope="row"><a href="#{f["id"]}">{esc(f["name"])}</a></th><td data-tage="{tage_zahl(f)}">{esc(f["dur"].replace(" vor Ort", ""))}<span class="mobil"> vor Ort</span></td>'
+        f'<td class="num"><b>{eur(f["price"])}</b></td><td class="num">{esc(f["pp"]) + '<span class="mobil"> pro Person*</span>' if f["pp"] else "Projektpreis"}</td></tr>'
         for f in FORMATS)
     bund = "".join(
-        f"<li><b>{esc(n)}</b><span>{esc(BUENDEL_KURZ[n])}</span><strong>{eur(pr)} <small>statt {eur(was)}</small></strong></li>"
+        f"<li><b>{esc(n)}</b>{kette(BUENDEL_KURZ[n])}<strong>{eur(pr)} <small>statt {eur(was)}</small></strong></li>"
         for n, _t, pr, was in BUNDLES)
     return f"""
 <section class="sec sec--naht" id="preise" aria-labelledby="preise-title">
@@ -479,10 +491,10 @@ def preise():
 
 
 PROGRAMM = [
-    ("Konzeption", "Was soll die Maßnahme erreichen, und für wen?"),
-    ("Entwicklung", "Wie wird das Konzept für Teilnehmende praktisch?"),
-    ("Durchführung", "In welchem Format wirkt die Maßnahme am besten?"),
-    ("Vermarktung", "Wie werden Nutzen und Zielgruppe klar?"),
+    ("Konzeption", "Was soll erreicht werden, und für wen?"),
+    ("Entwicklung", "Wie wird das Konzept praktisch?"),
+    ("Durchführung", "Welches Format wirkt am besten?"),
+    ("Vermarktung", "Wie wird der Nutzen klar?"),
 ]
 
 FAQ_FORMATE = [
@@ -608,9 +620,9 @@ def fokusfelder():
 
 <section class="board board--quiet" aria-labelledby="netz2-title">
   <div class="container">
-    {naht(4)}
     <h2 class="visually-hidden" id="netz2-title">Die Fokusfelder im Zusammenspiel.</h2>
-    <p class="statement statement--ink">Wirkung entsteht, wo Strategie, Führung und Zahlen auf derselben Linie liegen.</p>
+    <ul class="linie"><li>Strategie</li><li>Führung</li><li>Zahlen</li></ul>
+    <p class="statement statement--ink">Wirkung entsteht, wo alle drei auf einer Linie liegen.</p>
   </div>
 </section>
 """
@@ -635,8 +647,8 @@ def ueber_uns():
         rows.append(f"""<li id="{pk}">
   <img src="{esc(p["img"])}" alt="{esc(p["name"])}" width="448" height="448" loading="lazy" decoding="async">
   <div class="team__name"><h3>{esc(p["name"])}</h3><p>{esc(p["job_title"])}</p>{termin(pk, "btn btn--go")}</div>
-  <div class="team__text{" is-offen" if not rows else ""}" data-klapp><p class="team__klapp"><span id="werdegang-{pk}">Werdegang und Schwerpunkte</span>{auf("text-" + pk, "werdegang-" + pk, not rows)}</p><p class="team__bio" id="text-{pk}">{esc(p["long_bio"])}</p>
-    <p class="team__links">{f'<a href="{esc(p["sd_url"])}">Profil bei S&amp;D</a>' if p.get("sd_url") else ""}<a href="{esc(p["linkedin"])}">LinkedIn</a></p></div>
+  <div class="team__text" data-klapp><p class="team__klapp"><span id="werdegang-{pk}">Werdegang und Schwerpunkte</span>{auf(f"text-{pk} links-{pk}", "werdegang-" + pk)}</p><p class="team__bio" id="text-{pk}">{esc(p["long_bio"])}</p>
+    <p class="team__links" id="links-{pk}">{f'<a href="{esc(p["sd_url"])}">Profil bei S&amp;D</a>' if p.get("sd_url") else ""}<a href="{esc(p["linkedin"])}">LinkedIn</a></p></div>
 </li>""")
     body = (
         hero("Drei Partner aus Hochschule und Praxis.", "Die The Gap Lab GmbH mit Sitz in Altdorf bei Nürnberg ist eine Tochter der Schubart &amp; Dulgeridis GmbH.",

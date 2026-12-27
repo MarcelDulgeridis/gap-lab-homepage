@@ -103,17 +103,19 @@ Abschnitt, Titel und Vorspann enden bei dem Wert, den sie bei 1440 px Fensterbre
 - Inhalte sind ohne JavaScript vollständig erreichbar. Die Klasse `js` am `html`-Element setzt `assets/lab.js` vor dem ersten Bild.
 - Tippflächen mindestens 44 px. Fokusrahmen 2 px, auf Nacht in `--color-focus-night`.
 - [Evolution] Team-Block (`.team`) am Handy (bis 40rem): Porträt und Name nebeneinander, der Terminknopf darunter über die ganze Breite; alle drei Knöpfe sind gleich breit.
-- [Evolution] Fuß am Handy (bis 40rem): zwei Spalten, links „Leistungen“ und darunter „Rechtliches“, rechts „Unternehmen“ über beide Zeilen; keine leere Fläche zwischen den Gruppen.
+- Fuß am Handy (bis 40rem): je Gruppe eine Zeile, links die Bezeichnung, rechts die Links nebeneinander (44 px Tippfläche). Die drei Namen unter dem Gruß stehen nur ab 40rem.
 - [Evolution] Einleitungen (`.lead`) brechen ausgeglichen um (`text-wrap: balance`): kein einzelnes Wort in der letzten Zeile. Fließtext bleibt bei `pretty`.
 - Niedrige Fenster (Höhe bis 28rem: Handy im Querformat, 400 % Zoom): der Kopf (`.mast`) scrollt mit, statt feststehend 17 bis 40 % der Höhe zu belegen.
 - Sehr große Browser-Schrift am Handy (Breite bis 19.5rem): Telefonnummern dürfen umbrechen; im Partner-Kästchen (`.feld__mensch`) steht das Porträt über dem Namen.
 - Themen am Handy (bis 40rem, mit Skript): Die drei Kästchen klappen auf und zu, das erste ist offen. Der Knopf (`.feld__auf`) liegt über der Kopfzeile, heißt wie das Fokusfeld und zeigt Plus oder Minus wie die Formate-Tafel. Ohne Skript und ab 40rem steht alles offen, der Wortlaut bleibt vollständig im HTML. Unter 360 px ist der Name eine Stufe kleiner, bei sehr großer Schrift steht das Zeichen über dem Namen.
-- Ablauf am Handy (bis 40rem): schmale Zeilen statt hoher Kästchen. Die Ziffer steht links neben Titel und Satz, die Lücken-Linie bleibt als Kopf jeder Zeile.
-- Schlussband am Handy (360 px bis 40rem): E-Mail und Telefon als flache Zeilen, Beschriftung über dem Wert, der Pfeil rechts mittig. Darunter steht der Wert in voller Breite, sonst bräche die Adresse um. Bei sehr großer Schrift stehen die drei Porträts über der Beschriftung.
-- Abschnittskopf am Handy (bis 40rem): 40 px Abstand zum Inhalt statt 64.
-- Klappknopf (`.auf`, Bausteine mit `data-klapp`): ein Muster für Band, Themen, Werdegang und KI-Auswertung. Nur bis 40rem und mit Skript; der Zustand steht in `aria-expanded` und `is-offen`. Offen beginnen Partner, das erste Fokusfeld und der erste Werdegang. Preise, Kontaktwege, Namen und Terminknöpfe klappen nie ein.
+- Ablauf am Handy (bis 40rem, `.gang--4`): eine senkrechte Linie, je Schritt ein Quadrat mit Titel und Satz, alles offen. Die drei Schritte des KI-Checks (`.gang--3`) stehen nur ab 40rem; am Handy sagen es Vorspann und Signale.
+- Schlussband am Handy (360 px bis 40rem): E-Mail und Telefon als schmale Zeilen, Beschriftung links, Angabe ausgeschrieben rechts, ohne Pfeil. Darunter steht die Angabe unter der Beschriftung. Bei sehr großer Schrift stehen die drei Porträts über der Beschriftung.
+- Abstände am Handy (bis 40rem): jeder Abschnitt hat oben und unten 40 px, unter Linie und Überschrift stehen 24 px. Keine Sonderwerte je Abschnitt.
+- Klappknopf (`.auf`, Bausteine mit `data-klapp`): ein Muster für Band, Themen, Werdegang und KI-Auswertung. Nur bis 40rem und mit Skript; der Zustand steht in `aria-expanded` und `is-offen`. Offen beginnen Partner und das erste Fokusfeld; alle Werdegänge beginnen zu, die Profil-Links liegen darin. Preise, Kontaktwege, Namen und Terminknöpfe klappen nie ein.
 - Belege am Handy: die Zahl groß links (`.usp dt b`), ohne Zahl das violette Quadrat. Ab 40rem steht die Zahl im Satz.
-- Preise am Handy: Name und Festpreis in der ersten Zeile, Tage und Preis pro Person in der zweiten; unter 360 px steht der Preis pro Person in einer dritten.
+- Preise am Handy: Name und Festpreis in der ersten Zeile, Tage und Preis pro Person in der zweiten; unter 360 px steht der Preis pro Person in einer dritten. Tage als Quadrate (`data-tage`), der Transfertag bei 2 + 1 im Umriss. Bündel als verbundene Stationen (`.kette`), ab 40rem als Satz.
+- Verbund am Handy ab 360 px (`.verbund`): Mutter und Tochter als zwei Felder, verbunden durch Linie und Quadrat.
+- Leitsatz der Fokusfelder (`.linie`, alle Breiten): Strategie, Führung und Zahlen als drei Quadrate auf einer Linie, darunter der Satz.
 - Personen am Handy ab 360 px (Kontakt, Fokusfelder): Porträt links, Name und Terminknopf rechts daneben.
 - Nur am Handy sichtbar (`.nur-handy`): das Problem über dem Formatnamen und die Zwischenknöpfe. Nur dort ausgeblendet (`.nicht-handy`): die Übersicht auf /innolab, deren Angaben in Reitern und Preisen stehen.
 - Fuß am Handy: auf den sechs Hauptseiten ohne E-Mail und Telefon, weil beides direkt darüber steht (`KONTAKT_DARUEBER` in build.py). Läuft der KI-Check, erscheinen sie wieder.
