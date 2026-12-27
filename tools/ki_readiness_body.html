@@ -5,7 +5,7 @@
     <div class="hero__side">
       <p class="vs-banner team-banner" id="teamBanner" hidden>Ihr Team erstellt ein gemeinsames, anonymes KI-Teambild. Machen Sie den Check und tragen Sie Ihre Sicht bei.</p>
       <p class="vs-banner" id="vsBanner" hidden>Eine Kollegin oder ein Kollege hat den Check gemacht und möchte sich mit Ihnen vergleichen.</p>
-      <p class="lead">Viele KI-Vorhaben scheitern nicht an der Technik, sondern an der Lücke zwischen Beschluss und Alltag. In drei Minuten erhalten Sie eine erste Einschätzung für Ihre Organisation.</p>
+      <p class="lead">Viele KI-Vorhaben scheitern nicht an der Technik, sondern an der Lücke zwischen Beschluss und Alltag.</p>
       <p class="vs-banner nojs-note">Der Check läuft direkt in Ihrem Browser und braucht dafür JavaScript. Bitte aktivieren Sie JavaScript, um zu starten.</p>
       <div class="hero-cta">
         <div class="actions"><button class="btn btn--go" type="button" data-start>Kostenlos KI-Gap messen</button></div>
@@ -34,9 +34,10 @@
   <div class="container">
     <div class="sec__head">
       <h2 id="how-title">Acht Signale. Zwei Perspektiven. Ein klarer erster Schritt.</h2>
-      <p>Klassische KI-Readiness-Checks fragen nur die Führung. Dieser Check fragt zusätzlich: Wie würden Ihre Mitarbeitenden dieselbe Aussage bewerten? Genau dort entsteht der Gap.</p>
+      <p>Klassische KI-Readiness-Checks fragen nur die Führung. Dieser fragt auch, wie Ihre Mitarbeitenden antworten würden. Genau dort entsteht der Gap.</p>
     </div>
-    <ol class="gang gang--3"><li><div class="naht" aria-hidden="true"><span class="naht__l"></span><span class="naht__q"></span><span class="naht__l"></span></div><h3>Acht Aussagen bewerten</h3><p>Von Zielbild und Anwendungsfällen über Daten und Governance bis zur tatsächlichen Nutzung.</p></li><li><div class="naht" aria-hidden="true"><span class="naht__l"></span><span class="naht__q"></span><span class="naht__l"></span></div><h3>Zwei Sichten angeben</h3><p>Ihre eigene Einschätzung und Ihre ehrliche Vermutung, wie Ihr Team es sieht.</p></li><li><div class="naht" aria-hidden="true"><span class="naht__l"></span><span class="naht__q"></span><span class="naht__l"></span></div><h3>KI-Gap erhalten</h3><p>Readiness-Score, KI-Gap und Ihr wichtigstes Handlungsfeld, sofort und ohne Anmeldung.</p></li></ol>
+    <ol class="gang gang--3"><li><div class="naht" aria-hidden="true"><span class="naht__l"></span><span class="naht__q"></span><span class="naht__l"></span></div><h3>Acht Aussagen bewerten</h3><p>Von Zielbild und Anwendungsfällen über Daten und Governance bis zur tatsächlichen Nutzung.</p></li><li><div class="naht" aria-hidden="true"><span class="naht__l"></span><span class="naht__q"></span><span class="naht__l"></span></div><h3>Zwei Sichten angeben</h3><p>Ihre eigene Einschätzung und Ihre ehrliche Vermutung, wie Ihr Team es sieht.</p></li><li><div class="naht" aria-hidden="true"><span class="naht__l"></span><span class="naht__q"></span><span class="naht__l"></span></div><h3>KI-Gap erhalten</h3><p>Readiness-Score, KI-Gap und Ihr wichtigstes Handlungsfeld.</p></li></ol>
+    <p class="nur-handy zwischenknopf"><button class="btn btn--go" type="button" data-start>Check starten</button></p>
     <ul class="ki-fields" id="fieldList" aria-label="Die acht Signale"><li><b>01</b><span>Strategie &amp; Zielbild</span></li><li><b>02</b><span>Anwendungsfälle</span></li><li><b>03</b><span>Daten &amp; Systeme</span></li><li><b>04</b><span>Governance &amp; Recht</span></li><li><b>05</b><span>Kompetenzen</span></li><li><b>06</b><span>Führung &amp; Change</span></li><li><b>07</b><span>Nutzung im Alltag</span></li><li><b>08</b><span>Wirkung &amp; Business Case</span></li></ul>
   </div>
 </section>
@@ -46,7 +47,6 @@
     <div class="naht naht--5" aria-hidden="true"><span class="naht__l"></span><span class="naht__q"></span><span class="naht__l"></span></div>
     <div class="sec__head">
       <h2 id="get-title">Sofort ein Ergebnis. Auf Wunsch die ganze Auswertung.</h2>
-      <p>Ihr Kurzergebnis sehen Sie ohne jede Angabe. Die vollständige Auswertung mit 90-Tage-Plan schalten Sie mit Ihrer E-Mail-Adresse frei.</p>
     </div>
     <div class="ki-get">
       <div class="ki-get__col">
@@ -54,10 +54,10 @@
         <p class="ki-get__note">Sofort und ohne Angaben</p>
         <ul><li>KI-Readiness-Score von 0 bis 100</li><li>Ihr KI-Gap zwischen Führung und Team</li><li>Ihr schwächstes Signal mit erstem Schritt</li><li>Direkter Vergleich mit Kolleginnen und Kollegen</li><li>Anonymes Teambild ab 5 Personen</li></ul>
       </div>
-      <div class="ki-get__col ki-get__col--night">
-        <h3>Die vollständige Auswertung</h3>
+      <div class="ki-get__col ki-get__col--night" data-klapp>
+        <h3><span id="auswertung">Die vollständige Auswertung</span>{{AUF}}</h3>
         <p class="ki-get__note">Mit E-Mail freischalten</p>
-        <ul><li>Profil aller acht Signale in beiden Perspektiven</li><li>Wo der Gap am größten ist und was das bedeutet</li><li>Konkreter 90-Tage-Plan für Ihre drei schwächsten Felder</li><li>Passender nächster Schritt und Auswertung als PDF</li></ul>
+        <ul id="auswertung-liste"><li>Profil aller acht Signale in beiden Perspektiven</li><li>Wo der Gap am größten ist und was das bedeutet</li><li>Konkreter 90-Tage-Plan für Ihre drei schwächsten Felder</li><li>Passender nächster Schritt und Auswertung als PDF</li></ul>
       </div>
     </div>
   </div>

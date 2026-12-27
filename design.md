@@ -111,6 +111,12 @@ Abschnitt, Titel und Vorspann enden bei dem Wert, den sie bei 1440 px Fensterbre
 - Ablauf am Handy (bis 40rem): schmale Zeilen statt hoher Kästchen. Die Ziffer steht links neben Titel und Satz, die Lücken-Linie bleibt als Kopf jeder Zeile.
 - Schlussband am Handy (360 px bis 40rem): E-Mail und Telefon als flache Zeilen, Beschriftung über dem Wert, der Pfeil rechts mittig. Darunter steht der Wert in voller Breite, sonst bräche die Adresse um. Bei sehr großer Schrift stehen die drei Porträts über der Beschriftung.
 - Abschnittskopf am Handy (bis 40rem): 40 px Abstand zum Inhalt statt 64.
+- Klappknopf (`.auf`, Bausteine mit `data-klapp`): ein Muster für Band, Themen, Werdegang und KI-Auswertung. Nur bis 40rem und mit Skript; der Zustand steht in `aria-expanded` und `is-offen`. Offen beginnen Partner, das erste Fokusfeld und der erste Werdegang. Preise, Kontaktwege, Namen und Terminknöpfe klappen nie ein.
+- Belege am Handy: die Zahl groß links (`.usp dt b`), ohne Zahl das violette Quadrat. Ab 40rem steht die Zahl im Satz.
+- Preise am Handy: Name und Festpreis in der ersten Zeile, Tage und Preis pro Person in der zweiten; unter 360 px steht der Preis pro Person in einer dritten.
+- Personen am Handy ab 360 px (Kontakt, Fokusfelder): Porträt links, Name und Terminknopf rechts daneben.
+- Nur am Handy sichtbar (`.nur-handy`): das Problem über dem Formatnamen und die Zwischenknöpfe. Nur dort ausgeblendet (`.nicht-handy`): die Übersicht auf /innolab, deren Angaben in Reitern und Preisen stehen.
+- Fuß am Handy: auf den sechs Hauptseiten ohne E-Mail und Telefon, weil beides direkt darüber steht (`KONTAKT_DARUEBER` in build.py). Läuft der KI-Check, erscheinen sie wieder.
 - Nur belegte Angaben. Preise nur auf `/innolab`.
 - Quellen sind `tools/` und `assets/`. Die erzeugten HTML-Dateien und `lab.build.css` werden nie von Hand geändert.
 

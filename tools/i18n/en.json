@@ -2151,5 +2151,14 @@
  "<g0> <x0/> <g1><g2>Dr. Oliver Meschkat</g2><g3>Ihr Ansprechpartner</g3></g1> </g0> <g4>Termin per E-Mail anfragen<g5>: Dr. Oliver Meschkat</g5></g4>": "<g0> <x0/> <g1><g2>Dr. Oliver Meschkat</g2><g3>Your contact</g3></g1> </g0> <g4>Request a time by email<g5>: Dr. Oliver Meschkat</g5></g4>",
  "<g0> <x0/> <g1><g2>Prof. Dr. Constantin Schubart</g2><g3>Ihr Ansprechpartner</g3></g1> </g0> <g4>Termin wählen<g5>: Prof. Dr. Constantin Schubart</g5></g4>": "<g0> <x0/> <g1><g2>Prof. Dr. Constantin Schubart</g2><g3>Your contact</g3></g1> </g0> <g4>Choose a time<g5>: Prof. Dr. Constantin Schubart</g5></g4>",
  "<g0> <x0/> <g1><g2>Prof. Dr. Marcel Dulgeridis</g2><g3>Ihr Ansprechpartner</g3></g1> </g0> <g4>Termin wählen<g5>: Prof. Dr. Marcel Dulgeridis</g5></g4>": "<g0> <x0/> <g1><g2>Prof. Dr. Marcel Dulgeridis</g2><g3>Your contact</g3></g1> </g0> <g4>Choose a time<g5>: Prof. Dr. Marcel Dulgeridis</g5></g4>",
- "<g0>Drei Minuten</g0><g1>Check starten</g1><x0/>": "<g0>Three minutes</g0><g1>Start the check</g1><x0/>"
+ "<g0>Drei Minuten</g0><g1>Check starten</g1><x0/>": "<g0>Three minutes</g0><g1>Start the check</g1><x0/>",
+ "Werdegang und Schwerpunkte": "Background and areas of expertise",
+ "<g0>2</g0> Professoren für Betriebswirtschaftslehre": "<g0>2</g0> professors of business administration",
+ "Trainer seit <g0>2010</g0>": "Trainer since <g0>2010</g0>",
+ "Dr. Oliver Meschkat, promoviert zu Innovation Labs.": "Dr. Oliver Meschkat, doctorate on innovation labs.",
+ "<g0>12</g0> Seminarwochen im Realexperiment": "<g0>12</g0> seminar weeks in a real-world experiment",
+ "Erprobt im Education Innovation Lab.": "Tested in the Education Innovation Lab.",
+ "Viele KI-Vorhaben scheitern nicht an der Technik, sondern an der Lücke zwischen Beschluss und Alltag.": "Many AI initiatives fail not because of the technology, but because of the gap between decision and daily work.",
+ "Klassische KI-Readiness-Checks fragen nur die Führung. Dieser fragt auch, wie Ihre Mitarbeitenden antworten würden. Genau dort entsteht der Gap.": "Conventional AI readiness checks only ask leadership. This one also asks how your employees would answer. That is exactly where the gap arises.",
+ "Readiness-Score, KI-Gap und Ihr wichtigstes Handlungsfeld.": "Readiness score, AI gap and your most important area for action."
 }

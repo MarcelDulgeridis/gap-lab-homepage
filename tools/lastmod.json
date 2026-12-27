@@ -1,7 +1,7 @@
 {
  "/": {
   "date": "2026-12-27",
-  "hash": "1cb4a2f8ac59"
+  "hash": "40baec734ff2"
  },
  "/404": {
   "date": "2026-12-26",
@@ -41,11 +41,11 @@
  },
  "/innolab": {
   "date": "2026-12-27",
-  "hash": "194b6e406b36"
+  "hash": "2ce64fc0fbc8"
  },
  "/ki-readiness": {
   "date": "2026-12-27",
-  "hash": "e1fbc97aa049"
+  "hash": "14922ce2990a"
  },
  "/kontakt": {
   "date": "2026-12-27",
@@ -57,6 +57,6 @@
  },
  "/ueber-uns": {
   "date": "2026-12-27",
-  "hash": "93428cdc835e"
+  "hash": "b362909f239e"
  }
 }

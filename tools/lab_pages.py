@@ -157,6 +157,14 @@ def pfeil():
             '<path d="M2 8h11M8.5 3.5 13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>')
 
 
+def auf(ziele, name, offen=False, cls=""):
+    """Knopf zum Auf- und Zuklappen am Handy (bis 40rem, mit Skript). Er liegt unsichtbar über seiner Kopfzeile, heißt wie
+    diese (name = id der Beschriftung) und steuert die Bereiche in ziele. Der umgebende Baustein trägt data-klapp und,
+    wenn er offen ist, is-offen. Ohne Skript und auf breiten Schirmen ist der Knopf weg und alles steht offen."""
+    return (f'<button class="auf{" " + cls if cls else ""}" type="button" aria-expanded="{"true" if offen else "false"}" '
+            f'aria-controls="{ziele}" aria-labelledby="{name}"></button>')
+
+
 def felder(liste=True):
     """Themen und Menschen. Startseite (liste=True): je Fokusfeld zwei Kästchen nebeneinander, links der Name
     mit den vier Themen, rechts der Partner mit Porträt und dem Knopf zum Erstgespräch. Am Handy (bis 40rem, mit Skript)
@@ -169,11 +177,10 @@ def felder(liste=True):
         if liste:
             themen = f'<ul class="feld__themen" id="themen-{anchor}">' + "".join(f"<li>{esc(t)}</li>" for t in THEMEN[anchor]) + "</ul>"
             offen = not rows
-            auf = (f'<button class="feld__auf" type="button" aria-expanded="{"true" if offen else "false"}" '
-                   f'aria-controls="themen-{anchor} mensch-{anchor}" aria-labelledby="thema-{anchor}"></button>')
+            knopf = auf(f"themen-{anchor} mensch-{anchor}", f"thema-{anchor}", offen, "feld__auf")
             rows.append(
-                f'<li class="feld{" is-offen" if offen else ""}">'
-                f'<div class="feld__kern"><h3><a id="thema-{anchor}" href="/fokusfelder#{anchor}">{name}</a>{auf}</h3>{themen}</div>'
+                f'<li class="feld{" is-offen" if offen else ""}" data-klapp>'
+                f'<div class="feld__kern"><h3><a id="thema-{anchor}" href="/fokusfelder#{anchor}">{name}</a>{knopf}</h3>{themen}</div>'
                 f'<div class="feld__mensch" id="mensch-{anchor}">'
                 f'<img src="{esc(p["img"])}" alt="" width="224" height="224" loading="lazy" decoding="async">'
                 f'<a class="feld__name" href="/ueber-uns#{pk}">{esc(p["name"])}</a>'
@@ -241,7 +248,8 @@ def wege(haupt):
 def branchen_partner():
     """Dunkle Sektion unter dem Hero, drei gleich dunkle Kästchen: Branchen und Partnerorganisationen als Zeilen mit
     Quadrat, rechts der Digitalisierungspartner: oben Titel und Claim, unten das verlinkte Logo auf kleiner heller
-    Fläche (das Logo ist dunkel) und ein Satz, wo Replain andockt."""
+    Fläche (das Logo ist dunkel) und ein Satz, wo Replain andockt. Am Handy klappen die drei Kästchen auf und zu,
+    offen sind zuerst die Partner."""
     links = "".join(f"<li>{esc(b)}</li>" for b in BRANCHEN)
     if PARTNER_ORGS:
         mitte = "".join(f'<li><a href="{esc(u)}">{esc(n)}</a></li>' if u else f"<li>{esc(n)}</li>" for n, u in PARTNER_ORGS)
@@ -251,11 +259,11 @@ def branchen_partner():
     return f"""
 <section class="duo" aria-label="Branchen, Partner und Digitalisierungspartner">
   <div class="container duo__grid">
-    <div class="duo__col"><h2>Branchen.</h2><ul class="duo__list">{links}</ul></div>
-    <div class="duo__col duo__col--zwei"><h2>Partner.</h2><ul class="duo__list">{mitte}</ul></div>
-    <div class="duo__col duo__impl">
-      <div class="duo__lead"><h2>{esc(ip["label"])}</h2><p class="duo__claim">{esc(ip["claim"])}</p></div>
-      <div class="duo__dock">
+    <div class="duo__col" data-klapp><h2><span id="band-1">Branchen.</span>{auf("band-1-liste", "band-1")}</h2><ul class="duo__list" id="band-1-liste">{links}</ul></div>
+    <div class="duo__col duo__col--zwei is-offen" data-klapp><h2><span id="band-2">Partner.</span>{auf("band-2-liste", "band-2", True)}</h2><ul class="duo__list" id="band-2-liste">{mitte}</ul></div>
+    <div class="duo__col duo__impl" data-klapp>
+      <div class="duo__lead"><h2><span id="band-3">{esc(ip["label"])}</span>{auf("band-3-claim band-3-dock", "band-3")}</h2><p class="duo__claim" id="band-3-claim">{esc(ip["claim"])}</p></div>
+      <div class="duo__dock" id="band-3-dock">
         <a class="duo__marke" href="{ip["url"]}" aria-label="{esc(ip["name"])}, Website öffnen"><img class="duo__logo" src="{ip["logo"]}" alt="{esc(ip["name"])}" width="512" height="97" decoding="async"></a>
         <p>{esc(ip["satz"])}</p>
       </div>
@@ -316,9 +324,9 @@ def home():
         <p>Weiterbildung wirkt erst, wenn sie im Alltag weiterläuft.</p>
       </div>
       <dl class="usp">
-        <div><dt>Zwei Professoren für Betriebswirtschaftslehre</dt><dd>Lehre an der IU Internationalen Hochschule.</dd></div>
-        <div><dt>Promoviert zu Innovation Labs</dt><dd>Dr. Oliver Meschkat, Trainer seit 2010.</dd></div>
-        <div><dt>Im Realexperiment erprobt</dt><dd>12 Seminarwochen im Education Innovation Lab.</dd></div>
+        <div><dt><b>2</b> Professoren für Betriebswirtschaftslehre</dt><dd>Lehre an der IU Internationalen Hochschule.</dd></div>
+        <div><dt>Trainer seit <b>2010</b></dt><dd>Dr. Oliver Meschkat, promoviert zu Innovation Labs.</dd></div>
+        <div><dt><b>12</b> Seminarwochen im Realexperiment</dt><dd>Erprobt im Education Innovation Lab.</dd></div>
         <div><dt>Im Verbund mit Schubart &amp; Dulgeridis</dt><dd>Diagnostik bei der Muttergesellschaft, Programme bei uns.</dd></div>
       </dl>
     </div>
@@ -410,6 +418,9 @@ def switch(label, tabs, panels):
 
 # ------------------------------------------------------------------ Formate (/innolab)
 WER = {fid: wer for fid, _w, _z, wer in TAFEL}
+WENN = {fid: wenn for fid, wenn, _z, _wer in TAFEL}
+# Nur am Handy: Zwischen Einstieg und Schlussband liegen dort mehrere Bildschirme ohne Weg zum Erstgespräch
+ZWISCHENKNOPF = '<p class="nur-handy zwischenknopf"><a class="btn btn--go" href="/kontakt">Erstgespräch buchen</a></p>'
 
 
 def format_panel(f):
@@ -418,7 +429,7 @@ def format_panel(f):
     ein, ein_d, _ = f["einstieg"]
     gruppe = WER[f["id"]] + ("" if WER[f["id"]] == "Projektteam" else " Teilnehmende")
     return f"""<section class="panel panel--drei" role="tabpanel" id="{f["id"]}" aria-labelledby="tab-{f["id"]}">
-  <div class="panel__head"><h3>{esc(f["name"])}</h3><p>{esc(f["kind"])}</p></div>
+  <div class="panel__head"><p class="nur-handy panel__wenn">{esc(WENN[f["id"]])}</p><h3>{esc(f["name"])}</h3><p>{esc(f["kind"])}</p></div>
   <div class="panel__grid">
     <ol class="route" aria-label="Ablauf">{route}</ol>
     {objekt(f["id"])}
@@ -430,6 +441,7 @@ def format_panel(f):
       <div><dt>Einstieg</dt><dd>{esc(ein)}, {esc(ein_d)}</dd></div>
     </dl>
   </div>
+  {ZWISCHENKNOPF}
 </section>"""
 
 
@@ -460,6 +472,7 @@ def preise():
     </table></div>
     <p class="note">2.500&nbsp;€ je Tag plus einmalig 800&nbsp;€ Pauschale je Format, zuzüglich Fahrtkosten und Hotel.<br>* Bei 12 Teilnehmenden.</p>
     <ul class="buendel" aria-label="Bündel">{bund}</ul>
+    {ZWISCHENKNOPF}
   </div>
 </section>
 """
@@ -490,7 +503,7 @@ def formate():
         hero("Fünf Workshop-Formate, bei Ihnen vor Ort.", "Festpreise, klare Abläufe und ein Ergebnis, mit dem Ihr Team weiterarbeitet.",
              '<a class="btn btn--go" href="/kontakt">Erstgespräch buchen</a><a class="btn" href="#preise">Festpreise</a>')
         + f"""
-<section class="board board--offen" aria-labelledby="formate-title">
+<section class="board board--offen nicht-handy" aria-labelledby="formate-title">
   <div class="container">
     <div class="board__head"><h2 id="formate-title">Die Formate im Überblick.</h2></div>
     {tafel(link_prefix="#")}
@@ -622,7 +635,7 @@ def ueber_uns():
         rows.append(f"""<li id="{pk}">
   <img src="{esc(p["img"])}" alt="{esc(p["name"])}" width="448" height="448" loading="lazy" decoding="async">
   <div class="team__name"><h3>{esc(p["name"])}</h3><p>{esc(p["job_title"])}</p>{termin(pk, "btn btn--go")}</div>
-  <div class="team__text"><p>{esc(p["long_bio"])}</p>
+  <div class="team__text{" is-offen" if not rows else ""}" data-klapp><p class="team__klapp"><span id="werdegang-{pk}">Werdegang und Schwerpunkte</span>{auf("text-" + pk, "werdegang-" + pk, not rows)}</p><p class="team__bio" id="text-{pk}">{esc(p["long_bio"])}</p>
     <p class="team__links">{f'<a href="{esc(p["sd_url"])}">Profil bei S&amp;D</a>' if p.get("sd_url") else ""}<a href="{esc(p["linkedin"])}">LinkedIn</a></p></div>
 </li>""")
     body = (

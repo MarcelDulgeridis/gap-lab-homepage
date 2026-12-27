@@ -229,6 +229,10 @@ def header_html(page, lang="de"):
     )
 
 
+# Auf diesen Seiten stehen E-Mail und Telefon direkt über dem Fuß; dort blendet das Stylesheet sie am Handy im Fuß aus
+KONTAKT_DARUEBER = {"/", "/innolab", "/ki-readiness", "/ueber-uns", "/fokusfelder", "/kontakt"}
+
+
 def footer_html(page=None):
     """Fuß auf Tinte: links die Wortmarke mit Gruß und den beiden direkten Wegen, rechts die Links in drei Gruppen,
     unten Register und Stand."""
@@ -246,7 +250,7 @@ def footer_html(page=None):
     if page and page.get("path") == "/datenschutz":  # ein Datum je Seite: der Stand der Erklärung steht schon im Seitenkopf
         iso = SITE["modified"]
     return (
-        '<footer class="letter"><div class="container">'
+        f'<footer class="letter{" letter--kurz" if page and page.get("path") in KONTAKT_DARUEBER else ""}"><div class="container">'
         '<div class="letter__kopf">'
         '<a class="letter__wm" href="/" aria-label="THE GAP Lab, zur Startseite" translate="no">THE GAP <b>Lab</b></a>'
         '<p class="letter__sign">Wir freuen uns auf Ihr Vorhaben.'
@@ -546,6 +550,8 @@ def llms_full(pages):
         body = fest(r'<ol class="strecke">(.*?)</ol>', ablauf, body, 'class="strecke"', re.S)
         body = fest(r'<figcaption><b>(.*?)</b><span class="objekt__tag">(.*?)</span></figcaption>', r"<p>\2 \1:</p>", body, 'class="objekt__tag"')
         body = fest(r'<div class="objekt__canvas".*?</div>', "", body, 'class="objekt__canvas"', re.S)
+        # Nur am Handy sichtbar: Zwischenknöpfe, Klappzeile und das Problem je Format (steht schon in der Tafel)
+        body = re.sub(r'<p class="(?:nur-handy[^"]*|team__klapp)">.*?</p>', "", body, flags=re.S)
         # Themenfelder: der Partner als benannte Angabe
         body = fest(r'<a class="feld__wer"[^>]*><img[^>]*><span>(.*?)</span></a>', r"¶<p>Ansprechpartner: \1</p>", body, 'class="feld__wer"')
         body = fest(r'<a class="feld__name"[^>]*>(.*?)</a>', r"¶<p>Ansprechpartner: \1</p>", body, 'class="feld__name"')
@@ -565,6 +571,7 @@ def llms_full(pages):
         body = fest(r'<div class="zeile__fakt"><p><b>(.*?)</b> <span>(.*?)</span></p><a [^>]*>.*?</a></div>', r"¶<p>\1, \2</p>", body, 'class="zeile__fakt"')
         # Einfache Listen: Einträge mit Semikolon trennen, damit die Grenzen erkennbar bleiben
         body = re.sub(r"<li>([^<]{1,160})</li>\s*(?=<li>[^<]{1,160}</li>)", r"<li>\1;</li>", body)
+        body = re.sub(r"<dt>([^<]*)<b>(\d+)</b>([^<]*)</dt>", r"<dt>\1\2\3</dt>", body)  # Belege mit Ziffer
         # Begriff und Erklärung sowie Tagesschritte lesbar trennen ("Tag 1: Challenge, Kreative Zerstörung; Tag 2: …")
         body = re.sub(r"<dt\b[^>]*>(.*?)</dt>\s*<dd\b[^>]*>", r"<dt>\1: </dt><dd>", body, flags=re.S)
         body = re.sub(r"<li><small>([^<]+)</small><b>([^<]+)</b></li>\s*(?=<li>)", r"<li>\1, \2;</li>", body)

@@ -65,7 +65,7 @@ const res = []; const ok = (c, m) => res.push((c ? 'OK     ' : 'FEHLER ') + m);
     for (const id of ['strategie-vertrieb-innovation', 'leadership-organisation', 'finance-transformation']) { for (const base of ['/fokusfelder', '/en/focus-areas']) { await p.goto(B + base + '#' + id, { waitUntil: 'networkidle' }); if (!(await p.isVisible('#' + id))) bad.push(base + id); } }
     await p.goto(B + '/', { waitUntil: 'networkidle' }); await Promise.all([p.waitForURL(B + '/innolab#change-leadership'), (async () => { await p.locator('.zeile', { has: p.locator('a[href="/innolab#change-leadership"]') }).locator('summary').tap(); await p.waitForTimeout(300); await p.tap('.zeile a[href="/innolab#change-leadership"]'); })()]); await p.waitForTimeout(200); if (!(await p.isVisible('#change-leadership'))) bad.push('Start->Change');
     await p.goto(B + '/', { waitUntil: 'networkidle' }); await Promise.all([p.waitForURL(B + '/fokusfelder#finance-transformation'), (async () => { await p.focus('.feld h3 a[href="/fokusfelder#finance-transformation"]'); await p.keyboard.press('Enter'); })()]); await p.waitForTimeout(200); if (!(await p.isVisible('#finance-transformation'))) bad.push('Start->Finance');
-    await p.goto(B + '/innolab', { waitUntil: 'networkidle' }); await p.tap('.tafel a[href="#scorecard"]'); await p.waitForTimeout(200); if (!(await p.isVisible('#scorecard'))) bad.push('Tafel->Scorecard');
+    { const cx = await ctxNew({ viewport: { width: 1280, height: 800 } }); const q = await cx.newPage(); await q.goto(B + '/innolab', { waitUntil: 'networkidle' }); await q.click('.tafel a[href="#scorecard"]'); await q.waitForTimeout(200); if (!(await q.isVisible('#scorecard'))) bad.push('Tafel->Scorecard'); await cx.close(); }
     ok(!bad.length, `Sprungadressen: 5 Formate, 3 Fokusfelder DE+EN, Links von Startseite und Tafel ${bad.join(',')}`);
     for (const u of ['/innolab', '/kontakt', '/ki-readiness', '/en/innolab', '/en/contact', '/en/ai-readiness']) { await p.goto(B + u, { waitUntil: 'networkidle' }); const n = await p.$$eval('#fragen details', d => d.length); await p.tap('#fragen summary'); ok(n > 0 && await p.evaluate(() => document.querySelector('#fragen details').open), `${u}: ${n} Fragen, aufklappbar`); }
     await ctx.close(); }
@@ -210,6 +210,28 @@ const res = []; const ok = (c, m) => res.push((c ? 'OK     ' : 'FEHLER ') + m);
       const ctx3 = await ctxNew({ ...devices['iPhone 13'], javaScriptEnabled: false }); const r = await ctx3.newPage(); await r.goto(B + u); const o = await lage(r); await ctx3.close();
       ok(w.knopf === 0 && w.themen === 12 && w.termin === 3 && o.knopf === 0 && o.themen === 12 && o.termin === 3, `${u}: breit und ohne Skript alle zwölf Themen und drei Terminbuttons offen, kein Knopf (breit ${w.themen}/${w.termin}, ohne Skript ${o.themen}/${o.termin})`); }
   }
+  // Handy: Band, Werdegang und KI-Auswertung klappen auf; breit und ohne Skript steht alles offen und kein Knopf ist zu sehen
+  { const FAELLE = [['/', '.duo .auf', '.duo__list, .duo__claim, .duo__dock', 'false,true,false'], ['/ueber-uns', '.team .auf', '.team__bio', 'true,false,false'], ['/ki-readiness', '.ki-get .auf', '#auswertung-liste', 'false']];
+    const EN = { '/': '/en', '/ueber-uns': '/en/about-us', '/ki-readiness': '/en/ai-readiness' };
+    for (const [de, knopf, inhalt, start] of FAELLE) for (const u of [de, EN[de]]) {
+      const lage = q => q.evaluate(([k, i]) => { const s = e => e.checkVisibility(); const ks = [...document.querySelectorAll(k)]; const is = [...document.querySelectorAll(i)];
+        return { knoepfe: ks.filter(s).length, auf: ks.map(b => b.getAttribute('aria-expanded')).join(), zu: is.filter(e => !s(e)).length,
+          stimmt: ks.every(b => b.getAttribute('aria-controls').split(' ').every(id => s(document.getElementById(id)) === (b.getAttribute('aria-expanded') === 'true'))),
+          namen: ks.every(b => document.getElementById(b.getAttribute('aria-labelledby')).textContent.trim()), hoch: ks.every(b => !s(b) || b.getBoundingClientRect().height >= 44) }; }, [knopf, inhalt]);
+      const c = await ctxNew({ ...devices['iPhone 13'] }); const p = await c.newPage(); await p.goto(B + u, { waitUntil: 'networkidle' }); const a = await lage(p);
+      const letzter = p.locator(knopf).last(); await letzter.tap(); const b2 = await lage(p); await letzter.focus(); await p.keyboard.press('Enter'); const d = await lage(p); await c.close();
+      ok(a.auf === start && a.stimmt && a.namen && a.hoch && b2.stimmt && b2.auf.endsWith('true') && d.stimmt && d.auf.endsWith('false'), `${u} Handy: ${a.knoepfe} Kästchen klappen per Tipp und Tastatur (Start ${a.auf})`);
+      const c2 = await ctxNew({ viewport: { width: 1440, height: 900 } }); const q = await c2.newPage(); await q.goto(B + u, { waitUntil: 'networkidle' }); const w = await lage(q); await c2.close();
+      const c3 = await ctxNew({ ...devices['iPhone 13'], javaScriptEnabled: false }); const r = await c3.newPage(); await r.goto(B + u); const o = await lage(r); await c3.close();
+      ok(w.knoepfe === 0 && w.zu === 0 && o.knoepfe === 0 && o.zu === 0, `${u}: breit und ohne Skript alles offen, kein Klappknopf`); }
+    const c = await ctxNew({ ...devices['iPhone 13'] }); const p = await c.newPage();
+    await p.goto(B + '/ueber-uns#marcel-dulgeridis', { waitUntil: 'networkidle' }); ok(await p.isVisible('#text-marcel-dulgeridis'), '/ueber-uns#marcel-dulgeridis: der Werdegang steht offen');
+    for (const u of ['/', '/innolab', '/kontakt', '/ki-readiness']) { await p.goto(B + u, { waitUntil: 'networkidle' }); ok(!(await p.isVisible('.letter__direkt')) && await p.locator('main a[href^="tel:"]:visible').count() > 0, `${u} Handy: Telefon steht im Inhalt, nicht doppelt im Fuß`); }
+    await p.tap('.zwischenknopf [data-start]'); await p.waitForTimeout(300); ok(await p.evaluate(() => !document.getElementById('viewQuestion').hidden) && await p.isVisible('.letter__direkt'), '/ki-readiness Handy: „Check starten“ nach den Schritten startet den Check, E-Mail und Telefon dann wieder im Fuß');
+    for (const u of ['/impressum', '/datenschutz']) { await p.goto(B + u, { waitUntil: 'networkidle' }); ok(await p.isVisible('.letter__direkt'), `${u} Handy: E-Mail und Telefon im Fuß`); }
+    await p.goto(B + '/innolab', { waitUntil: 'networkidle' }); const tabs = p.locator('[data-switch] [role="tab"]'); let gut = 0;
+    for (let i = 0; i < 5; i++) { await tabs.nth(i).tap(); if (await p.locator('.panel__wenn:visible').count() === 1 && await p.locator('.panel .zwischenknopf a[href="/kontakt"]:visible').count() === 1) gut++; }
+    ok(gut === 5 && await p.locator('.preise td.num:nth-child(3):visible').count() === 5, `/innolab Handy: je Reiter Problem und Terminknopf (${gut} von 5), fünf Festpreise offen`); await c.close(); }
   // Schlussband: kein Wort bricht mitten im Wort um (je Wort ein Range; mehr als eine Zeile wäre ein Umbruch im Wort)
   { const bad = [];
     for (const w of [320, 360, 375, 390, 1024]) { const ctx = await ctxNew({ viewport: { width: w, height: 800 } }); const p = await ctx.newPage();

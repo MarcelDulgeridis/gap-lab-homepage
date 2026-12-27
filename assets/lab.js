@@ -31,14 +31,17 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
-  // Themen (Startseite, Handy): Kästchen auf- und zuklappen. Ob der Knopf sichtbar ist, regelt das Stylesheet (bis 40rem)
-  document.querySelectorAll(".feld__auf").forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      var open = btn.getAttribute("aria-expanded") !== "true";
-      btn.setAttribute("aria-expanded", open ? "true" : "false");
-      btn.closest(".feld").classList.toggle("is-offen", open);
-    });
+  // Aufklappen am Handy (Band, Themen, Werdegang, KI-Auswertung). Ob der Knopf sichtbar ist, regelt das Stylesheet (bis 40rem)
+  var klappe = function (btn, open) {
+    btn.setAttribute("aria-expanded", open ? "true" : "false");
+    btn.closest("[data-klapp]").classList.toggle("is-offen", open);
+  };
+  document.querySelectorAll(".auf").forEach(function (btn) {
+    btn.addEventListener("click", function () { klappe(btn, btn.getAttribute("aria-expanded") !== "true"); });
   });
+  // Sprungadresse zu einer Person (/ueber-uns#oliver-meschkat): ihr Werdegang steht offen
+  var person = document.getElementById(location.hash.slice(1));
+  if (person && person.matches(".team > li")) klappe(person.querySelector(".auf"), true);
 
   // Formatwahl (Seite Formate): Reiter mit Pfeiltasten, Sprungadresse wählt den Reiter
   document.querySelectorAll("[data-switch]").forEach(function (box) {

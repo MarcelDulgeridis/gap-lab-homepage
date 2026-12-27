@@ -4,7 +4,7 @@ import json
 import os
 
 from helpers import esc
-from lab_pages import wege, pfeil
+from lab_pages import auf, wege, pfeil
 
 HERE = os.path.dirname(__file__)
 
@@ -23,10 +23,10 @@ def ki_readiness():
     faq_html = '<div class="fragen__list">' + "".join(
         f"<details><summary>{esc(q)}</summary><div><p>{esc(a)}</p></div></details>"
         for q, a in json.loads(_read("ki_readiness_faq.json"))
-    ) + ('<p class="ki-more">Mehr von THE GAP Lab: <a href="/innolab">die fünf Formate</a>, '
-         '<a href="/fokusfelder">die Fokusfelder</a> und <a href="/kontakt">das Erstgespräch</a>.</p></div>')
+    ) + "</div>"
     start = '<button class="weg weg--go" type="button" data-start><span>Drei Minuten</span><b>Check starten</b>' + pfeil() + '</button>'
-    body = _read("ki_readiness_body.html").replace("{{FAQ}}", faq_html).replace("{{WEGE}}", wege(start))
+    body = _read("ki_readiness_body.html").replace("{{FAQ}}", faq_html).replace("{{WEGE}}", wege(start)).replace(
+        "{{AUF}}", auf("auswertung-liste", "auswertung"))
     return {
         "path": "/ki-readiness", "short": "KI-Readiness",
         "title": TITLE, "og_title": "Ihre KI-Strategie steht. Steht Ihre Organisation auch?",

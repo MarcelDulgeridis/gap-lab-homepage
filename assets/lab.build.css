@@ -289,17 +289,18 @@ p.feld__themen { max-width: 34ch; color: var(--color-ink-2); font: 400 var(--tex
   .feld__mensch img { width: 8rem; }
 }
 @media (max-width: 30rem) { .felder--themen .feld__themen { grid-template-columns: minmax(0, 1fr); } }
-/* Handy, mit Skript: Die drei Kästchen klappen auf und zu, das erste ist offen (Klasse is-offen im Markup).
-   Der Knopf liegt unsichtbar über der Kopfzeile, rechts das Zeichen wie in der Formate-Tafel (Plus, offen Minus).
-   Ohne Skript und ab 40rem ist der Knopf weg, Themen und Partner stehen offen. */
-.feld__auf { display: none; }
+/* Handy, mit Skript: Kästchen klappen auf und zu (Baustein data-klapp, offen is-offen). Der Knopf liegt unsichtbar über
+   der Kopfzeile, rechts das Zeichen wie in der Formate-Tafel (Plus, offen Minus). --auf-rand ist der Innenabstand des
+   Kästchens, um den die Tippfläche über die Kopfzeile hinausreicht. Ohne Skript und ab 40rem ist der Knopf weg, alles steht offen. */
+.auf { display: none; }
 @media (max-width: 40rem) {
-  .js .felder--themen .feld h3 { position: relative; max-width: none; padding-inline-end: calc(var(--space-xl) + var(--space-md)); }
-  .js .feld__auf { display: block; position: absolute; inset: calc(-1 * var(--space-lg)); z-index: 1; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; color: var(--color-ink); cursor: pointer; }
-  .js .feld__auf::after { content: "+"; position: absolute; inset-block-start: var(--space-lg); inset-inline-end: var(--space-lg); display: inline-flex; align-items: center; justify-content: center; width: var(--space-xl); height: var(--space-xl); box-shadow: inset 0 0 0 var(--rule-ctl) var(--color-ink); font: 300 var(--text-2xl)/1 var(--font-display); transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out); }
-  .js .feld.is-offen .feld__auf::after { content: "\2212"; background: var(--color-ink); box-shadow: none; color: var(--color-paper-2); }
-  .js .feld__auf:active::after { background: var(--color-accent); box-shadow: none; color: var(--color-accent-ink); }
-  .js .feld__auf:focus-visible { outline: 2px solid var(--color-focus); outline-offset: calc(-1 * var(--space-3xs)); }
+  .js [data-klapp] :is(h2, h3, .team__klapp) { position: relative; max-width: none; padding-inline-end: calc(var(--space-xl) + var(--space-md)); }
+  .js .auf { --auf-rand: var(--space-lg); --auf-farbe: var(--color-ink); --auf-grund: var(--color-paper-2); display: block; position: absolute; inset: calc(-1 * var(--auf-rand)); z-index: 1; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; color: var(--auf-farbe); cursor: pointer; }
+  .js .auf::after { content: "+"; position: absolute; inset-block-start: 50%; inset-inline-end: var(--auf-rand); transform: translateY(-50%); display: inline-flex; align-items: center; justify-content: center; width: var(--space-xl); height: var(--space-xl); box-shadow: inset 0 0 0 var(--rule-ctl) currentColor; font: 300 var(--text-2xl)/1 var(--font-display); transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out); }
+  .js .auf[aria-expanded="true"]::after { content: "\2212"; background: var(--auf-farbe); box-shadow: none; color: var(--auf-grund); }
+  .js .auf:active::after { background: var(--color-accent); box-shadow: none; color: var(--color-accent-ink); }
+  .js .auf:focus-visible { outline: 2px solid var(--color-focus); outline-offset: calc(-1 * var(--space-3xs)); }
+  .js .feld__auf::after { inset-block-start: var(--auf-rand); transform: none; }
   .js .felder--themen .feld:not(.is-offen) .feld__themen, .js .felder--themen .feld:not(.is-offen) .feld__mensch { display: none; }
   .js .felder--themen .feld:not(.is-offen) .feld__kern { gap: 0; }
 }
@@ -545,6 +546,7 @@ p.feld__themen { max-width: 34ch; color: var(--color-ink-2); font: 400 var(--tex
 .team__name p { color: var(--color-muted); font-size: var(--text-sm); }
 .team__name .btn { justify-self: start; margin-top: var(--space-md); }
 .team__text { grid-column: 7 / span 5; display: grid; gap: var(--space-md); }
+.team__bio { max-width: 65ch; }
 .team__links { display: flex; flex-wrap: wrap; gap: var(--space-lg); }
 .team__links a { color: var(--color-ink); font-family: var(--font-display); font-weight: 500; }
 .team__links a:hover { color: var(--color-accent); }
@@ -921,10 +923,6 @@ main .kic .field input:focus-visible, main .kic .field select:focus-visible { ou
 .ki-get li { display: flex; gap: var(--space-sm); }
 .ki-get li::before { content: ""; flex: none; width: 6px; height: 6px; margin-top: .6em; background: var(--color-accent); }
 .ki-get__col--night li::before { background: var(--color-accent-night); }
-.fragen .ki-more { margin-top: var(--space-lg); color: var(--color-ink-2); font-size: var(--text-sm); }
-.fragen .ki-more a { color: var(--color-ink); }
-.fragen .ki-more a:hover { color: var(--color-accent); }
-.fragen .ki-more a:focus-visible { outline: 2px solid var(--color-focus); outline-offset: var(--space-3xs); }
 @media (max-width: 60rem) {
   .ki-demo__q, .ki-demo__bars { grid-column: 1 / -1; }
   .ki-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -932,7 +930,9 @@ main .kic .field input:focus-visible, main .kic .field select:focus-visible { ou
 }
 @media (max-width: 40rem) {
   .ki-demo__row { grid-template-columns: 7rem minmax(0, 1fr) 2.5rem; gap: var(--space-sm); }
-  .ki-fields { grid-template-columns: minmax(0, 1fr); }
+  .ki-fields { column-gap: var(--space-md); margin-top: var(--space-xl); }
+  .ki-fields li { gap: var(--space-xs); font-size: var(--text-sm); }
+  .duo h2 > span, .ki-get h3 > span, .team__klapp > span { min-width: 0; }
   .ki-get__col { padding: var(--space-lg); }
 }
 
@@ -983,6 +983,99 @@ main .kic .t-privacy span::before { content: ""; width: 6px; height: 6px; backgr
 /* Kurze Seiten (Fehlerseite): unter dem Fußbereich dieselbe Farbe wie der Fußbereich */
 html { background: var(--color-paper-2); }
 
+/* ---------- Handy: weniger Länge, gleicher Inhalt ---------- */
+.nur-handy, .team__klapp { display: none; }
+@media (max-width: 40rem) {
+  .nicht-handy { display: none; }
+  .nicht-handy + .sec .naht { display: none; } /* die Linie des Einstiegs steht direkt darüber */
+  .nur-handy { display: block; }
+  .zwischenknopf { margin-top: var(--space-lg); }
+  .zwischenknopf .btn { width: 100%; }
+
+  /* Band unter dem Einstieg: drei flache Kästchen, offen sind zuerst die Partner */
+  .js .duo__col { gap: var(--space-md); padding-block: var(--space-md); }
+  .js .duo__lead { gap: var(--space-md); }
+  .js .duo h2 { display: flex; align-items: center; min-height: var(--space-xl); }
+  .js .duo .auf { --auf-rand: var(--space-md); --auf-farbe: var(--color-on-night); --auf-grund: var(--color-night); inset-inline: calc(-1 * var(--space-lg)); }
+  .js .duo .auf::after { inset-inline-end: var(--space-lg); }
+  .js :is(.duo, .ki-get__col--night) .auf:focus-visible { outline-color: var(--color-focus-night); }
+  .js .duo__col:not(.is-offen) :is(.duo__list, .duo__claim, .duo__dock) { display: none; }
+  .duo__list li { padding-block: 5px; }
+
+  /* Belege: die Zahl groß links, die Aussage rechts; ohne Zahl steht das Quadrat */
+  .usp { gap: 0; }
+  .usp > div { position: relative; gap: var(--space-3xs); padding: var(--space-md) 0 var(--space-md) 7rem; border-top: var(--rule-hair) solid var(--color-night-rule); }
+  .usp dt { font-size: var(--text-lg); }
+  .usp dd { font-size: var(--text-sm); line-height: 1.45; }
+  .usp dt b { position: absolute; inset-block-start: 50%; inset-inline-start: 0; transform: translateY(-50%); color: var(--color-accent-night); font: 300 var(--text-3xl)/1 var(--font-display); letter-spacing: -0.03em; }
+  .usp > div:last-child::before { content: ""; position: absolute; inset-block-start: calc(50% - var(--space-sm)); inset-inline-start: 0; width: var(--space-lg); height: var(--space-lg); background: var(--color-accent-fill-night); }
+
+  /* Formate: Problem über dem Namen, Ablauf enger, Angaben mit Beschriftung links */
+  .panel__wenn { color: var(--color-accent); font: 500 var(--text-xl)/1.2 var(--font-display); }
+  .panel__head .panel__wenn { color: var(--color-accent); font-size: var(--text-xl); }
+  .panel--drei .route li { gap: 0; padding-bottom: var(--space-sm); }
+  .stufen li { row-gap: var(--space-2xs); padding-block: var(--space-md); }
+
+  /* Preise: je Format zwei Zeilen, der Festpreis steht am rechten Rand auf Höhe des Namens */
+  .preise tr { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-2xs) var(--space-xs); align-items: baseline; }
+  .preise tbody th { margin: 0; }
+  .preise td { justify-content: flex-start; gap: var(--space-xs); }
+  .preise td::before { white-space: nowrap; }
+  .preise td:nth-child(2) { grid-area: 2 / 1; }
+  .preise td:nth-child(3) { grid-area: 1 / 2; justify-content: flex-end; white-space: nowrap; }
+  .preise td:nth-child(3)::before { content: none; }
+  .preise td:nth-child(4) { grid-area: 2 / 2; justify-content: flex-end; }
+  .buendel { margin-top: var(--space-xl); }
+
+  /* KI-Check: Die vollständige Auswertung klappt auf */
+  .js .ki-get__col--night h3 { display: flex; align-items: center; min-height: var(--space-xl); }
+  .js .ki-get__col--night .auf { --auf-farbe: var(--color-on-night); --auf-grund: var(--color-night); inset-block-end: calc(-1 * var(--space-xl)); }
+  .js .ki-get__col--night .auf::after { inset-block-start: var(--auf-rand); transform: none; }
+  .js .ki-get__col--night:not(.is-offen) ul { display: none; }
+
+  /* Über uns: Der Werdegang klappt auf; Bild, Name, Rolle und Termin bleiben offen */
+  .team li { gap: var(--space-md) var(--gap-columns); padding-block: var(--space-lg); }
+  .team__name p { margin-top: calc(var(--space-xs) - var(--space-md)); }
+  .team__text { gap: var(--space-sm); }
+  .js .team__klapp { display: flex; align-items: center; min-height: var(--space-2xl); font: 500 var(--text-md)/1.3 var(--font-display); }
+  .js .team__klapp .auf { --auf-rand: 0px; --auf-grund: var(--color-paper); }
+  .js .team__text:not(.is-offen) .team__bio { display: none; }
+
+  /* Fuß: E-Mail und Telefon stehen auf den Hauptseiten direkt darüber (Schlussband, Direkt erreichbar).
+     Läuft der KI-Check, ist das Schlussband weg und die Angaben stehen wieder im Fuß. */
+  .letter--kurz .letter__direkt { display: none; }
+  body:has(#landing[hidden]) .letter--kurz .letter__direkt { display: flex; }
+}
+/* Unter 360 px: die acht Signale untereinander, lange Wörter neben dem Klappzeichen mit Trennstrich */
+@media (max-width: 22.49rem) {
+  .ki-fields { grid-template-columns: minmax(0, 1fr); }
+  .preise tr { grid-template-columns: minmax(0, 1fr) auto; }
+  .preise td.num b { font-size: var(--text-xl); }
+  .preise td:nth-child(2) { grid-area: 2 / 1 / 3 / -1; }
+  .preise td:nth-child(4) { grid-area: 3 / 1 / 4 / -1; justify-content: flex-start; }
+  .duo h2 > span { hyphens: auto; overflow-wrap: anywhere; }
+}
+/* Handy ab 312 px (nicht bei sehr großer Schrift): Beschriftung links, Angabe rechts */
+@media (min-width: 19.51rem) and (max-width: 40rem) {
+  .panel--drei .facts > div, .facts--ink > div { grid-template-columns: 5.25rem minmax(0, 1fr); gap: var(--space-md); align-items: baseline; padding-block: var(--space-sm); }
+}
+/* Handy ab 360 px: Porträt links, rechts Name und Terminknopf. Beide liegen in derselben Zelle, der Knopf unten neben dem Bild */
+@media (min-width: 22.5rem) and (max-width: 40rem) {
+  .felder--gross .feld__wer, .felder--gross .feld__go { grid-area: 3 / 1 / 4 / -1; }
+  .person-box { padding: var(--space-md); }
+  .person-box > * { grid-area: 1 / 1; }
+  .felder--gross .feld__wer, .person { grid-template-columns: 6.5rem minmax(0, 1fr); column-gap: var(--space-md); align-items: start; justify-self: stretch; }
+  .felder--gross .feld__wer img, .person img { width: 6.5rem; height: 6.5rem; }
+  .felder--gross .feld__go, .person-box .btn { align-self: end; justify-self: start; min-height: 44px; margin-inline-start: calc(6.5rem + var(--space-md)); padding: var(--space-2xs) var(--space-md); font-size: var(--text-sm); line-height: 1.2; white-space: normal; text-align: center; }
+}
+@media (max-width: 19.5rem) {
+  .usp > div { padding-inline-start: 0; }
+  .usp dt b { position: static; display: block; transform: none; }
+  .usp > div:last-child::before { position: static; }
+  .preise tr { grid-template-columns: minmax(0, 1fr); }
+  .preise td:nth-child(n) { grid-area: auto; justify-content: flex-start; }
+}
+
 /* ---------- Robustheit: große Schrift, Druck, Kontrastmodus ---------- */
 /* Feinschliff: Größenverhältnis, gemeinsame Kanten, Umbrüche */
 @media (max-width: 60rem) { .side > .sec__head p { font-size: var(--text-xl); } }
@@ -1010,6 +1103,8 @@ html { background: var(--color-paper-2); }
   .feld__mensch { min-height: 0; padding-block-start: calc(6rem + var(--space-md)); padding-inline-start: var(--space-md); }
   .feld__mensch img { inset-block: 0 auto; width: 6rem; height: 6rem; }
   .js .felder--themen .feld h3 { padding-inline-end: 0; padding-block-start: calc(var(--space-xl) + var(--space-sm)); }
+  .js [data-klapp] :is(.duo h2, .ki-get h3, .team__klapp) { padding-inline-end: 0; padding-block-start: calc(var(--space-xl) + var(--space-sm)); }
+  .js [data-klapp] :is(.duo h2, .ki-get h3, .team__klapp) .auf::after { inset-block-start: var(--auf-rand); transform: none; }
   .weg--go { grid-template: "wer wer" auto "label label" auto "wert mark" 1fr / minmax(0, 1fr) auto; }
   .weg__wer { justify-self: start; }
   .weg__wer img { width: 2rem; height: 2rem; }
@@ -1046,7 +1141,7 @@ html { background: var(--color-paper-2); }
   .weg { border: 1px solid ButtonText; }
   .gang li, .feld__kern, .feld__mensch, .duo__col, .person-box { border: 1px solid CanvasText; }
   .pfeil { border: 1px solid ButtonText; }
-  .feld__auf::after { border: 1px solid ButtonText; }
+  .auf::after { border: 1px solid ButtonText; }
   .seg button[aria-selected="true"], .lang span { border: 2px solid Highlight; }
   .gapline__bar, .ki-demo__bar { border-top: 2px solid CanvasText; }
   .gapline__sq, .ki-demo__fill { border: 4px solid Highlight; }
