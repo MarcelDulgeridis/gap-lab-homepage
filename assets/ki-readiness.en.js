@@ -52,7 +52,7 @@
     var PEOPLE = ["skills", "leadership", "adoption"];
 
     var OFFERS = {
-      essential: { eyebrow: "Next sensible step", name: "Essential management baseline",
+      essential: { eyebrow: "Next sensible step", name: "Essential Management Baseline",
         reason: "Your foundation is solid. A structured management baseline with a 90-day path makes progress measurable before you scale." },
       professional: { eyebrow: "Multiple perspectives recommended", name: "THE GAP Professional",
         reason: "Your result hinges on how your team really thinks. Professional measures management and employee perspectives separately and anonymously, and reveals the real gap." },
@@ -175,7 +175,7 @@
       if (!(code && joined)) return;
       $("teamLink").value = teamUrl(code);
       $("teamMailBtn").href = "mailto:?subject=" + encodeURIComponent("Our AI team snapshot: 3 minutes, anonymous") +
-        "&body=" + encodeURIComponent(teamInviteText() + "\n\n" + teamUrl(code) + "\n\nEs werden keine Namen oder E-Mail-Adressen gespeichert. Das Teambild zeigt nur zusammengefasste Werte, erst ab 5 Antworten.");
+        "&body=" + encodeURIComponent(teamInviteText() + "\n\n" + teamUrl(code) + "\n\nNo names or email addresses are stored. The team snapshot shows only aggregated values, and only once there are 5 responses.");
       var d = teamData || { count: 1, max: CONFIG.teamMax, ready: false };
       var left = Math.max(0, CONFIG.teamMinGroup - d.count);
       $("teamTitle").textContent = d.ready ? "Your team snapshot" : "" + left + (left === 1 ? " response" : " responses") + " to go until the team snapshot";
@@ -230,7 +230,7 @@
     function inviteText() {
       return VS
         ? "I have taken the AI Readiness Check too. This link shows our comparison:"
-        : "I have just taken the AI Readiness Check by THE GAP (3 minutes). Would you like to take it too? Afterwards we can see where we assess our organisation differently:";
+        : "I have just taken the AI Readiness Check by THE GAP Lab (3 minutes). Would you like to take it too? Afterwards we can see where our views of our organisation differ:";
     }
 
     function result() {
@@ -513,7 +513,7 @@
         console.warn("[THE GAP] Lead insert failed:", err);
         btn.disabled = false;
         btn.textContent = "Try again";
-        leadError("Something went wrong. Please try again or email us directly.");
+        leadError("We could not save your details. Please try again or email us directly.");
       }
       if (!CONFIG.supabaseUrl || !CONFIG.supabaseKey) { done(); return; }
       fetch(CONFIG.supabaseUrl.replace(/\/+$/, "") + "/rest/v1/" + CONFIG.table, {

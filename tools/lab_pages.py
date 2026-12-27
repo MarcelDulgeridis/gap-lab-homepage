@@ -333,7 +333,7 @@ def hero(title, lead, actions, hid="hero-title"):
 """
 
 
-def schluss(text, button="Termin wählen", href="/kontakt"):
+def schluss(text, button="Erstgespräch buchen", href="/kontakt"):
     return f"""
 <section class="sec sec--naht schluss" aria-labelledby="schluss-title">
   <div class="container">
@@ -417,7 +417,7 @@ def preise():
       <thead><tr><th scope="col">Format</th><th scope="col">Vor Ort</th><th scope="col" class="num">Festpreis</th><th scope="col" class="num">Pro Person*</th></tr></thead>
       <tbody>{rows}</tbody>
     </table></div>
-    <p class="note">2.500&nbsp;€ je Tag plus einmalig 800&nbsp;€ Pauschale je Format, zuzüglich Fahrtkosten und Hotel. * Bei 12 Teilnehmenden.</p>
+    <p class="note">2.500&nbsp;€ je Tag plus einmalig 800&nbsp;€ Pauschale je Format, zuzüglich Fahrtkosten und Hotel.<br>* Bei 12 Teilnehmenden.</p>
     <ul class="buendel" aria-label="Bündel">{bund}</ul>
   </div>
 </section>

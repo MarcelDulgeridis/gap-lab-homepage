@@ -198,6 +198,7 @@ h1, h2 { hyphens: manual; }
 .tafel__ziel { font-family: var(--font-display); font-weight: 500; }
 .tafel th:last-child, .tafel td:last-child { padding-right: 0; }
 .tafel tbody tr:first-child .tafel__tage b { color: var(--color-accent-night); }
+@media (min-width: 60.0625rem) { .verbund th:not(:last-child), .verbund td:not(:last-child) { padding-right: var(--space-2xl); } }
 @media (max-width: 60rem) {
   .tafel thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .tafel, .tafel tbody, .tafel tr, .tafel td { display: block; }
@@ -695,6 +696,7 @@ main .kic .field input:focus-visible, main .kic .field select:focus-visible { ou
 .zeile .btn:hover { background: var(--color-on-night); color: var(--color-night); }
 .zeile .btn:active { background: var(--color-on-night-muted); color: var(--color-night); }
 .zeile .btn:focus-visible { outline-color: var(--color-focus-night); }
+@media (max-width: 72rem) { .zeile__ziel { font-size: var(--text-md); } }
 @media (max-width: 60rem) {
   .board--offen .board__head { margin-bottom: var(--space-xl); }
   .zeilen__kopf { display: none; }
@@ -853,6 +855,12 @@ main .kic .t-privacy span::before { content: ""; width: 6px; height: 6px; backgr
 html { background: var(--color-paper-2); }
 
 /* ---------- Robustheit: große Schrift, Druck, Kontrastmodus ---------- */
+/* Sehr schmale Handys (bis 352 px): Hauptüberschrift eine Stufe kleiner und lange Einzelwörter mit Trennstrich,
+   damit kein Wort ohne Trennstrich mitten im Wort umbricht. */
+@media (max-width: 22rem) {
+  .hero h1 { font-size: var(--text-display-s); }
+  .page-hero h1 { hyphens: auto; }
+}
 /* Große Browser-Schrift (ab etwa 125 % auf dem Handy): Knöpfe, Reiter und lange Wörter umbrechen, statt abgeschnitten zu werden.
    19.5rem sind bei Standardschrift 312 px, also schmaler als jedes Handy: Die normale Darstellung bleibt unverändert. */
 @media (max-width: 19.5rem) {

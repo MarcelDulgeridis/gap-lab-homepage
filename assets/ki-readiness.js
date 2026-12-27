@@ -230,7 +230,7 @@
     function inviteText() {
       return VS
         ? "Ich habe den KI-Readiness-Check auch gemacht. Über diesen Link ist unser Vergleich zu sehen:"
-        : "Ich habe gerade den KI-Readiness-Check von THE GAP gemacht (3 Minuten). Lust, ihn auch zu machen? Danach sehen wir, wo wir unsere Organisation unterschiedlich einschätzen:";
+        : "Ich habe gerade den KI-Readiness-Check von THE GAP Lab gemacht (3 Minuten). Lust, ihn auch zu machen? Danach sehen wir, wo wir unsere Organisation unterschiedlich einschätzen:";
     }
 
     function result() {

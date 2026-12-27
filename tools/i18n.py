@@ -403,7 +403,7 @@ def json_ld(tr, txt, where):
                     out[k] = url(v)
                 elif k == "@id" and isinstance(v, str) and re.search(r"#(webpage|breadcrumb|faq|vorgehen|formate|service|app)", v):
                     out[k] = url(v)
-                elif k == "name" and t in ("Organization", "Person", "CollegeOrUniversity", "WebSite", "PostalAddress"):
+                elif k == "name" and t in ("Organization", "Person", "WebSite", "PostalAddress"):
                     out[k] = v
                 elif k in keep_text:
                     out[k] = walk(v, t, k) if isinstance(v, (dict, list)) else v
@@ -535,7 +535,7 @@ def js_en(src, tr, name):
         if v is None and (not re.search(r"[A-Za-zÄÖÜäöüß]{3,}", s) or re.fullmatch(r"[\w\-.#\[\]=:,> ]+", s) and not re.search(r"[äöüÄÖÜß ]", s)):
             return m.group(0)
         if v is None:
-            if re.search(r"[äöüÄÖÜß]|\b(und|der|die|das|mit|von|für|nicht|Ihr|Sie|wir|ist|eine?)\b", s):
+            if re.search(r"[äöüÄÖÜß]|\b(und|oder|der|die|das|den|dem|mit|von|für|nicht|nur|kein|keine|Ihr|Sie|wir|ist|sind|wird|werden|eine?)\b", s, re.I):
                 tr.missing.setdefault("js:" + s, "assets/" + name)
             return m.group(0)
         return q + v.replace(q, "\\" + q) + q
