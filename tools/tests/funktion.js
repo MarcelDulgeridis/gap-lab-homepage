@@ -282,6 +282,14 @@ const res = []; const ok = (c, m) => res.push((c ? 'OK     ' : 'FEHLER ') + m);
       if (zu === 'false,false,false' && auf === 'true,true,true' && passt && await q.locator('.panel__themen li:visible').count() >= 3 && await q.locator('.facts dd b').isVisible()) gut++; }
     const pr = p.locator('#programm'); const a = [await pr.locator('li b:visible').count(), await pr.locator('li span:visible').count()].join(); await pr.locator('.auf').click(); const b = await pr.locator('li span:visible').count();
     ok(gut === 5 && a === '4,0' && b === 4, `${u} ${w} px: fünf Formate ruhig, Ablauf klappt auf, vier Schritte mit Fragen (${gut}/5, ${a}, ${b})`); await c.close(); }
+  // Kurze Bindestrich-Wörter bleiben samt Satzzeichen in einer Zeile und im Bild; Luft unter der Canvas-Grafik
+  { const bad = []; for (const w of [320, 390, 820, 1440]) { const c = await ctxNew({ viewport: { width: w, height: 800 } }); const p = await c.newPage();
+      for (const u of ['/', '/innolab', '/ki-readiness', '/impressum', '/datenschutz', '/en', '/en/innolab', '/en/ai-readiness']) { await p.goto(B + u, { waitUntil: 'networkidle' });
+        if (w === 390 && u.endsWith('innolab')) await p.locator('.panel--drei:visible .auf').click();
+        bad.push(...await p.evaluate(k => { const r = [...document.querySelectorAll('.nw')].filter(e => { const b = [...e.getClientRects()]; return b.length > 1 || (b[0] && b[0].right > innerWidth); }).map(e => k + ' ' + e.textContent);
+          const g = document.querySelector('.panel .objekt__canvas'), t = document.querySelector('.panel .objekt__teile');
+          if (g && g.getClientRects().length && t.getBoundingClientRect().top - g.getBoundingClientRect().bottom < 8) r.push(k + ' Canvas zu eng'); return r; }, w + u)); } await c.close(); }
+    ok(!bad.length, `Bindestrich-Wörter ungeteilt, Luft unter der Canvas-Grafik (${bad})`); }
   // Schlussband: kein Wort bricht mitten im Wort um (je Wort ein Range; mehr als eine Zeile wäre ein Umbruch im Wort)
   { const bad = [];
     for (const w of [320, 360, 375, 390, 1024]) { const ctx = await ctxNew({ viewport: { width: w, height: 800 } }); const p = await ctx.newPage();

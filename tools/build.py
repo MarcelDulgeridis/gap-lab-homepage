@@ -612,9 +612,25 @@ def build_en(pages, rendered):
     for p in pages:
         if p["path"] in i18n.SLUGS:
             e = i18n.SLUGS[p["path"]]
-            write(e.lstrip("/") + ".html", i18n.to_en(rendered[p["path"]], p["path"], tr, versions))
+            write(e.lstrip("/") + ".html", fest_umbruch(i18n.to_en(rendered[p["path"]], p["path"], tr, versions)))
             en_pages.append((p, e, tr.tplain(p["description"], p["path"] + " [description]")))
     return tr, en_pages
+
+
+# Kurze Wörter mit Bindestrich sollen nicht mitten auseinanderbrechen („on-/site“, „E-/Mail“). Nur in Absätzen und Überschriften:
+# Listenpunkte und Knöpfe sind teils Flex-Container, dort würde ein zusätzliches Element den Satz zerteilen.
+FEST = re.compile(r"(?<![\w-])(E-Mail|KI-Gap|KI-Tools|KI-Vorhaben|KI-Strategie|Schatten-KI|IP-Adresse|on-site|sign-up|one-off)(?!\w)[.,:;?!“”)]*")
+
+
+def fest_umbruch(doc):
+    def block(m):
+        teile = re.split(r"(<[^>]+>)", m.group(3))
+        for i in range(0, len(teile), 2):
+            if not (i and teile[i - 1] == '<span class="nw">'):
+                teile[i] = FEST.sub(r'<span class="nw">\g<0></span>', teile[i])
+        return m.group(1) + "".join(teile) + m.group(4)
+    kopf, haupt = doc.split("<main", 1)
+    return kopf + "<main" + re.sub(r"(<(p|h1|h2|h3)\b[^>]*>)(.*?)(</\2>)", block, haupt, flags=re.S)
 
 
 IMG_REF = re.compile(r'\b(src|href)="(/assets/img/[^"?#]+)"')
@@ -639,7 +655,7 @@ def main():
         assert p["path"] not in seen_paths, p["path"]
         seen_paths.add(p["path"])
         rendered[p["path"]] = finalize(p, render(p))
-        write(("preview/" if PREVIEW else "") + out_file(p["path"]), rendered[p["path"]])
+        write(("preview/" if PREVIEW else "") + out_file(p["path"]), fest_umbruch(rendered[p["path"]]))
     if PREVIEW:
         print(f"{len(pages)} Vorschau-Seiten erzeugt (preview/, noindex).")
         return
