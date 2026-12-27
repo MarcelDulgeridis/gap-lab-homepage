@@ -1072,6 +1072,19 @@ html { background: var(--color-paper-2); }
   .seg { margin-bottom: var(--space-lg); }
   .seg button { min-height: 44px; }
   .facts--themen > div { gap: var(--space-3xs); padding-block: 10px; }
+  /* Fokusfelder: drei kurze Reiter in einer Zeile, vier Themen, Details klappen auf */
+  .seg:has(.seg__rest) { flex-wrap: nowrap; }
+  .seg:has(.seg__rest) button { position: relative; flex: 1 1 0; min-width: 0; padding-inline: var(--space-2xs); }
+  .seg__rest { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .panel--fokus .panel__head p { font-size: var(--text-md); }
+  .panel--fokus .panel__grid { row-gap: var(--space-md); }
+  .panel--fokus .panel__grid > * { grid-column: 1 / -1; }
+  .panel__themen { display: grid; gap: var(--space-sm); margin: 0; padding: 0; list-style: none; font: 500 var(--text-md)/1.3 var(--font-display); }
+  .panel__themen li { display: flex; align-items: baseline; gap: var(--space-sm); }
+  .panel__themen li::before { content: ""; flex: none; width: var(--space-xs); height: var(--space-xs); background: var(--color-accent); }
+  .js .panel--fokus .team__klapp { margin: 0; border-block: var(--rule-hair) solid var(--color-rule); }
+  .js .panel--fokus .panel__grid:not(.is-offen) .facts--themen { display: none; }
+  .js .panel--fokus .facts--themen { margin-top: calc(-1 * var(--space-md)); border-top: 0; }
 
   /* Eigenes Programm: Ziffer, Baustein und Frage in einer Zeile */
   .stufen li { grid-template-columns: 1.5rem 7.25rem minmax(0, 1fr); gap: 0 var(--space-xs); padding-block: var(--space-sm); }
@@ -1164,6 +1177,7 @@ html { background: var(--color-paper-2); }
   .felder--gross .feld__wer, .felder--gross .feld__go { grid-area: 3 / 1 / 4 / -1; }
   .person-box { padding: var(--space-md); }
   .person-box > * { grid-area: 1 / 1; }
+  .person-box .person small { display: none; } /* Überschrift sagt es schon; ein zweizeiliger Name braucht den Platz über dem Knopf */
   .felder--gross .feld__wer, .person { grid-template-columns: 6.5rem minmax(0, 1fr); column-gap: var(--space-md); align-items: start; justify-self: stretch; }
   .felder--gross .feld__wer img, .person img { width: 6.5rem; height: 6.5rem; }
   .felder--gross .feld__go, .person-box .btn { align-self: end; justify-self: start; min-height: 44px; margin-inline-start: calc(6.5rem + var(--space-md)); padding: var(--space-2xs) var(--space-md); font-size: var(--text-sm); line-height: 1.2; white-space: normal; text-align: center; }

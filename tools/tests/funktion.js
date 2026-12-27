@@ -242,6 +242,15 @@ const res = []; const ok = (c, m) => res.push((c ? 'OK     ' : 'FEHLER ') + m);
     const h = await sicht({ ...devices['iPhone 13'] }), b = await sicht({ viewport: { width: 1440, height: 900 } });
     ok(h === '{"ablauf":4,"knopf":1,"tage":true,"kette":5,"person":8,"schritte":0,"signale":8,"linie":3}', `${ho} Handy: Ablauf, Tage, Bündel, Signale und Linie vollständig (${h})`);
     ok(b === '{"ablauf":4,"knopf":0,"tage":true,"kette":5,"person":0,"schritte":3,"signale":8,"linie":3}', `${ho} breit: ausführliche Form unverändert (${b})`); }
+  // Fokusfelder am Handy: Reiter in einer Zeile, vier Themen, Details zu und aufklappbar, Knopf verdeckt keinen Namen
+  for (const u of ['/fokusfelder', '/en/focus-areas']) for (const w of [320, 360, 390, 430]) {
+    const c = await ctxNew({ viewport: { width: w, height: 844 } }); const p = await c.newPage(); await p.goto(B + u, { waitUntil: 'networkidle' }); let gut = 0;
+    for (let i = 0; i < 3; i++) { await p.locator('[role="tab"]').nth(i).click(); const q = p.locator('.panel--fokus:visible');
+      const zu = await q.locator('dl').isVisible(); await q.locator('.auf').click(); const auf = await q.locator('dl').isVisible();
+      const n = await q.locator('.person b').boundingBox(), k = await q.locator('.termin').boundingBox();
+      const zeile = await p.$$eval('[role="tab"]', ts => new Set(ts.map(t => t.offsetTop)).size === 1 && ts.every(t => t.scrollWidth <= t.clientWidth));
+      if (!zu && auf && zeile && n.y + n.height <= k.y && await q.locator('.panel__themen li:visible').count() === 4) gut++; }
+    ok(gut === 3, `${u} ${w} px: drei Fokusfelder ruhig, Details klappen auf, Name frei (${gut}/3)`); await c.close(); }
   // Schlussband: kein Wort bricht mitten im Wort um (je Wort ein Range; mehr als eine Zeile wäre ein Umbruch im Wort)
   { const bad = [];
     for (const w of [320, 360, 375, 390, 1024]) { const ctx = await ctxNew({ viewport: { width: w, height: 800 } }); const p = await ctx.newPage();

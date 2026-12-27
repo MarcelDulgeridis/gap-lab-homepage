@@ -551,7 +551,7 @@ def llms_full(pages):
         body = fest(r'<figcaption><b>(.*?)</b><span class="objekt__tag">(.*?)</span></figcaption>', r"<p>\2 \1:</p>", body, 'class="objekt__tag"')
         body = fest(r'<div class="objekt__canvas".*?</div>', "", body, 'class="objekt__canvas"', re.S)
         # Nur am Handy sichtbar: Zwischenknöpfe, Klappzeile und das Problem je Format (steht schon in der Tafel)
-        body = re.sub(r'<p class="(?:nur-handy[^"]*|team__klapp)">.*?</p>', "", body, flags=re.S)
+        body = re.sub(r'<(p|ul) class="(?:nur-handy[^"]*|team__klapp)">.*?</\1>', "", body, flags=re.S)
         # Themenfelder: der Partner als benannte Angabe
         body = fest(r'<a class="feld__wer"[^>]*><img[^>]*><span>(.*?)</span></a>', r"¶<p>Ansprechpartner: \1</p>", body, 'class="feld__wer"')
         body = fest(r'<a class="feld__name"[^>]*>(.*?)</a>', r"¶<p>Ansprechpartner: \1</p>", body, 'class="feld__name"')

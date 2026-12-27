@@ -115,6 +115,7 @@ Abschnitt, Titel und Vorspann enden bei dem Wert, den sie bei 1440 px Fensterbre
 - Belege am Handy: die Zahl groß links (`.usp dt b`), ohne Zahl das violette Quadrat. Ab 40rem steht die Zahl im Satz.
 - Preise am Handy: Name und Festpreis in der ersten Zeile, Tage und Preis pro Person in der zweiten; unter 360 px steht der Preis pro Person in einer dritten. Tage als Quadrate (`data-tage`), der Transfertag bei 2 + 1 im Umriss. Bündel als verbundene Stationen (`.kette`), ab 40rem als Satz.
 - Verbund am Handy ab 360 px (`.verbund`): Mutter und Tochter als zwei Felder, verbunden durch Linie und Quadrat.
+- Fokusfelder am Handy (`.panel--fokus`, bis 40rem): drei kurze Reiter in einer Zeile (`.seg__rest` bleibt für Vorleseprogramme), voller Name als Überschrift, vier Themen mit Quadrat, „Inhalte im Detail“ klappt auf, darunter Partner und Termin.
 - Leitsatz der Fokusfelder (`.linie`, alle Breiten): Strategie, Führung und Zahlen als drei Quadrate auf einer Linie, darunter der Satz.
 - Personen am Handy ab 360 px (Kontakt, Fokusfelder): Porträt links, Name und Terminknopf rechts daneben.
 - Nur am Handy sichtbar (`.nur-handy`): das Problem über dem Formatnamen und die Zwischenknöpfe. Nur dort ausgeblendet (`.nicht-handy`): die Übersicht auf /innolab, deren Angaben in Reitern und Preisen stehen.

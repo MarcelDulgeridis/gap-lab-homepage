@@ -584,10 +584,13 @@ def linie_panel(code, anchor, name, pk):
     p = PARTNERS[pk]
     lead, blocks = LINIEN_DETAIL[anchor]
     dl = "".join(f"<div><dt>{esc(a)}</dt><dd>{esc(b)}</dd></div>" for a, b in blocks)
-    return f"""<section class="panel" role="tabpanel" id="{anchor}" aria-labelledby="tab-{anchor}">
+    themen = "".join(f"<li>{esc(t)}</li>" for t in THEMEN[anchor])
+    return f"""<section class="panel panel--fokus" role="tabpanel" id="{anchor}" aria-labelledby="tab-{anchor}">
   <div class="panel__head"><h3>{name}</h3><p>{esc(lead)}</p></div>
-  <div class="panel__grid">
-    <dl class="facts facts--themen">{dl}</dl>
+  <div class="panel__grid" data-klapp>
+    <ul class="nur-handy panel__themen">{themen}</ul>
+    <p class="team__klapp"><span id="detail-{anchor}">Inhalte im Detail</span>{auf("inhalte-" + anchor, "detail-" + anchor)}</p>
+    <dl class="facts facts--themen" id="inhalte-{anchor}">{dl}</dl>
     <div class="person-box">
       <a class="person" href="/ueber-uns#{pk}">
         <img src="{esc(p["img"])}" alt="" width="112" height="112" loading="lazy" decoding="async">
@@ -600,7 +603,8 @@ def linie_panel(code, anchor, name, pk):
 
 
 def fokusfelder():
-    tabs = [(anchor, name) for code, anchor, name, _t, _p in LINIEN]
+    # Am Handy zeigt der Reiter nur das erste Wort; der volle Name steht direkt darunter als Überschrift
+    tabs = [(anchor, re.sub(r"^([^\s,]+)(.+)$", r'<span>\1<span class="seg__rest">\2</span></span>', name)) for _c, anchor, name, _t, _p in LINIEN]
     panels = [linie_panel(code, anchor, name, pk) for code, anchor, name, _t, pk in LINIEN]
     services = [{
         "@type": "Service", "@id": f"{url_of('/fokusfelder')}#{anchor}", "name": name.replace("&amp;", "&"),
