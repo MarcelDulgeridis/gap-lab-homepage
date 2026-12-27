@@ -392,7 +392,7 @@ p.feld__themen { max-width: 34ch; color: var(--color-ink-2); font: 400 var(--tex
 .letter__legal { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-xs) var(--space-lg); margin: 0; padding-top: var(--space-md); border-top: var(--rule-hair) solid var(--color-night-rule); color: var(--color-on-night-muted); font-size: var(--text-sm); }
 @media (max-width: 72rem) { .letter__kopf { grid-column: 1 / span 5; } .letter__nav { grid-column: 6 / span 7; } }
 @media (max-width: 60rem) { .letter { padding-top: var(--space-2xl); } .letter__kopf, .letter__nav { grid-column: 1 / -1; } }
-@media (max-width: 40rem) { .letter__nav { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 40rem) { .letter__nav { grid-template-columns: repeat(2, minmax(0, 1fr)); } .letter__nav > :nth-child(2) { grid-column: 2; grid-row: 1 / span 2; } }
 
 /* ---------- Formatwahl und Linienwahl (Switcher) ---------- */
 .switch:not(.is-live) .seg { display: none; }

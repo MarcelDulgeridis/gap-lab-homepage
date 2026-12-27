@@ -103,6 +103,7 @@ Abschnitt, Titel und Vorspann enden bei dem Wert, den sie bei 1440 px Fensterbre
 - Inhalte sind ohne JavaScript vollständig erreichbar. Die Klasse `js` am `html`-Element setzt `assets/lab.js` vor dem ersten Bild.
 - Tippflächen mindestens 44 px. Fokusrahmen 2 px, auf Nacht in `--color-focus-night`.
 - [Evolution] Team-Block (`.team`) am Handy (bis 40rem): Porträt und Name nebeneinander, der Terminknopf darunter über die ganze Breite; alle drei Knöpfe sind gleich breit.
+- [Evolution] Fuß am Handy (bis 40rem): zwei Spalten, links „Leistungen“ und darunter „Rechtliches“, rechts „Unternehmen“ über beide Zeilen; keine leere Fläche zwischen den Gruppen.
 - Nur belegte Angaben. Preise nur auf `/innolab`.
 - Quellen sind `tools/` und `assets/`. Die erzeugten HTML-Dateien und `lab.build.css` werden nie von Hand geändert.
 
