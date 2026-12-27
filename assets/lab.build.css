@@ -606,6 +606,7 @@ main .kic [class*="card"], main .kic [class*="panel"], main .kic [class*="box"] 
   .lang a, .lang span { min-height: 44px; }
   .breadcrumb a { padding-inline: var(--space-xs); margin-inline: calc(-1 * var(--space-xs)); }
   .board__head a, .breadcrumb a, .tafel__fmt a, .preise tbody th a, .feld h3 a, .letter__direkt a, .facts a { padding-block: var(--space-sm); }
+  .feld__name, .letter__wm { padding-block: var(--space-sm); margin-block: calc(-1 * var(--space-sm)); }
 }
 
 /* Fehlerseite: englischer Hinweis (eine 404-Seite für beide Sprachen) */
