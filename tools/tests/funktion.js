@@ -263,11 +263,15 @@ const res = []; const ok = (c, m) => res.push((c ? 'OK     ' : 'FEHLER ') + m);
   for (const u of ['/ki-readiness', '/en/ai-readiness']) { const c = await ctxNew({ ...devices['iPhone 13'] }); const p = await c.newPage(); await p.goto(B + u, { waitUntil: 'networkidle' });
     await p.evaluate(() => scrollTo(0, 1500)); await p.waitForTimeout(150); await p.tap('.mast__cta'); await p.waitForTimeout(300);
     ok(await p.evaluate(() => !document.getElementById('viewQuestion').hidden) && !(await p.isVisible('.mast__cta')), `${u} Handy: der Knopf in der Kopfzeile startet den Check und ist dann weg`); await c.close(); }
-  // Leitzeilen am Handy sichtbar, breit nicht; Startseite: KI-Check, dann Ablauf, dann Termin
-  for (const [u, n] of [['/', 3], ['/en', 3], ['/innolab', 1], ['/fokusfelder', 1], ['/ueber-uns', 1], ['/kontakt', 1]]) { const z = [];
-    for (const w of [320, 390, 1440]) { const c = await ctxNew({ viewport: { width: w, height: 800 } }); const p = await c.newPage(); await p.goto(B + u, { waitUntil: 'networkidle' }); z.push(await p.locator('.leit:visible').count());
-      if (n === 3 && w === 390) ok(await p.evaluate(() => { const y = q => document.querySelector(q).getBoundingClientRect().top; return y('.signal') < y('#ablauf') && y('#ablauf') < y('.schluss'); }), `${u}: KI-Check, Ablauf, Termin in dieser Folge`); await c.close(); }
-    ok(z.join() === `${n},${n},0`, `${u}: Leitzeilen am Handy (${z})`); }
+  // Blickführung in jeder Breite: Jeder Abschnitt hat Trenner (oder folgt direkt auf den des Einstiegs) und Leitzeile; Startseite endet KI-Check, Ablauf, Termin
+  for (const u of ['/', '/innolab', '/fokusfelder', '/ueber-uns', '/kontakt', '/ki-readiness', '/en', '/en/innolab', '/en/focus-areas', '/en/about-us', '/en/contact', '/en/ai-readiness']) { const fehlt = [];
+    for (const w of [320, 390, 800, 1440]) { const c = await ctxNew({ viewport: { width: w, height: 800 } }); const p = await c.newPage(); await p.goto(B + u, { waitUntil: 'networkidle' });
+      fehlt.push(...await p.evaluate(w => { const da = e => !!e && e.getClientRects().length > 0; const alle = [...document.querySelectorAll('main section')].filter(s => da(s) && !s.matches('.duo, section section')); const r = [];
+        alle.forEach((s, i) => { if (!i || s.matches('.board--quiet')) return; const n = s.getAttribute('aria-labelledby');
+          if (![...s.querySelectorAll('.container > .naht')].some(da) && !(i === 1 && alle[0].querySelector('.naht'))) r.push(`${w} ${n} Trenner`);
+          if (![...s.querySelectorAll('.leit, .statement')].some(da)) r.push(`${w} ${n} Leitzeile`); }); return r; }, w));
+      if (/^\/(en)?$/.test(u) && w === 390) ok(await p.evaluate(() => { const y = q => document.querySelector(q).getBoundingClientRect().top; return y('.signal') < y('#ablauf') && y('#ablauf') < y('.schluss'); }), `${u}: KI-Check, Ablauf, Termin in dieser Folge`); await c.close(); }
+    ok(!fehlt.length, `${u}: Trenner und Leitzeile in jedem Abschnitt, 320 bis 1440 px (${fehlt})`); }
   // Formate am Handy: kurze Reiter, Ergebnis und Preis offen, Ablauf und Zielgruppe klappen auf, eigenes Programm in vier Schritten
   for (const u of ['/innolab', '/en/innolab']) for (const w of [320, 360, 390, 430]) {
     const c = await ctxNew({ viewport: { width: w, height: 844 } }); const p = await c.newPage(); await p.goto(B + u, { waitUntil: 'networkidle' }); let gut = 0;

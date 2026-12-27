@@ -1,7 +1,7 @@
 {
  "/": {
   "date": "2026-12-27",
-  "hash": "4dd86548039e"
+  "hash": "de5b665b2413"
  },
  "/404": {
   "date": "2026-12-26",
@@ -17,7 +17,7 @@
  },
  "/fokusfelder": {
   "date": "2026-12-27",
-  "hash": "260624690c61"
+  "hash": "729842911c77"
  },
  "/fokusfelder/finance-transformation": {
   "date": "2026-11-10",
@@ -41,15 +41,15 @@
  },
  "/innolab": {
   "date": "2026-12-27",
-  "hash": "ad281ca09821"
+  "hash": "2c28c7b3cd45"
  },
  "/ki-readiness": {
   "date": "2026-12-27",
-  "hash": "2794e3a75dc3"
+  "hash": "cf299f4bc172"
  },
  "/kontakt": {
   "date": "2026-12-27",
-  "hash": "8e9ce5683408"
+  "hash": "dadfea79a2e5"
  },
  "/leistungen": {
   "date": "2026-11-10",
@@ -57,6 +57,6 @@
  },
  "/ueber-uns": {
   "date": "2026-12-27",
-  "hash": "6839c838babe"
+  "hash": "3429750e8323"
  }
 }

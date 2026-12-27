@@ -17,7 +17,7 @@ Sparkasse; Volks- und Raiffeisenbanken; Handwerkskammer; PSD Banken; Jost AG; Fu
 Befund und Umsetzung aus einer Hand.
 Wo aus unserem Befund ein Digitalisierungsprojekt wird, setzt Replain es gemeinsam mit uns um.
 ### Die fünf Formate.
-Abläufe und Preise
+Welcher Satz trifft auf Sie zu? Abläufe und Preise
 Ausgangslage | Format | Vor Ort | Ergebnis
 Ideen bleiben Folien. | InnoLab Sprint | 5 Tage | Prototyp und Pitch
 Ablauf: Tag 1: Challenge; Tag 2: Verstehen; Tag 3: Ideen; Tag 4: Umsetzen; Tag 5: Pitch
@@ -41,6 +41,7 @@ Beispielaufbau Innovation Scorecard: Nutzungskennzahlen; Lernkennzahlen; Marktke
 Kerngeschäft, Inkubator oder Stopp
 Strategieworkshop, 4 bis 10 Teilnehmende
 ### Die Themen, die wir abdecken.
+Drei Fokusfelder, je ein fester Ansprechpartner.
 #### Strategie, Vertrieb & Innovation
 Strategie und Zielbild; Vertrieb und Verhandlung; Innovation und Change; Rhetorik und Moderation
 Ansprechpartner: Dr. Oliver Meschkat
@@ -63,6 +64,7 @@ Im Verbund mit Schubart & Dulgeridis: Diagnostik dort, Programme bei uns.
 Kostenlos, ohne Anmeldung, mit sofortigem Ergebnis. Check starten
 8 Aussagen aus Ihrer Sicht und der vermuteten Sicht Ihres Teams
 ### Vom Erstgespräch zum Transfer.
+Vier Schritte, der erste ist kostenlos.
 #### Erstgespräch
 Per Microsoft Teams, mit dem Partner Ihres Fokusfelds.
 #### Konzept
@@ -82,6 +84,7 @@ URL: https://www.gap-lab.de/innolab
 
 Fünf Workshop-Formate, bei Ihnen vor Ort. Festpreise, klare Abläufe und ein Ergebnis, mit dem Ihr Team weiterarbeitet. Erstgespräch buchen Festpreise
 ### Die Formate im Überblick.
+Welcher Satz trifft auf Sie zu?
 Ausgangslage | Format | Vor Ort | Ergebnis
 Ideen bleiben Folien. | InnoLab Sprint | 5 Tage | Prototyp und Pitch
 Räume bremsen das Lernen. | InnoLab Design | 3 Tage | Raumkonzept mit Budget
@@ -89,6 +92,7 @@ Seminare vermitteln nur Stoff. | Learning Design 4.0 | 3 Tage | Überarbeitetes 
 Wandel stockt im Team. | Change Leadership | 2 + 1 Tage | Change-Fahrplan
 Innovation bleibt unbelegt. | Innovation Scorecard | 2 Tage | Scorecard und Entscheidungsvorlage
 ### Ablauf und Ergebnis je Format.
+Wählen Sie Ihr Format.
 #### InnoLab Sprint
 Innovationswoche
 Tag 1: Challenge, Kreative Zerstörung; Tag 2: Verstehen, Kunde und Markt; Tag 3: Ideen, Vom Einfall zum Modell; Tag 4: Umsetzen, Geschäftsmodell; Tag 5: Pitch, Auf dem Prüfstand
@@ -136,7 +140,7 @@ Vor Ort: 2 Tage, 4 bis 10 Teilnehmende
 Festpreis: 5.800 € netto
 Einstieg: Erfolgsfaktoren-Check, 90 Minuten, kostenlos
 ### Festpreise je Format.
-Netto zzgl. gesetzlicher MwSt., Stand September 2026.
+Von 5.800 € bis 13.300 € je Format. Netto zzgl. gesetzlicher MwSt., Stand September 2026.
 Format | Vor Ort | Festpreis | Pro Person*
 InnoLab Sprint | 5 Tage | 13.300 € | ca. 1.108 €
 InnoLab Design | 3 Tage | 8.300 € | Projektpreis
@@ -149,6 +153,7 @@ InnoLab Journey Innovation Scorecard, InnoLab Design und InnoLab Sprint. 24.700 
 Mit Themen aus den drei Fokusfeldern .
 Konzeption Was soll erreicht werden, und für wen? Entwicklung Wie wird das Konzept praktisch? Durchführung Welches Format wirkt am besten? Vermarktung Wie wird der Nutzen klar?
 ### Kurz beantwortet.
+Was Sie vor dem Erstgespräch wissen sollten.
 Wer führt die Formate durch? Dr. Oliver Meschkat, promoviert zur Wirkung von Innovation Labs. Anbieter ist die The Gap Lab GmbH.
 Sind die Formate förderfähig? Eine Förderung über INQA-Coaching für KMU ist auf Anfrage möglich.
 Wie beginnt die Zusammenarbeit? Mit dem kostenlosen Erstgespräch. Danach folgt der Einstieg in das gewählte Format.
@@ -163,6 +168,7 @@ URL: https://www.gap-lab.de/fokusfelder
 
 Drei Fokusfelder mit festem Partner. Themen der Personalentwicklung für Ihr Format oder Ihr eigenes Programm. Erstgespräch buchen Zu den Formaten
 ### Themen und Ansprechpartner.
+Wählen Sie Ihr Fokusfeld.
 #### Strategie, Vertrieb & Innovation
 Strategie, Angebot und Auftritt greifen ineinander.
 Strategie und Management: Zielbild, Prioritäten, Entscheidungsvorlagen
@@ -200,6 +206,7 @@ URL: https://www.gap-lab.de/ueber-uns
 
 Drei Partner aus Hochschule und Praxis. Die The Gap Lab GmbH mit Sitz in Altdorf bei Nürnberg ist eine Tochter der Schubart & Dulgeridis GmbH. Erstgespräch buchen Zu den Formaten
 ### Wer Ihre Maßnahme verantwortet.
+Drei Partner, je ein Fokusfeld.
 #### Prof. Dr. Constantin Schubart
 Geschäftsführer und Partner für Leadership & Organisation
 Erstgespräch mit Prof. Dr. Constantin Schubart: Termin wählen, https://www.schubart-dulgeridis.de/kontakt?person=constantin
@@ -213,6 +220,7 @@ Partner für Finance & Transformation
 Erstgespräch mit Prof. Dr. Marcel Dulgeridis: Termin wählen, https://www.schubart-dulgeridis.de/kontakt?person=marcel
 Professor für Betriebswirtschaftslehre an der IU Internationalen Hochschule (Campus Regensburg). Schwerpunkt Rechnungswesen und Finanzberichterstattung. Profil bei S&D LinkedIn
 ### Messen bei der Muttergesellschaft, entwickeln bei uns.
+Zwei Gesellschaften, klar geteilte Aufgaben.
 Aufgabe | Gesellschaft | Angebote
 Messen und beraten | Schubart & Dulgeridis GmbH | Methode THE GAP in fünf Intensitäten, von Impulse bis Advisory; Coaching
 Entwickeln und durchführen | The Gap Lab GmbH | Programme der Personalentwicklung
@@ -227,6 +235,7 @@ URL: https://www.gap-lab.de/kontakt
 
 Ein Erstgespräch, drei Ansprechpartner. 20 bis 30 Minuten per Microsoft Teams, kostenlos. Wählen Sie den Partner Ihres Fokusfelds. Partner wählen E-Mail schreiben
 ### Wer Sie berät.
+Wählen Sie den Partner Ihres Fokusfelds.
 #### Strategie, Vertrieb & Innovation
 Die fünf Formate, Vertrieb, Verhandlung und Change
 Ansprechpartner: Dr. Oliver Meschkat
@@ -240,11 +249,13 @@ Kennzahlen, Jahresabschluss und Business Case
 Ansprechpartner: Prof. Dr. Marcel Dulgeridis
 Erstgespräch: Termin wählen, https://www.schubart-dulgeridis.de/kontakt?person=marcel
 ### Direkt erreichbar.
+Ohne Termin: schreiben oder anrufen.
 E-Mail: info@schubart-dulgeridis.de
 Telefon: +49 30 695 19 779
 Anschrift: The Gap Lab GmbH, Hessenstraße 28, 90518 Altdorf bei Nürnberg
 LinkedIn: THE GAP Lab auf LinkedIn
 ### Kurz beantwortet.
+Was Sie vor dem Erstgespräch wissen sollten.
 Wie buche ich einen Termin? Bei Prof. Dr. Constantin Schubart und Prof. Dr. Marcel Dulgeridis wählen Sie den Termin direkt im Kalender auf der Website der Muttergesellschaft. Die Einladung kommt per Outlook mit Teams-Link. Bei Dr. Oliver Meschkat fragen Sie den Termin per E-Mail an.
 Was passiert nach dem Gespräch? Sie erhalten ein Angebot mit klarem Leistungsumfang.
 Wie unterscheiden sich THE GAP Lab und Schubart & Dulgeridis? Diagnostik und Beratung liegen bei der Muttergesellschaft, Personalentwicklung bei THE GAP Lab.

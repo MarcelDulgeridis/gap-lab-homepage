@@ -385,16 +385,18 @@ p.feld__themen { max-width: 34ch; color: var(--color-ink-2); font: 400 var(--tex
 .weg span { grid-area: label; color: var(--color-muted); font: 500 var(--text-md)/1.2 var(--font-display); transition: color var(--dur-micro) var(--ease-out); }
 .weg b { grid-area: wert; align-self: end; font: 500 var(--text-xl)/1.15 var(--font-display); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
 .pfeil { grid-area: mark; box-sizing: border-box; width: var(--space-xl); height: var(--space-xl); padding: var(--space-sm); box-shadow: inset 0 0 0 var(--rule-ctl) currentColor; transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out); }
-.weg--go { grid-template: "label wer wer" auto "wert wert mark" 1fr / minmax(0, 1fr) auto auto; min-height: 17.5rem; background: var(--color-night); color: var(--color-on-night); }
-.weg--go span { color: var(--color-accent-night); }
+.weg--go { grid-template: "label wer wer" auto "wert wert mark" 1fr / minmax(0, 1fr) auto auto; min-height: 17.5rem; }
 .weg--go b { font-size: var(--text-section); line-height: 1.02; letter-spacing: -0.03em; }
 .weg--go .pfeil { align-self: end; justify-self: end; }
 .weg__wer { justify-self: end; }
 .weg__wer { grid-area: wer; display: flex; gap: var(--space-3xs); }
 .weg__wer img { width: 4rem; height: 4rem; object-fit: cover; }
+.weg--go { background: var(--color-accent); color: var(--color-accent-ink); }
+.weg--go span { color: var(--color-accent-ink); }
 .weg:hover { background: var(--color-accent); color: var(--color-accent-ink); }
 .weg:hover span { color: var(--color-accent-ink); }
 .weg:hover .pfeil { background: var(--color-accent-ink); color: var(--color-accent); box-shadow: none; }
+.weg--go:hover { background: var(--color-accent-deep); }
 .weg:active { background: var(--color-accent-deep); color: var(--color-accent-ink); }
 .weg:focus-visible { outline: 2px solid var(--color-focus); outline-offset: var(--space-3xs); }
 @media (max-width: 60rem) {
@@ -549,7 +551,7 @@ p.feld__themen { max-width: 34ch; color: var(--color-ink-2); font: 400 var(--tex
 /* ---------- Fragen ---------- */
 .sec:has(> .fragen) { padding-bottom: var(--section-gap-l); }
 .fragen { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--space-xl) var(--gap-columns); }
-.fragen h2 { grid-column: 1 / span 4; }
+.fragen__head { grid-column: 1 / span 4; }
 .fragen__list { grid-column: 5 / span 8; border-top: var(--rule-hair) solid var(--color-ink); }
 .fragen details { border-bottom: var(--rule-hair) solid var(--color-rule); }
 .fragen summary { display: flex; align-items: center; justify-content: space-between; gap: var(--space-md); min-height: 64px; padding-block: var(--space-md); font: 500 var(--text-lg)/1.3 var(--font-display); cursor: pointer; list-style: none; }
@@ -559,8 +561,8 @@ p.feld__themen { max-width: 34ch; color: var(--color-ink-2); font: 400 var(--tex
 .fragen summary:hover { color: var(--color-accent); }
 .fragen summary:focus-visible { outline: 2px solid var(--color-focus); outline-offset: var(--space-3xs); }
 .fragen details > div { padding-bottom: var(--space-lg); max-width: 65ch; color: var(--color-ink-2); }
-@media (max-width: 72rem) { .fragen h2 { grid-column: 1 / span 5; } .fragen__list { grid-column: 6 / span 7; } }
-@media (max-width: 60rem) { .fragen h2, .fragen__list { grid-column: 1 / -1; } }
+@media (max-width: 72rem) { .fragen__head { grid-column: 1 / span 5; } .fragen__list { grid-column: 6 / span 7; } }
+@media (max-width: 60rem) { .fragen__head, .fragen__list { grid-column: 1 / -1; } }
 
 /* ---------- Team ---------- */
 .team { margin: 0; padding: 0; list-style: none; border-top: var(--rule-hair) solid var(--color-ink); }
@@ -1027,7 +1029,7 @@ html { background: var(--color-paper-2); }
   main .hero { padding-bottom: var(--space-xl); }
   .naht, .sec__head, .board__head { margin-bottom: var(--space-lg); }
   .fragen, main .side { row-gap: var(--space-lg); }
-  :is(.fragen, .side, .schluss .container) > :is(.naht, .sec__head, .board__head) { margin-bottom: 0; }
+  :is(.fragen, .side, .schluss .container) > :is(.naht, .sec__head, .board__head, .fragen__head) { margin-bottom: 0; }
 
   /* Startseite, Themen: Titel in einer Zeile, Porträt flacher */
   .js .felder--themen .feld__kern { gap: var(--space-xs); padding: var(--space-md); }
@@ -1173,8 +1175,6 @@ html { background: var(--color-paper-2); }
   /* Der Termin steht immer oben: im Inhalt bleibt er dort, wo Preise verglichen werden, und am Ende */
   .js :is(#formate, .panel) .zwischenknopf { display: none; }
   .hero .actions .btn:not(.btn--go) { min-height: 44px; background: none; box-shadow: none; color: var(--color-on-night); text-decoration: underline; text-underline-offset: 0.3em; }
-  .weg--go { background: var(--color-accent); color: var(--color-accent-ink); }
-  .weg--go span { color: var(--color-accent-ink); }
 
   /* Klappzeichen ohne Kasten */
   .js .auf::after, .js .auf[aria-expanded="true"]::after, .zeile summary::after, .zeile[open] summary::after, .fragen summary::after, .fragen details[open] summary::after { justify-content: flex-end; background: none; box-shadow: none; }
@@ -1182,13 +1182,9 @@ html { background: var(--color-paper-2); }
   .js :is(.duo, .ki-get__col--night) .auf::after, .zeile summary::after, .zeile[open] summary::after { color: var(--color-accent-night); }
   .js .auf:active::after { background: none; }
 
-  /* Blickfang je Abschnitt: Trenner, große Überschrift, Leitzeile in Violett. Sie sagt, wozu der Abschnitt da ist */
+  /* Blickfang je Abschnitt: Trenner, große Überschrift, Leitzeile in Violett (Regel weiter unten) */
   main section:is(.sec, .board):not(.hero) { padding-block: 3.25rem; }
   main :is(.sec__head, .board__head, .fragen) h2 { font-size: clamp(1.875rem, 9vw, 2.25rem); line-height: 1.04; }
-  main :is(.sec__head, .board__head) .leit, main .beleg .sec__head p { margin: 0; color: var(--color-accent); font: 500 var(--text-xl)/1.2 var(--font-display); letter-spacing: -0.01em; text-wrap: balance; }
-  main .board .board__head .leit, main .beleg .sec__head p { color: var(--color-accent-night); }
-  main .beleg .sec__head p { margin-top: var(--space-sm); }
-  .board--offen .board__head .leit { flex-basis: 100%; }
 
   /* Partner und Branchen als kurze Zeile statt Liste */
   .duo__list { display: flex; flex-wrap: wrap; gap: 0 0.3em; }
@@ -1256,6 +1252,24 @@ body:has(#landing[hidden]) .mast .mast__cta { display: none !important; }
   .buendel strong { grid-area: auto; text-align: left; white-space: normal; }
   .kette span:not(:last-child)::after { content: none; }
 }
+
+/* ---------- Leitzeile: ein Satz unter jeder Abschnittsüberschrift, in jeder Breite ---------- */
+main .leit { grid-column: 1 / -1; max-width: 34ch; margin: 0; color: var(--color-accent); font: 500 var(--text-2xl)/1.15 var(--font-display); letter-spacing: -0.02em; text-wrap: balance; }
+main :is(.board, .signal) .leit { color: var(--color-accent-night); }
+main .signal .leit { color: var(--color-accent-ink); }
+main .leit a { color: inherit; }
+main .sec__head > .leit { grid-column: 1 / span 7; }
+main .sec__head > .leit + p { grid-area: 1 / 8 / span 2 / span 5; }
+main :is(.side, .fragen, .signal) .leit { margin-top: var(--space-md); }
+main .board__head:has(> .leit) { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-md) var(--space-lg); }
+main .side > .board__head:has(> .leit) { display: block; }
+main .board__head > .leit { grid-column: 1; }
+main .board__head > .leit ~ * { grid-area: 2 / 2; }
+.signal .naht { grid-column: 1 / -1; margin-bottom: 0; color: var(--color-accent-ink); }
+.signal .naht__q { background: var(--color-accent-ink); }
+@media (max-width: 60rem) { main .leit { font-size: var(--text-xl); } main .sec__head > .leit, main .sec__head > .leit + p { grid-area: auto / 1 / auto / -1; } }
+
+@media (max-width: 40rem) { main .leit { line-height: 1.2; } main .board__head:has(> .leit) { grid-template-columns: minmax(0, 1fr); gap: var(--space-sm); } main .board__head > .leit ~ * { grid-area: auto; } main .sec__head:has(> .leit) { row-gap: var(--space-sm); } main :is(.side, .fragen, .signal) .leit { margin-top: var(--space-sm); } }
 
 /* ---------- Robustheit: große Schrift, Druck, Kontrastmodus ---------- */
 /* Feinschliff: Größenverhältnis, gemeinsame Kanten, Umbrüche */
