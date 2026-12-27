@@ -148,6 +148,8 @@ h1, h2 { hyphens: manual; }
 .sec__head h2 { grid-column: 1 / span 7; }
 .sec__head p { grid-column: 8 / span 5; color: var(--color-muted); }
 @media (max-width: 60rem) { .sec__head h2, .sec__head p { grid-column: 1 / -1; } }
+/* Handy: Die Überschrift rückt näher an ihren Inhalt */
+@media (max-width: 40rem) { .sec__head { margin-bottom: var(--space-xl); } }
 
 /* Kopf links, Liste rechts (Rows mit seitlichem Kopf) */
 .side { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--space-xl) var(--gap-columns); align-items: start; }
