@@ -240,7 +240,7 @@ const res = []; const ok = (c, m) => res.push((c ? 'OK     ' : 'FEHLER ') + m);
       await p.goto(B + ki); o.schritte = await p.locator('.gang--3 li:visible').count(); o.signale = await p.locator('#fieldList li:visible').count();
       await p.goto(B + ff); o.linie = await p.locator('.linie li:visible').count(); await c.close(); return JSON.stringify(o); };
     const h = await sicht({ ...devices['iPhone 13'] }), b = await sicht({ viewport: { width: 1440, height: 900 } });
-    ok(h === '{"ablauf":4,"knopf":1,"tage":true,"kette":5,"person":8,"schritte":0,"signale":8,"linie":3}', `${ho} Handy: Ablauf, Tage, Bündel, Signale und Linie vollständig (${h})`);
+    ok(h === '{"ablauf":4,"knopf":1,"tage":true,"kette":5,"person":3,"schritte":0,"signale":8,"linie":3}', `${ho} Handy: Ablauf, Tage, Bündel, Signale und Linie vollständig (${h})`);
     ok(b === '{"ablauf":4,"knopf":0,"tage":true,"kette":5,"person":0,"schritte":3,"signale":8,"linie":3}', `${ho} breit: ausführliche Form unverändert (${b})`); }
   // Fokusfelder am Handy: Reiter in einer Zeile, vier Themen, Details zu und aufklappbar, Knopf verdeckt keinen Namen
   for (const u of ['/fokusfelder', '/en/focus-areas']) for (const w of [320, 360, 390, 430]) {
@@ -251,6 +251,16 @@ const res = []; const ok = (c, m) => res.push((c ? 'OK     ' : 'FEHLER ') + m);
       const zeile = await p.$$eval('[role="tab"]', ts => new Set(ts.map(t => t.offsetTop)).size === 1 && ts.every(t => t.scrollWidth <= t.clientWidth));
       if (!zu && auf && zeile && n.y + n.height <= k.y && await q.locator('.panel__themen li:visible').count() === 4) gut++; }
     ok(gut === 3, `${u} ${w} px: drei Fokusfelder ruhig, Details klappen auf, Name frei (${gut}/3)`); await c.close(); }
+  // Formate am Handy: kurze Reiter, Ergebnis und Preis offen, Ablauf und Zielgruppe klappen auf, eigenes Programm in vier Schritten
+  for (const u of ['/innolab', '/en/innolab']) for (const w of [320, 360, 390, 430]) {
+    const c = await ctxNew({ viewport: { width: w, height: 844 } }); const p = await c.newPage(); await p.goto(B + u, { waitUntil: 'networkidle' }); let gut = 0;
+    for (let i = 0; i < 5; i++) { await p.locator('[role="tab"]').nth(i).click(); const q = p.locator('.panel--drei:visible');
+      const offen = async () => [await q.locator('.route').isVisible(), await q.locator('.objekt').isVisible(), await q.locator('.facts__wer').isVisible()].join();
+      const zu = await offen(); await q.locator('.auf').click(); const auf = await offen();
+      const passt = await p.$$eval('[role="tab"]', (ts, w) => ts.every(t => t.scrollWidth <= t.clientWidth) && (w < 360 || new Set(ts.map(t => t.offsetTop)).size === 1), w);
+      if (zu === 'false,false,false' && auf === 'true,true,true' && passt && await q.locator('.panel__themen li:visible').count() >= 3 && await q.locator('.facts dd b').isVisible()) gut++; }
+    const pr = p.locator('#programm'); const a = [await pr.locator('li b:visible').count(), await pr.locator('li span:visible').count()].join(); await pr.locator('.auf').click(); const b = await pr.locator('li span:visible').count();
+    ok(gut === 5 && a === '4,0' && b === 4, `${u} ${w} px: fünf Formate ruhig, Ablauf klappt auf, vier Schritte mit Fragen (${gut}/5, ${a}, ${b})`); await c.close(); }
   // Schlussband: kein Wort bricht mitten im Wort um (je Wort ein Range; mehr als eine Zeile wäre ein Umbruch im Wort)
   { const bad = [];
     for (const w of [320, 360, 375, 390, 1024]) { const ctx = await ctxNew({ viewport: { width: w, height: 800 } }); const p = await ctx.newPage();

@@ -424,19 +424,34 @@ WENN = {fid: wenn for fid, wenn, _z, _wer in TAFEL}
 ZWISCHENKNOPF = '<p class="nur-handy zwischenknopf"><a class="btn btn--go" href="/kontakt">Erstgespräch buchen</a></p>'
 
 
+# Am Handy zeigen die Reiter nur das kennzeichnende Wort; der volle Name bleibt für Vorleseprogramme und als Überschrift
+REITER_KURZ = {"sprint": "Sprint", "design": "Design", "learning-design": "Learning", "change-leadership": "Change", "scorecard": "Scorecard"}
+
+
+def reiter(name, kurz):
+    """Reitername mit ausblendbarem Rest: „InnoLab Sprint“ wird am Handy zu „Sprint“. name und kurz sind fertiges HTML."""
+    vor, nach = name.split(kurz, 1)
+    rest = lambda t: f'<span class="seg__rest">{t}</span>' if t else ""
+    return f"<span>{rest(vor)}{kurz}{rest(nach)}</span>"
+
+
 def format_panel(f):
+    ergebnis = "".join(f"<li>{esc(t[0].upper() + t[1:])}</li>" for t in dict(f["facts"])["Ergebnis"].split(" · "))
     route = "".join(f"<li><small>{esc(lab.replace(' · ', ': '))}</small><b>{esc(t)}</b></li>" for lab, t, _x in f["ablauf"])
     facts = {k: v for k, v in f["facts"]}
     ein, ein_d, _ = f["einstieg"]
     gruppe = WER[f["id"]] + ("" if WER[f["id"]] == "Projektteam" else " Teilnehmende")
     return f"""<section class="panel panel--drei" role="tabpanel" id="{f["id"]}" aria-labelledby="tab-{f["id"]}">
   <div class="panel__head"><p class="nur-handy panel__wenn">{esc(WENN[f["id"]])}</p><h3>{esc(f["name"])}</h3><p>{esc(f["kind"])}</p></div>
-  <div class="panel__grid">
-    <ol class="route" aria-label="Ablauf">{route}</ol>
+  <div class="panel__grid" data-klapp>
+    <p class="nur-handy panel__label">Ergebnis</p>
+    <ul class="nur-handy panel__themen">{ergebnis}</ul>
+    <p class="team__klapp"><span id="mehr-{f["id"]}">Ablauf und Zielgruppe</span>{auf(f'route-{f["id"]} fuer-{f["id"]}', "mehr-" + f["id"])}</p>
+    <ol class="route" id="route-{f["id"]}" aria-label="Ablauf">{route}</ol>
     {objekt(f["id"])}
     <dl class="facts">
-      <div><dt>Für wen</dt><dd>{esc(facts["Für wen"])}</dd></div>
-      <div><dt>Ergebnis</dt><dd>{esc(facts["Ergebnis"].replace(" · ", ", "))}</dd></div>
+      <div class="facts__wer" id="fuer-{f["id"]}"><dt>Für wen</dt><dd>{esc(facts["Für wen"])}</dd></div>
+      <div class="facts__ergebnis"><dt>Ergebnis</dt><dd>{esc(facts["Ergebnis"].replace(" · ", ", "))}</dd></div>
       <div><dt>Vor Ort</dt><dd>{esc(f["dur"].replace(" vor Ort", ""))}, {esc(gruppe)}</dd></div>
       <div><dt>Festpreis</dt><dd><b>{eur(f["price"])}</b> netto</dd></div>
       <div><dt>Einstieg</dt><dd>{esc(ein)}, {esc(ein_d)}</dd></div>
@@ -463,7 +478,7 @@ def tage_zahl(f):
 
 def preise():
     rows = "".join(
-        f'<tr><th scope="row"><a href="#{f["id"]}">{esc(f["name"])}</a></th><td data-tage="{tage_zahl(f)}">{esc(f["dur"].replace(" vor Ort", ""))}<span class="mobil"> vor Ort</span></td>'
+        f'<tr><th scope="row"><a href="#{f["id"]}">{esc(f["name"])}</a></th><td data-tage="{tage_zahl(f)}">{esc(f["dur"].replace(" vor Ort", ""))}</td>'
         f'<td class="num"><b>{eur(f["price"])}</b></td><td class="num">{esc(f["pp"]) + '<span class="mobil"> pro Person*</span>' if f["pp"] else "Projektpreis"}</td></tr>'
         for f in FORMATS)
     bund = "".join(
@@ -509,7 +524,7 @@ FAQ_FORMATE = [
 
 def formate():
     panels = [format_panel(f) for f in FORMATS]
-    tabs = [(f["id"], esc(f["name"])) for f in FORMATS]
+    tabs = [(f["id"], reiter(esc(f["name"]), REITER_KURZ[f["id"]])) for f in FORMATS]
     prog = "".join(f"<li><b>{esc(n)}</b><span>{esc(q)}</span></li>" for n, q in PROGRAMM)
     body = (
         hero("Fünf Workshop-Formate, bei Ihnen vor Ort.", "Festpreise, klare Abläufe und ein Ergebnis, mit dem Ihr Team weiterarbeitet.",
@@ -539,7 +554,10 @@ def formate():
       <h2 id="programm-title">Oder ein eigenes Programm.</h2>
       <p>Mit Themen aus den <a href="/fokusfelder">drei Fokusfeldern</a>.</p>
     </div>
-    <ol class="stufen">{prog}</ol>
+    <div data-klapp>
+      <p class="team__klapp"><span id="schritte-titel">In vier Schritten</span>{auf("schritte", "schritte-titel")}</p>
+      <ol class="stufen" id="schritte">{prog}</ol>
+    </div>
   </div>
 </section>
 """
@@ -604,7 +622,7 @@ def linie_panel(code, anchor, name, pk):
 
 def fokusfelder():
     # Am Handy zeigt der Reiter nur das erste Wort; der volle Name steht direkt darunter als Überschrift
-    tabs = [(anchor, re.sub(r"^([^\s,]+)(.+)$", r'<span>\1<span class="seg__rest">\2</span></span>', name)) for _c, anchor, name, _t, _p in LINIEN]
+    tabs = [(anchor, reiter(name, re.match(r"[^\s,]+", name)[0])) for _c, anchor, name, _t, _p in LINIEN]
     panels = [linie_panel(code, anchor, name, pk) for code, anchor, name, _t, pk in LINIEN]
     services = [{
         "@type": "Service", "@id": f"{url_of('/fokusfelder')}#{anchor}", "name": name.replace("&amp;", "&"),

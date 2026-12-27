@@ -116,6 +116,7 @@ Abschnitt, Titel und Vorspann enden bei dem Wert, den sie bei 1440 px Fensterbre
 - Preise am Handy: Name und Festpreis in der ersten Zeile, Tage und Preis pro Person in der zweiten; unter 360 px steht der Preis pro Person in einer dritten. Tage als Quadrate (`data-tage`), der Transfertag bei 2 + 1 im Umriss. Bündel als verbundene Stationen (`.kette`), ab 40rem als Satz.
 - Verbund am Handy ab 360 px (`.verbund`): Mutter und Tochter als zwei Felder, verbunden durch Linie und Quadrat.
 - Fokusfelder am Handy (`.panel--fokus`, bis 40rem): drei kurze Reiter in einer Zeile (`.seg__rest` bleibt für Vorleseprogramme), voller Name als Überschrift, vier Themen mit Quadrat, „Inhalte im Detail“ klappt auf, darunter Partner und Termin.
+- Formate am Handy (`.panel--drei`, bis 40rem): fünf kurze Reiter, ab 360 px in einer Zeile; Problem, Name, Ergebnis mit Quadraten; „Ablauf und Zielgruppe“ klappt auf (Ablauf, Beispielaufbau, Für wen); Vor Ort, Festpreis, Einstieg und Terminknopf stehen offen. Preisliste: Tage und Preis pro Person gedämpft. Eigenes Programm: vier Schritte als Raster, die Fragen klappen auf.
 - Leitsatz der Fokusfelder (`.linie`, alle Breiten): Strategie, Führung und Zahlen als drei Quadrate auf einer Linie, darunter der Satz.
 - Personen am Handy ab 360 px (Kontakt, Fokusfelder): Porträt links, Name und Terminknopf rechts daneben.
 - Nur am Handy sichtbar (`.nur-handy`): das Problem über dem Formatnamen und die Zwischenknöpfe. Nur dort ausgeblendet (`.nicht-handy`): die Übersicht auf /innolab, deren Angaben in Reitern und Preisen stehen.
