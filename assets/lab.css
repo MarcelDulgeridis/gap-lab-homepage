@@ -315,11 +315,19 @@ p.feld__themen { max-width: 34ch; color: var(--color-ink-2); font: 400 var(--tex
 }
 @media (max-width: 40rem) {
   .wege { grid-template-columns: minmax(0, 1fr); }
-  .weg { min-height: 7rem; }
+  .weg { min-height: 0; }
+  .weg:not(.weg--go) { gap: var(--space-sm) var(--space-md); padding-block: var(--space-md); }
   .weg b { font-size: clamp(1rem, 5.2vw, 1.5625rem); }
   .weg--go { min-height: 11rem; }
   .weg--go b { font-size: clamp(1.375rem, 7vw, 1.953rem); }
   .weg__wer img { width: 3rem; height: 3rem; }
+}
+/* Handy ab 360 px: E-Mail und Telefon als flache Zeilen, Beschriftung über dem Wert, der Pfeil rechts mittig.
+   Darunter (und bei sehr großer Schrift) bleibt der Wert in voller Breite unter Beschriftung und Pfeil, sonst bräche die Adresse um. */
+@media (min-width: 22.5rem) and (max-width: 40rem) {
+  .weg:not(.weg--go) { grid-template: "label mark" auto "wert mark" auto / minmax(0, 1fr) auto; row-gap: var(--space-2xs); }
+  .weg:not(.weg--go) b { font-size: clamp(1rem, 4.7vw, 1.5625rem); }
+  .weg:not(.weg--go) .pfeil { align-self: center; }
 }
 .schluss .naht { grid-column: 1 / -1; margin-bottom: var(--space-lg); }
 
@@ -921,6 +929,9 @@ html { background: var(--color-paper-2); }
   .feld__mensch { min-height: 0; padding-block-start: calc(6rem + var(--space-md)); padding-inline-start: var(--space-md); }
   .feld__mensch img { inset-block: 0 auto; width: 6rem; height: 6rem; }
   .js .felder--themen .feld h3 { padding-inline-end: 0; padding-block-start: calc(var(--space-xl) + var(--space-sm)); }
+  .weg--go { grid-template: "wer wer" auto "label label" auto "wert mark" 1fr / minmax(0, 1fr) auto; }
+  .weg__wer { justify-self: start; }
+  .weg__wer img { width: 2rem; height: 2rem; }
   .mast__bar { flex-wrap: wrap; row-gap: var(--space-xs); padding-block: var(--space-xs); }
   .ki-demo__row { grid-template-columns: minmax(0, 1fr) auto; }
   .ki-demo__bar { grid-column: 1 / -1; order: 3; }

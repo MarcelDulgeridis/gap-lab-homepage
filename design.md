@@ -109,6 +109,7 @@ Abschnitt, Titel und Vorspann enden bei dem Wert, den sie bei 1440 px Fensterbre
 - Sehr große Browser-Schrift am Handy (Breite bis 19.5rem): Telefonnummern dürfen umbrechen; im Partner-Kästchen (`.feld__mensch`) steht das Porträt über dem Namen.
 - Themen am Handy (bis 40rem, mit Skript): Die drei Kästchen klappen auf und zu, das erste ist offen. Der Knopf (`.feld__auf`) liegt über der Kopfzeile, heißt wie das Fokusfeld und zeigt Plus oder Minus wie die Formate-Tafel. Ohne Skript und ab 40rem steht alles offen, der Wortlaut bleibt vollständig im HTML. Unter 360 px ist der Name eine Stufe kleiner, bei sehr großer Schrift steht das Zeichen über dem Namen.
 - Ablauf am Handy (bis 40rem): schmale Zeilen statt hoher Kästchen. Die Ziffer steht links neben Titel und Satz, die Lücken-Linie bleibt als Kopf jeder Zeile.
+- Schlussband am Handy (360 px bis 40rem): E-Mail und Telefon als flache Zeilen, Beschriftung über dem Wert, der Pfeil rechts mittig. Darunter steht der Wert in voller Breite, sonst bräche die Adresse um. Bei sehr großer Schrift stehen die drei Porträts über der Beschriftung.
 - Nur belegte Angaben. Preise nur auf `/innolab`.
 - Quellen sind `tools/` und `assets/`. Die erzeugten HTML-Dateien und `lab.build.css` werden nie von Hand geändert.
 
