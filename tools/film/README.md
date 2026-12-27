@@ -27,7 +27,7 @@ Ergebnis in `tools/film/abgabe/`: der Film ohne Ton und eine Fassung mit Ton-Ski
 
 ## Ändern
 
-- Look: `LOOK` in `www/film.js` (`a` Papier, `b` Werkstatt, `c` Lichtraum).
+- Look: `LOOK` in `www/film.js`. `a` ist hell mit tief stehender Sonne, `b` hell mit gezeichneten Kanten, `c` der dunkle Lichtraum (Stand des Films). Die Werte stehen in `LOOKS` in `buehne-film.js`.
 - Texte: die `block(...)`-Zeilen in `www/film.js`. Nur Aussagen, die auf der Website stehen.
 - Kamera: die Stützpunkte je Einstellung, `[Zeit, Takt, Kamera, Versatz x, Schleier, Versatz y]`.
 - Nach einer Änderung die betroffenen Bilder in `voll/` löschen; `dreh.js` rendert nur, was fehlt.
