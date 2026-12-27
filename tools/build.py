@@ -210,6 +210,13 @@ def graph_for(page):
     return {"@context": "https://schema.org", "@graph": graph}
 
 
+def kopf_knopf(path):
+    """Nur am Handy nach dem Einstieg sichtbar: der nächste Schritt der Seite, an der Stelle der Sprachwahl."""
+    if path == "/ki-readiness":
+        return '<button class="btn mast__cta" type="button" data-start>Check starten</button>'
+    return f'<a class="btn mast__cta" href="{"#wer-title" if path == "/kontakt" else "/kontakt"}">Termin buchen</a>'
+
+
 def header_html(page, lang="de"):
     links = [("Formate", "/innolab"), ("Fokusfelder", "/fokusfelder"), ("Über uns", "/ueber-uns"), ("KI-Check", "/ki-readiness")]
     items = []
@@ -223,7 +230,7 @@ def header_html(page, lang="de"):
         '<header class="mast"><div class="container mast__bar">'
         '<a class="wm" href="/" aria-label="THE GAP Lab, zur Startseite" translate="no">THE GAP <b>Lab</b></a>'
         f'<nav class="mast__nav" id="mast-menu" aria-label="Hauptnavigation"><ul class="mast__links">{"".join(items)}</ul></nav>'
-        + i18n.lang_cells(page["path"], "de") +
+        + i18n.lang_cells(page["path"], "de") + kopf_knopf(page["path"]) +
         '<button class="mast__toggle" type="button" aria-expanded="false" aria-controls="mast-menu">Menü</button>'
         "</div></header>"
     )

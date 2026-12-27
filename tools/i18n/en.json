@@ -1109,7 +1109,7 @@
  "Teambuilding": "Team building",
  "Teambuilding im Wandel": "Team building during change",
  "Teams über Grenzen hinweg.": "Teams across boundaries.",
- "Termin buchen": "Book an appointment",
+ "Termin buchen": "Book a call",
  "Termin wählen": "Choose a time",
  "Termin wählen <x0/>": "Choose a time <x0/>",
  "The Gap Lab": "The Gap Lab",
@@ -2205,5 +2205,10 @@
  "Strategie-Canvas": "Strategy canvas",
  "Reifegrad-Roadmap": "Maturity roadmap",
  "Entscheidungsvorlage": "Decision paper",
- "In vier Schritten": "In four steps"
+ "In vier Schritten": "In four steps",
+ "Themen": "Topics",
+ "Termin": "Appointment",
+ "Preise": "Prices",
+ "Programm": "Programme",
+ "Fragen": "Questions"
 }

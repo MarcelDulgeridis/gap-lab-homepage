@@ -292,7 +292,7 @@ def home():
   </div>
 </section>
 {branchen_partner()}
-<section class="board board--offen" id="formate" aria-labelledby="formate-title">
+<section class="board board--offen" id="formate" data-label="Formate" aria-labelledby="formate-title">
   <div class="container">
     {naht(2)}
     <div class="board__head">
@@ -306,7 +306,7 @@ def home():
 
 
 
-<section class="sec sec--naht" id="themen" aria-labelledby="themen-title">
+<section class="sec sec--naht" id="themen" data-label="Themen" aria-labelledby="themen-title">
   <div class="container">
     {naht(3)}
     <div class="sec__head">
@@ -316,7 +316,7 @@ def home():
   </div>
 </section>
 
-<section class="board board--offen beleg" id="unterschied" aria-labelledby="unterschied-title">
+<section class="board board--offen beleg" id="unterschied" data-label="Über uns" aria-labelledby="unterschied-title">
   <div class="container">
     {naht(4)}
     <div class="side">
@@ -334,7 +334,7 @@ def home():
   </div>
 </section>
 
-<section class="sec sec--s" id="ablauf" aria-labelledby="ablauf-title">
+<section class="sec sec--s" id="ablauf" data-label="Ablauf" aria-labelledby="ablauf-title">
   <div class="container">
     <div class="sec__head">
       <h2 id="ablauf-title">Vom Erstgespräch zum Transfer.</h2>
@@ -343,7 +343,7 @@ def home():
   </div>
 </section>
 
-<section class="signal" aria-labelledby="ki-title">
+<section class="signal" data-label="KI-Check" aria-labelledby="ki-title">
   <div class="container">
     <div class="signal__text">
       <h2 id="ki-title">Ihr KI-Gap in drei Minuten.</h2>
@@ -385,7 +385,7 @@ def hero(title, lead, actions, hid="hero-title"):
 
 def schluss(text, button="Erstgespräch buchen", href="/kontakt"):
     return f"""
-<section class="sec sec--naht schluss" aria-labelledby="schluss-title">
+<section class="sec sec--naht schluss" data-label="Termin" aria-labelledby="schluss-title">
   <div class="container">
     {naht(7)}
     <h2 class="visually-hidden" id="schluss-title">Erstgespräch.</h2>
@@ -399,7 +399,7 @@ def schluss(text, button="Erstgespräch buchen", href="/kontakt"):
 def fragen(faqs, title="Kurz beantwortet.", sid="fragen", stufe=6):
     items = "".join(f"<details><summary>{q}</summary><div>{a}</div></details>" for q, a in faqs)
     return f"""
-<section class="sec sec--naht" id="{sid}" aria-labelledby="{sid}-title">
+<section class="sec sec--naht" id="{sid}" data-label="Fragen" aria-labelledby="{sid}-title">
   <div class="container fragen">
     {naht(stufe)}
     <h2 id="{sid}-title">{title}</h2>
@@ -485,7 +485,7 @@ def preise():
         f"<li><b>{esc(n)}</b>{kette(BUENDEL_KURZ[n])}<strong>{eur(pr)} <small>statt {eur(was)}</small></strong></li>"
         for n, _t, pr, was in BUNDLES)
     return f"""
-<section class="sec sec--naht" id="preise" aria-labelledby="preise-title">
+<section class="sec sec--naht" id="preise" data-label="Preise" aria-labelledby="preise-title">
   <div class="container">
     {naht(4)}
     <div class="sec__head">
@@ -547,7 +547,7 @@ def formate():
 """
         + preise()
         + f"""
-<section class="sec sec--s band sec--naht" id="programm" aria-labelledby="programm-title">
+<section class="sec sec--s band sec--naht" id="programm" data-label="Programm" aria-labelledby="programm-title">
   <div class="container">
     {naht(5)}
     <div class="sec__head">

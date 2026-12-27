@@ -31,6 +31,43 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
+  // Handy: Nach dem Einstieg zeigt die Kopfzeile, wo man ist, und hält den nächsten Schritt bereit. Sichtbar bis 40rem (Stylesheet)
+  var bar = mast && mast.querySelector(".mast__bar");
+  if (bar) {
+    var ort = document.createElement("span"), weit = document.createElement("span");
+    ort.className = "mast__ort"; weit.className = "mast__weit";
+    ort.setAttribute("aria-hidden", "true"); weit.setAttribute("aria-hidden", "true");
+    bar.appendChild(ort); mast.appendChild(weit);
+    var cur = mast.querySelector('.mast__nav [aria-current="page"]');
+    var seite = cur ? cur.textContent : "";
+    var orte = document.querySelectorAll("main section[data-label]");
+    var knopf = document.querySelector(".hero .actions");
+    var ziele = document.querySelectorAll("main .btn--go, main .weg--go");
+    var offen = false;
+    var lage = function () {
+      offen = false;
+      var kopf = mast.offsetHeight, da = "", still = false;
+      var k = knopf && knopf.getBoundingClientRect();
+      mast.classList.toggle("is-weiter", k && k.height ? k.bottom < kopf : window.scrollY > 200);
+      orte.forEach(function (s) {
+        var r = s.getBoundingClientRect();
+        if (r.height && r.top < window.innerHeight * 0.45 && r.bottom > kopf) da = s.getAttribute("data-label");
+      });
+      ort.textContent = [seite, da].filter(Boolean).join(" / ");
+      // Steht der große Knopf schon im Bild, nimmt sich der kleine oben zurück
+      ziele.forEach(function (z) {
+        var r = z.getBoundingClientRect();
+        if (r.height && r.top >= kopf && r.bottom <= window.innerHeight) still = true;
+      });
+      mast.classList.toggle("is-still", still);
+      weit.style.transform = "scaleX(" + Math.min(1, window.scrollY / Math.max(1, document.documentElement.scrollHeight - window.innerHeight)) + ")";
+    };
+    var melde = function () { if (!offen) { offen = true; requestAnimationFrame(lage); } };
+    window.addEventListener("scroll", melde, { passive: true });
+    window.addEventListener("resize", melde);
+    lage();
+  }
+
   // Aufklappen am Handy (Band, Themen, Werdegang, KI-Auswertung). Ob der Knopf sichtbar ist, regelt das Stylesheet (bis 40rem)
   var klappe = function (btn, open) {
     btn.setAttribute("aria-expanded", open ? "true" : "false");

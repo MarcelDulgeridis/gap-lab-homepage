@@ -88,7 +88,7 @@ const res = []; const ok = (c, m) => res.push((c ? 'OK     ' : 'FEHLER ') + m);
     const ctx = await ctxNew({ ...devices['Pixel 7'], __db: 'fail' }); const p = await ctx.newPage(); const errs = []; p.on('pageerror', e => errs.push(e.message));
     await p.goto(B + u, { waitUntil: 'networkidle' });
     ok((await p.$$eval('#fieldList li', l => l.length)) === 8, `${L}: acht Signale gelistet`);
-    await p.tap('[data-start]'); await p.waitForTimeout(200);
+    await p.tap('main [data-start]'); await p.waitForTimeout(200);
     ok(!(await p.isEnabled('#nextBtn')), `${L}: „Weiter“ gesperrt ohne Antworten`);
     for (let i = 0; i < 8; i++) {
       // „Zurück“ vor der Antwort prüfen: Nach einer vollständigen Antwort blättert der Check nach 450 ms selbst weiter
@@ -113,7 +113,7 @@ const res = []; const ok = (c, m) => res.push((c ? 'OK     ' : 'FEHLER ') + m);
     const ctx2 = await ctxNew({ ...devices['Pixel 7'], __db: 'ok' }); const q = await ctx2.newPage(); const errs2 = []; q.on('pageerror', e => errs2.push(e.message));
     await q.goto(B + u + '?vs=' + vs[1], { waitUntil: 'networkidle' });
     ok(await q.isVisible('#vsBanner'), `${L}: Vergleichslink zeigt Hinweis`);
-    await q.tap('[data-start]'); await q.waitForTimeout(200);
+    await q.tap('main [data-start]'); await q.waitForTimeout(200);
     for (let i = 0; i < 8; i++) { await q.locator('label[for="self2"]').tap(); await q.locator('label[for="team2"]').tap(); await nextOrAuto(q); }
     ok(await q.isVisible('#compare') && /\d/.test(await q.textContent('#cmpDiff')), `${L}: Vergleichsansicht mit Differenz`);
     await q.fill('#email', 'test@example.com'); await q.check('#consent'); await q.tap('#leadBtn'); await q.waitForTimeout(600);
@@ -126,7 +126,7 @@ const res = []; const ok = (c, m) => res.push((c ? 'OK     ' : 'FEHLER ') + m);
     for (const u of ['/', '/innolab', '/fokusfelder', '/ueber-uns', '/kontakt', '/en', '/en/innolab']) { await p.goto(B + u);
       if (!(await p.isVisible('.mast__links a[href*="ueber-uns"], .mast__links a[href*="about-us"]'))) bad.push(u + ' Navigation');
       const all = await p.$$eval('[role=tabpanel]', ps => [ps.length, ps.filter(x => x.offsetParent).length]); if (all[0] !== all[1]) bad.push(u + ' Panels'); }
-    await p.goto(B + '/ki-readiness'); const note = await p.isVisible('.nojs-note'), btn = await p.isVisible('[data-start]');
+    await p.goto(B + '/ki-readiness'); const note = await p.isVisible('.nojs-note'), btn = await p.isVisible('main [data-start]');
     ok(!bad.length && note && !btn, `Ohne JavaScript: Navigation erreichbar, Reiterinhalte sichtbar, KI-Check mit Hinweis ${bad.join(',')}`); await ctx.close(); }
   // Feinschliff: Kopfzeile ohne JavaScript, Menü per Tastatur und bei niedrigem Fenster, Reiter, Sprungziele, KI-Check per Tastatur
   { const ctx = await ctxNew({ viewport: { width: 667, height: 375 }, javaScriptEnabled: false }); const p = await ctx.newPage(); await p.goto(B + '/');
@@ -144,7 +144,7 @@ const res = []; const ok = (c, m) => res.push((c ? 'OK     ' : 'FEHLER ') + m);
     ok((await p.textContent('[role=tab][aria-selected=true]')) === vor, 'Formate: Sprung zu den Festpreisen lässt den gewählten Reiter stehen');
     await p.goto(B + '/ueber-uns#oliver-meschkat'); await p.waitForTimeout(250); const ab = await p.evaluate(() => document.getElementById('oliver-meschkat').getBoundingClientRect().top - document.querySelector('.mast').getBoundingClientRect().bottom);
     ok(ab > 0 && ab < 60, `Über uns: Sprungziel direkt unter der Kopfzeile (${Math.round(ab)} px)`); await ctx.close(); }
-  { const ctx = await ctxNew({ viewport: { width: 390, height: 700 } }); const p = await ctx.newPage(); await p.goto(B + '/ki-readiness'); await p.click('[data-start]'); await p.waitForTimeout(200);
+  { const ctx = await ctxNew({ viewport: { width: 390, height: 700 } }); const p = await ctx.newPage(); await p.goto(B + '/ki-readiness'); await p.click('main [data-start]'); await p.waitForTimeout(200);
     await p.focus('#self0'); await p.keyboard.press('ArrowRight'); await p.keyboard.press('ArrowRight');
     ok((await p.evaluate(() => document.activeElement.id)) === 'self2' && await p.isChecked('#self2'), 'KI-Check per Tastatur: Fokus bleibt nach der Antwort in der Skala');
     await p.focus('#team0'); await p.evaluate(() => window.scrollBy(0, 500)); await p.keyboard.press('ArrowRight'); await p.waitForTimeout(700);
@@ -230,8 +230,8 @@ const res = []; const ok = (c, m) => res.push((c ? 'OK     ' : 'FEHLER ') + m);
     await p.tap('.zwischenknopf [data-start]'); await p.waitForTimeout(300); ok(await p.evaluate(() => !document.getElementById('viewQuestion').hidden) && await p.isVisible('.letter__direkt'), '/ki-readiness Handy: „Check starten“ nach den acht Signalen startet den Check, E-Mail und Telefon dann wieder im Fuß');
     for (const u of ['/impressum', '/datenschutz']) { await p.goto(B + u, { waitUntil: 'networkidle' }); ok(await p.isVisible('.letter__direkt'), `${u} Handy: E-Mail und Telefon im Fuß`); }
     await p.goto(B + '/innolab', { waitUntil: 'networkidle' }); const tabs = p.locator('[data-switch] [role="tab"]'); let gut = 0;
-    for (let i = 0; i < 5; i++) { await tabs.nth(i).tap(); if (await p.locator('.panel__wenn:visible').count() === 1 && await p.locator('.panel .zwischenknopf a[href="/kontakt"]:visible').count() === 1) gut++; }
-    ok(gut === 5 && await p.locator('.preise td.num:nth-child(3):visible').count() === 5, `/innolab Handy: je Reiter Problem und Terminknopf (${gut} von 5), fünf Festpreise offen`); await c.close(); }
+    await p.evaluate(() => document.querySelector('[data-switch]').scrollIntoView()); await p.waitForTimeout(150); for (let i = 0; i < 5; i++) { await tabs.nth(i).tap(); if (await p.locator('.panel__wenn:visible').count() === 1 && await p.locator('.mast__cta[href="/kontakt"]:visible').count() === 1) gut++; }
+    ok(gut === 5 && await p.locator('.preise td.num:nth-child(3):visible').count() === 5, `/innolab Handy: je Reiter Problem, Terminknopf in der Kopfzeile (${gut} von 5), fünf Festpreise offen`); await c.close(); }
   // Handy: verdichtete Bausteine zeigen ihre Angaben offen, breit bleibt die ausführliche Form
   for (const [ho, inno, ki, ff] of [['/', '/innolab', '/ki-readiness', '/fokusfelder'], ['/en', '/en/innolab', '/en/ai-readiness', '/en/focus-areas']]) {
     const sicht = async (opt) => { const c = await ctxNew(opt); const p = await c.newPage(); const o = {};
@@ -240,7 +240,7 @@ const res = []; const ok = (c, m) => res.push((c ? 'OK     ' : 'FEHLER ') + m);
       await p.goto(B + ki); o.schritte = await p.locator('.gang--3 li:visible').count(); o.signale = await p.locator('#fieldList li:visible').count();
       await p.goto(B + ff); o.linie = await p.locator('.linie li:visible').count(); await c.close(); return JSON.stringify(o); };
     const h = await sicht({ ...devices['iPhone 13'] }), b = await sicht({ viewport: { width: 1440, height: 900 } });
-    ok(h === '{"ablauf":4,"knopf":1,"tage":true,"kette":5,"person":3,"schritte":0,"signale":8,"linie":3}', `${ho} Handy: Ablauf, Tage, Bündel, Signale und Linie vollständig (${h})`);
+    ok(h === '{"ablauf":4,"knopf":0,"tage":true,"kette":5,"person":3,"schritte":0,"signale":8,"linie":3}', `${ho} Handy: Ablauf, Tage, Bündel, Signale und Linie vollständig (${h})`);
     ok(b === '{"ablauf":4,"knopf":0,"tage":true,"kette":5,"person":0,"schritte":3,"signale":8,"linie":3}', `${ho} breit: ausführliche Form unverändert (${b})`); }
   // Fokusfelder am Handy: Reiter in einer Zeile, vier Themen, Details zu und aufklappbar, Knopf verdeckt keinen Namen
   for (const u of ['/fokusfelder', '/en/focus-areas']) for (const w of [320, 360, 390, 430]) {
@@ -251,6 +251,18 @@ const res = []; const ok = (c, m) => res.push((c ? 'OK     ' : 'FEHLER ') + m);
       const zeile = await p.$$eval('[role="tab"]', ts => new Set(ts.map(t => t.offsetTop)).size === 1 && ts.every(t => t.scrollWidth <= t.clientWidth));
       if (!zu && auf && zeile && n.y + n.height <= k.y && await q.locator('.panel__themen li:visible').count() === 4) gut++; }
     ok(gut === 3, `${u} ${w} px: drei Fokusfelder ruhig, Details klappen auf, Name frei (${gut}/3)`); await c.close(); }
+  // Kopfzeile am Handy: oben Sprachwahl, nach dem Einstieg Ort und nächster Schritt in einer Zeile, Sprachwahl im offenen Menü; breit unverändert
+  for (const [u, ort, ziel] of [['/', 'Themen', '/kontakt'], ['/innolab', 'Formate / Preise', '/kontakt'], ['/en/innolab', 'Formats / Prices', '/en/contact'], ['/kontakt', 'Erstgespräch / Fragen', '#wer-title']]) for (const w of [320, 360, 430, 1440]) {
+    const c = await ctxNew({ viewport: { width: w, height: 760 }, reducedMotion: 'reduce' }); const p = await c.newPage(); await p.goto(B + u, { waitUntil: 'networkidle' });
+    const da = async () => [await p.isVisible('.lang'), await p.isVisible('.mast__cta')].join(); const oben = await da();
+    await p.evaluate((l) => { const s = [...document.querySelectorAll('main section[data-label]')].find(x => x.dataset.label === l); scrollTo(0, s.getBoundingClientRect().top + scrollY - 100); }, ort.split(' / ').pop()); await p.waitForTimeout(150); const unten = await da();
+    if (w === 1440) { ok(oben === 'true,false' && unten === 'true,false' && !(await p.isVisible('.mast__ort')), `${u} breit: Kopfzeile unverändert`); await c.close(); continue; }
+    const m = await p.evaluate(() => { const r = q => document.querySelector(q).getBoundingClientRect(); return { h: r('.mast').height, frei: r('.mast__cta').left - Math.max(r('.wm').right, r('.mast__ort').right), rand: r('.mast__ort').left - r('.wm').left }; });
+    const t = (await p.textContent('.mast__ort')).trim(), z = await p.getAttribute('.mast__cta', 'href'); await p.click('.mast__toggle'); const menu = await da();
+    ok(oben === 'true,false' && unten === 'false,true' && menu === 'true,false' && t === ort && z === ziel && m.h <= 74 && m.frei >= 4 && Math.abs(m.rand) < 1, `${u} ${w} px: Kopfzeile zeigt „${t}“ und den nächsten Schritt (${JSON.stringify(m)}, ${oben} ${unten} ${menu})`); await c.close(); }
+  for (const u of ['/ki-readiness', '/en/ai-readiness']) { const c = await ctxNew({ ...devices['iPhone 13'] }); const p = await c.newPage(); await p.goto(B + u, { waitUntil: 'networkidle' });
+    await p.evaluate(() => scrollTo(0, 1500)); await p.waitForTimeout(150); await p.tap('.mast__cta'); await p.waitForTimeout(300);
+    ok(await p.evaluate(() => !document.getElementById('viewQuestion').hidden) && !(await p.isVisible('.mast__cta')), `${u} Handy: der Knopf in der Kopfzeile startet den Check und ist dann weg`); await c.close(); }
   // Formate am Handy: kurze Reiter, Ergebnis und Preis offen, Ablauf und Zielgruppe klappen auf, eigenes Programm in vier Schritten
   for (const u of ['/innolab', '/en/innolab']) for (const w of [320, 360, 390, 430]) {
     const c = await ctxNew({ viewport: { width: w, height: 844 } }); const p = await c.newPage(); await p.goto(B + u, { waitUntil: 'networkidle' }); let gut = 0;
