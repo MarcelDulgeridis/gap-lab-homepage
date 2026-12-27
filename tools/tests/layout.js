@@ -1,7 +1,8 @@
-// Layoutprüfung im Browser: jede Seite der Sitemap und die Fehlerseite in sechs Breiten.
+// Layoutprüfung im Browser: jede Seite der Sitemap und die Fehlerseite in sieben Breiten.
 // Geprüft wird: kein waagerechter Überlauf, keine Konsolen- oder Skriptfehler, keine fehlgeschlagenen und keine
 // fremden Anfragen; bei 1440 px Zielgrößen ab 24 px (WCAG 2.5.8), bei 320 px kein abgeschnittener Text mit
-// vergrößerten Textabständen (WCAG 1.4.12).
+// vergrößerten Textabständen (WCAG 1.4.12); am Handy (320, 375, 390 px) darf kein Text über den rechten Rand laufen
+// (overflow-x: clip verbirgt das vor der Überlaufprüfung).
 // Aufruf: python3 tools/serve.py 8960 &   dann   node tools/tests/layout.js   (Exit-Code 1 bei Befunden)
 // Braucht Playwright mit Chromium. Liegt in tools/ und wird nicht ausgeliefert (.vercelignore).
 const { chromium } = require('playwright');
@@ -9,7 +10,7 @@ const fs = require('fs');
 const path = require('path');
 
 const BASE = process.env.BASE || 'http://localhost:8960';
-const BREITEN = [320, 390, 768, 1024, 1440, 1920];
+const BREITEN = [320, 375, 390, 768, 1024, 1440, 1920];
 const sitemap = fs.readFileSync(path.join(__dirname, '..', '..', 'sitemap.xml'), 'utf8');
 const SEITEN = [...sitemap.matchAll(/<loc>https:\/\/www\.gap-lab\.de([^<]*)<\/loc>/g)].map((m) => m[1] || '/').concat('/404');
 const ABSTAENDE = '* { line-height: 1.5 !important; letter-spacing: 0.12em !important; word-spacing: 0.16em !important; } p { margin-bottom: 2em !important; }';
@@ -51,6 +52,7 @@ const abgeschnitten = () => {
       const ueber = await p.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
       if (ueber > 0) meldungen.push(`Überlauf ${ueber} px`);
       if (breite === 1440) (await p.evaluate(kleineZiele)).forEach((z) => meldungen.push('Ziel kleiner als 24 px: ' + z));
+      if (breite < 500) (await p.evaluate(abgeschnitten)).forEach((t) => meldungen.push('Text über dem rechten Rand: ' + t));
       if (breite === 320) {
         await p.addStyleTag({ content: ABSTAENDE });
         (await p.evaluate(abgeschnitten)).forEach((t) => meldungen.push('Mit Textabständen abgeschnitten: ' + t));

@@ -431,6 +431,16 @@ p.feld__themen { max-width: 34ch; color: var(--color-ink-2); font: 400 var(--tex
 .team__links a:hover { color: var(--color-accent); }
 .team__links a:focus-visible { outline: 2px solid var(--color-focus); outline-offset: var(--space-3xs); }
 @media (max-width: 60rem) { .team img { grid-column: 1 / span 4; } .team__name { grid-column: 5 / -1; } .team__text { grid-column: 1 / -1; } }
+/* Handy: Porträt und Name bleiben nebeneinander, der Terminknopf steht darunter über die ganze Breite.
+   In der schmalen Namensspalte lief die längste Beschriftung („Termin per E-Mail anfragen“) über den rechten Rand. */
+@media (max-width: 40rem) {
+  .team li { grid-template-rows: auto 1fr; }
+  .team img { grid-row: 1 / span 2; }
+  .team__name { display: contents; }
+  .team__name h3, .team__name p { grid-column: 5 / -1; }
+  .team__name p { margin-top: calc(var(--space-xs) - var(--space-lg)); }
+  .team__name .btn { grid-column: 1 / -1; justify-self: stretch; margin-top: 0; }
+}
 
 /* ---------- Statement auf dem Nachtband ---------- */
 .board--quiet { padding-block: var(--section-gap-s); }
