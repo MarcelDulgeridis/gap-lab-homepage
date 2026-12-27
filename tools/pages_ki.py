@@ -4,7 +4,7 @@ import json
 import os
 
 from helpers import esc
-from lab_pages import wege
+from lab_pages import wege, pfeil
 
 HERE = os.path.dirname(__file__)
 
@@ -25,7 +25,7 @@ def ki_readiness():
         for q, a in json.loads(_read("ki_readiness_faq.json"))
     ) + ('<p class="ki-more">Mehr von THE GAP Lab: <a href="/innolab">die fünf Formate</a>, '
          '<a href="/fokusfelder">die Fokusfelder</a> und <a href="/kontakt">das Erstgespräch</a>.</p></div>')
-    start = '<button class="weg weg--go" type="button" data-start><span>Drei Minuten</span><b>Check starten</b></button>'
+    start = '<button class="weg weg--go" type="button" data-start><span>Drei Minuten</span><b>Check starten</b>' + pfeil() + '</button>'
     body = _read("ki_readiness_body.html").replace("{{FAQ}}", faq_html).replace("{{WEGE}}", wege(start))
     return {
         "path": "/ki-readiness", "short": "KI-Readiness",

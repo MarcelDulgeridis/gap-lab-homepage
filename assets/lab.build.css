@@ -259,22 +259,30 @@ p.feld__themen { max-width: 34ch; color: var(--color-ink-2); font: 400 var(--tex
   .feld__wer img, .felder--gross .feld__wer img { width: 72px; height: 72px; }
 }
 
-/* Startseite: je Fokusfeld ein Kästchen. Oben der Name und der Partner, darunter die vier Themen nebeneinander */
+/* Startseite: je Fokusfeld zwei Kästchen nebeneinander. Links der Name mit den vier Themen (violettes Quadrat),
+   rechts der Partner: Porträt über die ganze Höhe, Name und der Knopf zum Erstgespräch. Die rechte Spalte ist
+   in allen drei Zeilen gleich breit, damit Porträts und Namen in einer Flucht stehen. */
 .felder--themen { display: grid; gap: var(--space-xs); border-top: 0; }
-.felder--themen .feld { grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-xl) var(--gap-columns); padding: var(--space-lg) var(--space-lg) var(--space-xl); border-bottom: 0; background: var(--color-paper-2); }
-.felder--themen .feld h3 { grid-column: 1; font-size: var(--text-3xl); letter-spacing: -0.03em; }
-.felder--themen .feld__wer { grid-column: 2; grid-row: 1; gap: var(--space-sm); }
-.felder--themen .feld__wer img { width: 64px; height: 64px; }
-.felder--themen .feld__themen { grid-column: 1 / -1; grid-row: 2; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-md) var(--gap-columns); }
-.felder--themen .feld__themen li { padding-top: var(--space-sm); border-top: 2px solid var(--color-ink); text-wrap: balance; }
+.felder--themen .feld { grid-template-columns: minmax(0, 1fr) 24rem; gap: var(--space-xs); align-items: stretch; padding: 0; border-bottom: 0; }
+.feld__kern { display: grid; align-content: space-between; gap: var(--space-xl); padding: var(--space-lg); background: var(--color-paper-2); }
+.felder--themen .feld h3 { grid-column: auto; font-size: var(--text-3xl); letter-spacing: -0.03em; }
+.felder--themen .feld__themen { grid-column: auto; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-sm) var(--gap-columns); font: 500 var(--text-md)/1.3 var(--font-display); }
+.felder--themen .feld__themen li { display: flex; align-items: baseline; gap: var(--space-sm); text-wrap: balance; }
+.felder--themen .feld__themen li::before { content: ""; flex: none; width: var(--space-xs); height: var(--space-xs); background: var(--color-accent); }
+.feld__mensch { position: relative; display: grid; align-content: space-between; justify-items: start; gap: var(--space-md); min-height: 10.5rem; padding: var(--space-lg) var(--space-md) var(--space-lg) calc(9.5rem + var(--space-lg)); background: var(--color-paper-2); }
+.feld__mensch img { position: absolute; inset-block: 0; inset-inline-start: 0; width: 9.5rem; height: 100%; object-fit: cover; }
+.feld__name { color: var(--color-ink); font: 500 var(--text-lg)/1.2 var(--font-display); letter-spacing: -0.01em; text-decoration: none; text-wrap: balance; }
+.feld__name:hover { color: var(--color-accent); text-decoration: underline; text-decoration-thickness: var(--rule-ctl); text-underline-offset: 0.2em; }
+.feld__name:focus-visible { outline: 2px solid var(--color-focus); outline-offset: var(--space-2xs); }
+@media (max-width: 80rem) { .felder--themen .feld__themen { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 60rem) {
-  .felder--themen .feld { grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); padding: var(--space-lg); }
+  .felder--themen .feld { grid-template-columns: minmax(0, 1fr); }
   .felder--themen .feld h3 { font-size: var(--text-2xl); }
-  .felder--themen .feld__themen { grid-row: auto; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .felder--themen .feld__wer { grid-column: 1; grid-row: auto; }
-  .felder--themen .feld__wer img { width: 56px; height: 56px; }
+  .feld__kern { gap: var(--space-lg); }
+  .feld__mensch { min-height: 8rem; padding-inline-start: calc(8rem + var(--space-lg)); }
+  .feld__mensch img { width: 8rem; }
 }
-@media (max-width: 30rem) { .felder--themen .feld__themen { grid-template-columns: minmax(0, 1fr); gap: var(--space-sm); } }
+@media (max-width: 30rem) { .felder--themen .feld__themen { grid-template-columns: minmax(0, 1fr); } }
 
 /* ---------- Aus Hochschule und Praxis: dunkles Band, links der Satz, rechts vier Belege im Raster ---------- */
 .side > .sec__head p { margin-top: var(--space-lg); max-width: 22ch; color: var(--color-accent-night); font: 500 var(--text-2xl)/1.15 var(--font-display); letter-spacing: -0.02em; text-wrap: balance; }
@@ -326,52 +334,65 @@ p.feld__themen { max-width: 34ch; color: var(--color-ink-2); font: 400 var(--tex
 /* ---------- Abschluss: Statement ---------- */
 .schluss .container { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--space-xl) var(--gap-columns); }
 .statement { grid-column: 1 / span 10; margin: 0; font: 500 var(--text-section)/1.02 var(--font-display); letter-spacing: -0.03em; text-wrap: balance; max-width: 30ch; }
-.wege { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) minmax(0, 1fr); gap: var(--space-xs); margin: 0; padding: 0; list-style: none; }
+/* Drei Wege: links groß die Hauptaktion auf Tinte mit den drei Partnern, rechts gestapelt E-Mail und Telefon.
+   Jedes Kästchen trägt oben rechts bzw. unten rechts einen Pfeil im Rahmen als Zeichen, dass es sich öffnet. */
+.wege { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); grid-template-rows: repeat(2, minmax(0, 1fr)); gap: var(--space-xs); margin: 0; padding: 0; list-style: none; }
 .wege li { display: grid; }
-.weg { display: grid; align-content: space-between; gap: var(--space-xl); min-height: 11rem; padding: var(--space-lg); border: 0; border-radius: 0; background: var(--color-paper-2); color: var(--color-ink); font: inherit; text-align: left; text-decoration: none; cursor: pointer; transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out); }
-.weg span { color: var(--color-muted); font: 500 var(--text-md)/1.2 var(--font-display); transition: color var(--dur-micro) var(--ease-out); }
-.weg b { font: 500 clamp(1.25rem, 1.75vw, 1.5625rem)/1.15 var(--font-display); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
-.weg--go { background: var(--color-night); color: var(--color-on-night); }
+.wege li:first-child { grid-row: 1 / -1; }
+.weg { display: grid; grid-template: "label mark" auto "wert wert" 1fr / minmax(0, 1fr) auto; gap: var(--space-lg) var(--space-md); min-height: 8.5rem; padding: var(--space-lg); border: 0; border-radius: 0; background: var(--color-paper-2); color: var(--color-ink); font: inherit; text-align: left; text-decoration: none; cursor: pointer; transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out); }
+.weg span { grid-area: label; color: var(--color-muted); font: 500 var(--text-md)/1.2 var(--font-display); transition: color var(--dur-micro) var(--ease-out); }
+.weg b { grid-area: wert; align-self: end; font: 500 var(--text-xl)/1.15 var(--font-display); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.pfeil { grid-area: mark; box-sizing: border-box; width: var(--space-xl); height: var(--space-xl); padding: var(--space-sm); box-shadow: inset 0 0 0 var(--rule-ctl) currentColor; transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out); }
+.weg--go { grid-template: "label wer" auto "wert mark" 1fr / minmax(0, 1fr) auto; min-height: 17.5rem; background: var(--color-night); color: var(--color-on-night); }
 .weg--go span { color: var(--color-accent-night); }
-.weg--go b { font-size: var(--text-2xl); }
+.weg--go b { font-size: var(--text-section); line-height: 1.02; letter-spacing: -0.03em; }
+.weg--go .pfeil { align-self: end; justify-self: end; }
+.weg__wer { justify-self: end; }
+.weg__wer { grid-area: wer; display: flex; gap: var(--space-3xs); }
+.weg__wer img { width: 4rem; height: 4rem; object-fit: cover; }
 .weg:hover { background: var(--color-accent); color: var(--color-accent-ink); }
 .weg:hover span { color: var(--color-accent-ink); }
+.weg:hover .pfeil { background: var(--color-accent-ink); color: var(--color-accent); box-shadow: none; }
 .weg:active { background: var(--color-accent-deep); color: var(--color-accent-ink); }
 .weg:focus-visible { outline: 2px solid var(--color-focus); outline-offset: var(--space-3xs); }
 @media (max-width: 60rem) {
-  .wege { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .wege li:first-child { grid-column: 1 / -1; }
-  .weg { min-height: 8rem; gap: var(--space-lg); }
+  .wege { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: none; }
+  .wege li:first-child { grid-column: 1 / -1; grid-row: auto; }
+  .weg--go { min-height: 13rem; }
   .weg b { font-size: clamp(1rem, 2.6vw, 1.5625rem); }
+  .weg--go b { font-size: var(--text-section); }
 }
 @media (max-width: 40rem) {
   .wege { grid-template-columns: minmax(0, 1fr); }
-  .weg { min-height: 0; }
+  .weg { min-height: 7rem; }
   .weg b { font-size: clamp(1rem, 5.2vw, 1.5625rem); }
+  .weg--go { min-height: 11rem; }
+  .weg--go b { font-size: var(--text-2xl); }
+  .weg__wer img { width: 3rem; height: 3rem; }
 }
-@media (max-width: 60rem) { .weg--go b { font-size: var(--text-xl); } }
 .schluss .naht { grid-column: 1 / -1; margin-bottom: var(--space-lg); }
 
-/* ---------- Fuß: Briefschluss ---------- */
-.letter { padding-block: var(--space-2xl) var(--space-xl); background: var(--color-paper-2); }
-.letter .container { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--space-xl) var(--gap-columns); }
-.letter__sign { grid-column: 1 / span 6; margin: 0; font-size: var(--text-lead); line-height: 1.45; }
-.letter__sign b { display: block; margin-top: var(--space-sm); }
-.letter__direkt { display: flex; flex-wrap: wrap; gap: var(--space-2xs) var(--space-lg); margin-top: var(--space-sm); font-size: var(--text-md); }
-.letter__direkt a { padding-block: var(--space-2xs); color: var(--color-ink); }
-.letter__direkt a:hover { color: var(--color-accent); }
-.letter__direkt a:focus-visible { outline: 2px solid var(--color-focus); outline-offset: var(--space-3xs); }
-.letter__nav { grid-column: 7 / span 6; }
-.letter__nav ul { columns: 2; column-gap: var(--gap-columns); margin: 0; padding: 0; list-style: none; }
-.letter__nav li { break-inside: avoid; }
-.letter__nav a { display: inline-flex; align-items: center; min-height: 36px; color: var(--color-ink); text-decoration: none; white-space: nowrap; }
-.letter__nav a:hover { color: var(--color-accent); text-decoration: underline; }
-.letter__nav a:focus-visible { outline: 2px solid var(--color-focus); outline-offset: var(--space-3xs); }
-.letter__legal { grid-column: 1 / -1; padding-top: var(--space-md); border-top: var(--rule-hair) solid var(--color-rule); color: var(--color-muted); font-size: var(--text-sm); }
-/* Schmaler Desktop: die Navigation braucht eine Spalte mehr, sonst ragt der längste Eintrag über die Kante */
-@media (max-width: 72rem) { .letter__sign { grid-column: 1 / span 5; } .letter__nav { grid-column: 6 / span 7; } }
-@media (max-width: 60rem) { .letter__sign, .letter__nav { grid-column: 1 / -1; } }
-@media (max-width: 40rem) { .letter__nav ul { columns: 1; } }
+/* ---------- Fuß auf Tinte: links Wortmarke, Gruß und direkte Wege, rechts die Links in drei Gruppen ---------- */
+.letter { padding-block: var(--space-3xl) var(--space-xl); background: var(--color-night); color: var(--color-on-night); }
+.letter .container { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--space-2xl) var(--gap-columns); }
+.letter__kopf { grid-column: 1 / span 5; display: grid; align-content: start; justify-items: start; gap: var(--space-lg); }
+.letter__wm { color: var(--color-on-night); font: 500 var(--text-section)/1 var(--font-display); letter-spacing: -0.03em; text-decoration: none; }
+.letter__wm b { color: var(--color-accent-night); font-weight: 500; }
+.letter__sign { margin: 0; max-width: 36ch; color: var(--color-on-night-muted); font-size: var(--text-lead); line-height: 1.45; }
+.letter__sign b { display: block; color: var(--color-on-night); font-weight: 400; }
+.letter__direkt { display: flex; flex-wrap: wrap; gap: var(--space-2xs) var(--space-lg); margin: 0; font: 500 var(--text-lg)/1.3 var(--font-display); font-variant-numeric: tabular-nums; }
+.letter__direkt a { padding-block: var(--space-2xs); color: var(--color-on-night); text-underline-offset: 0.25em; }
+.letter__direkt a:hover, .letter__nav a:hover, .letter__wm:hover b { color: var(--color-accent-night); }
+.letter__nav { grid-column: 7 / span 6; display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1.5fr) minmax(0, 1fr); gap: var(--space-xl) var(--gap-columns); align-content: start; }
+.letter__nav p { margin: 0 0 var(--space-sm); padding-bottom: var(--space-sm); border-bottom: var(--rule-hair) solid var(--color-night-rule); color: var(--color-on-night-muted); font: 500 var(--text-sm)/1.2 var(--font-display); }
+.letter__nav ul { margin: 0; padding: 0; list-style: none; }
+.letter__nav a { display: inline-flex; align-items: center; min-height: 36px; color: var(--color-on-night); text-decoration: none; }
+.letter__nav a:hover { text-decoration: underline; text-underline-offset: 0.25em; }
+.letter a:focus-visible { outline: 2px solid var(--color-focus-night); outline-offset: var(--space-3xs); }
+.letter__legal { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-xs) var(--space-lg); margin: 0; padding-top: var(--space-md); border-top: var(--rule-hair) solid var(--color-night-rule); color: var(--color-on-night-muted); font-size: var(--text-sm); }
+@media (max-width: 72rem) { .letter__kopf { grid-column: 1 / span 5; } .letter__nav { grid-column: 6 / span 7; } }
+@media (max-width: 60rem) { .letter { padding-top: var(--space-2xl); } .letter__kopf, .letter__nav { grid-column: 1 / -1; } }
+@media (max-width: 40rem) { .letter__nav { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
 /* ---------- Formatwahl und Linienwahl (Switcher) ---------- */
 .switch:not(.is-live) .seg { display: none; }
@@ -408,14 +429,15 @@ p.feld__themen { max-width: 34ch; color: var(--color-ink-2); font: 400 var(--tex
 .facts a { padding-block: var(--space-3xs); }
 .facts a:focus-visible { outline: 2px solid var(--color-focus); outline-offset: var(--space-3xs); }
 .facts--ink a:focus-visible { outline-color: var(--color-accent-night); }
-.person { grid-column: 9 / span 4; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-md); align-items: start; color: var(--color-ink); text-decoration: none; }
+.person-box { grid-column: 9 / span 4; display: grid; justify-items: start; gap: var(--space-lg); padding: var(--space-lg); background: var(--color-paper-2); }
+.person { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-md); align-items: start; color: var(--color-ink); text-decoration: none; }
 .person img { width: 112px; height: 112px; object-fit: cover; outline: var(--rule-hair) solid color-mix(in oklab, var(--color-ink) 10%, transparent); outline-offset: -1px; }
 .person b { display: block; }
 .person small { display: block; margin-top: var(--space-2xs); line-height: 1.45; }
 .person:hover b { color: var(--color-accent); text-decoration: underline; }
 .person:focus-visible { outline: 2px solid var(--color-focus); outline-offset: var(--space-2xs); }
 @media (max-width: 60rem) {
-  .panel__head h3, .panel__head p, .route, .facts, .facts--themen, .person { grid-column: 1 / -1; }
+  .panel__head h3, .panel__head p, .route, .facts, .facts--themen, .person-box { grid-column: 1 / -1; }
   .seg button { flex-basis: 45%; }
   .facts > div { grid-template-columns: minmax(0, 1fr); gap: var(--space-2xs); }
 }
@@ -481,6 +503,7 @@ p.feld__themen { max-width: 34ch; color: var(--color-ink-2); font: 400 var(--tex
 .team img { grid-column: 1 / span 2; width: 100%; aspect-ratio: 1; object-fit: cover; outline: var(--rule-hair) solid color-mix(in oklab, var(--color-ink) 10%, transparent); outline-offset: -1px; }
 .team__name { grid-column: 3 / span 4; display: grid; gap: var(--space-xs); }
 .team__name p { color: var(--color-muted); font-size: var(--text-sm); }
+.team__name .btn { justify-self: start; margin-top: var(--space-md); }
 .team__text { grid-column: 7 / span 5; display: grid; gap: var(--space-md); }
 .team__links { display: flex; flex-wrap: wrap; gap: var(--space-lg); }
 .team__links a { color: var(--color-ink); font-family: var(--font-display); font-weight: 500; }
@@ -594,43 +617,38 @@ main .kic :is(.panel, .teamx) .opt input:focus-visible + label { outline-color: 
 main .kic .field input:focus, main .kic .field select:focus { box-shadow: none; }
 main .kic .field input:focus-visible, main .kic .field select:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 
-/* Startseite: Branchen, Partner und Implementierungspartner, dunkel, drei Spalten mit Haarlinien */
-.duo { background: var(--color-night-2); color: var(--color-on-night); border-block: var(--rule-hair) solid var(--color-night-rule); padding-block: var(--space-2xl); }
-.duo__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr) minmax(0, 1.2fr); }
-.duo__col { padding-inline: var(--space-xl); border-left: var(--rule-hair) solid var(--color-night-rule); }
-.duo__col:first-child { padding-inline-start: 0; border-left: 0; }
-.duo__col:last-child { padding-inline-end: 0; }
-.duo h2 { margin: 0 0 var(--space-md); color: var(--color-on-night-muted); font: 500 var(--text-md)/1.2 var(--font-display); letter-spacing: 0; }
-.duo__list { display: flex; flex-wrap: wrap; gap: var(--space-xs) var(--space-lg); margin: 0; padding: 0; list-style: none; }
-.duo__list li { display: inline-flex; align-items: flex-start; gap: var(--space-xs); color: var(--color-on-night); font: 300 var(--text-lg)/1.3 var(--font-display); }
-.duo__list li::before { content: ""; flex: none; width: 6px; height: 6px; margin-top: 0.55em; background: var(--color-accent-night); }
+/* Startseite: Branchen, Partner und Implementierungspartner als drei Kästchen direkt unter der Lücken-Grafik.
+   Zwei Kästchen auf Tinte mit Zeilen und violettem Quadrat, das dritte hell: Das Logo von Replain ist dunkel. */
+.duo { background: var(--color-night); color: var(--color-on-night); padding-block: 0 var(--space-2xl); }
+.duo__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) minmax(0, 1.3fr); gap: var(--space-xs); }
+.duo__col { display: grid; align-content: start; gap: var(--space-lg); padding: var(--space-lg); background: var(--color-night-2); }
+.duo h2 { margin: 0; color: var(--color-on-night); font: 500 var(--text-xl)/1.1 var(--font-display); letter-spacing: -0.02em; }
+.duo__list { display: grid; margin: 0; padding: 0; list-style: none; }
+.duo__list li { display: flex; align-items: baseline; gap: var(--space-sm); padding-block: var(--space-xs); border-top: var(--rule-hair) solid var(--color-night-rule); color: var(--color-on-night); font: 300 var(--text-lg)/1.3 var(--font-display); }
+.duo__list li::before { content: ""; flex: none; width: 6px; height: 6px; background: var(--color-accent-night); transform: translateY(-0.18em); }
 .duo__list a { color: inherit; text-decoration: none; }
 .duo__list a:hover { color: var(--color-accent-night); text-decoration: underline; text-underline-offset: .2em; }
-.duo__list a:focus-visible, .duo__impl a:focus-visible { outline: 2px solid var(--color-focus-night); outline-offset: var(--space-3xs); }
+.duo__list a:focus-visible { outline: 2px solid var(--color-focus-night); outline-offset: var(--space-3xs); }
 .duo__list .is-platzhalter { color: var(--color-on-night-muted); }
-/* Das Partnerlogo ist einfarbig Petrol: Es steht unverändert auf einer hellen Fläche */
-.duo__logo { display: block; width: 12.5rem; max-width: 100%; height: auto; padding: var(--space-sm) var(--space-md); background: var(--color-paper-3); }
-.duo__impl p { margin-top: var(--space-md); max-width: 36ch; color: var(--color-on-night-muted); }
-.duo__impl p b { display: block; margin-bottom: var(--space-xs); color: var(--color-on-night); font: 300 var(--text-lg)/1.3 var(--font-display); }
-.duo__impl a { display: inline-block; margin-top: var(--space-md); padding-block: var(--space-2xs); color: var(--color-on-night); font: 500 var(--text-md)/1.2 var(--font-display); text-underline-offset: 0.25em; }
-.duo__impl a:hover { color: var(--color-accent-night); }
+.duo__impl { align-content: space-between; background: var(--color-paper-3); color: var(--color-ink); }
+.duo__impl h2 { color: var(--color-ink); }
+.duo__logo { display: block; width: 13rem; max-width: 100%; height: auto; }
+.duo__impl p { margin: 0; max-width: 42ch; color: var(--color-ink-2); }
+.duo__impl p b { display: block; margin-bottom: var(--space-xs); color: var(--color-ink); font: 500 var(--text-lg)/1.25 var(--font-display); letter-spacing: -0.01em; }
+.duo__impl .btn { justify-self: start; }
 .hero + .duo + .board { border-top: 0; }
 @media (max-width: 64rem) {
-  .duo__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--space-xl); }
-  .duo__col:nth-child(2) { padding-inline-end: 0; }
-  .duo__impl { grid-column: 1 / -1; padding: var(--space-xl) 0 0; border-left: 0; border-top: var(--rule-hair) solid var(--color-night-rule); }
-}
-@media (min-width: 40.0625rem) and (max-width: 64rem) {
-  .duo__impl { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: var(--space-xl); align-items: start; }
+  .duo__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .duo__impl { grid-column: 1 / -1; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); column-gap: var(--gap-columns); align-content: start; }
   .duo__impl h2 { grid-column: 1 / -1; }
-  .duo__impl .duo__logo { grid-row: 2 / span 2; }
-  .duo__impl p { grid-column: 2; margin-top: 0; max-width: 44ch; }
-  .duo__impl a { grid-column: 2; justify-self: start; }
+  .duo__impl .duo__logo { align-self: start; }
+  .duo__impl p { grid-column: 2; grid-row: 2; }
+  .duo__impl .btn { grid-column: 2; }
 }
 @media (max-width: 40rem) {
-  .duo__grid { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-lg); }
-  .duo__col, .duo__col:first-child, .duo__col:last-child { padding-inline: 0; }
-  .duo__col + .duo__col { padding-top: var(--space-lg); border-left: 0; border-top: var(--rule-hair) solid var(--color-night-rule); }
+  .duo__grid { grid-template-columns: minmax(0, 1fr); }
+  .duo__impl { grid-template-columns: minmax(0, 1fr); }
+  .duo__impl p, .duo__impl .btn { grid-column: auto; grid-row: auto; }
 }
 
 /* ---------- Aufwertung „Die Lücke schließt sich“: Einstieg ---------- */
@@ -968,7 +986,8 @@ html { background: var(--color-paper-2); }
 @media (forced-colors: active) {
   .btn, .mast__toggle, .lang, .seg button, main .kic .k-btn, .hero .k-btn { border: 1px solid ButtonText; }
   .weg { border: 1px solid ButtonText; }
-  .gang li, .felder--themen .feld { border: 1px solid CanvasText; }
+  .gang li, .feld__kern, .feld__mensch, .duo__col, .person-box { border: 1px solid CanvasText; }
+  .pfeil { border: 1px solid ButtonText; }
   .seg button[aria-selected="true"], .lang span { border: 2px solid Highlight; }
   .gapline__bar, .ki-demo__bar { border-top: 2px solid CanvasText; }
   .gapline__sq, .ki-demo__fill { border: 4px solid Highlight; }

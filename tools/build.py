@@ -230,21 +230,32 @@ def header_html(page, lang="de"):
 
 
 def footer_html(page=None):
-    links = [("Formate", "/innolab"), ("Fokusfelder", "/fokusfelder"), ("Über uns", "/ueber-uns"), ("Kontakt", "/kontakt"),
-             ("KI-Readiness-Check", "/ki-readiness"), ("Impressum", "/impressum"), ("Datenschutz", "/datenschutz"),
-             ("LinkedIn", SITE["linkedin"]), ("Schubart &amp; Dulgeridis GmbH", SITE["parent_url"])]
-    lis = "".join(f'<li><a href="{h}">{t if "&amp;" in t else esc(t)}</a></li>' for t, h in links)
+    """Fuß auf Tinte: links die Wortmarke mit Gruß und den beiden direkten Wegen, rechts die Links in drei Gruppen,
+    unten Register und Stand."""
+    gruppen = [
+        ("Leistungen", [("Formate", "/innolab"), ("Fokusfelder", "/fokusfelder"), ("KI-Readiness-Check", "/ki-readiness")]),
+        ("Unternehmen", [("Über uns", "/ueber-uns"), ("Kontakt", "/kontakt"), ("LinkedIn", SITE["linkedin"]),
+                         ("Schubart &amp; Dulgeridis GmbH", SITE["parent_url"])]),
+        ("Rechtliches", [("Impressum", "/impressum"), ("Datenschutz", "/datenschutz")]),
+    ]
+    nav = "".join(
+        f'<div><p id="fuss-{i}">{esc(titel)}</p><ul aria-labelledby="fuss-{i}">'
+        + "".join(f'<li><a href="{h}">{t if "&amp;" in t else esc(t)}</a></li>' for t, h in links) + "</ul></div>"
+        for i, (titel, links) in enumerate(gruppen, 1))
     iso = page.get("modified", SITE["modified"]) if page else SITE["modified"]
     if page and page.get("path") == "/datenschutz":  # ein Datum je Seite: der Stand der Erklärung steht schon im Seitenkopf
         iso = SITE["modified"]
     return (
         '<footer class="letter"><div class="container">'
+        '<div class="letter__kopf">'
+        '<a class="letter__wm" href="/" aria-label="THE GAP Lab, zur Startseite" translate="no">THE GAP <b>Lab</b></a>'
         '<p class="letter__sign">Wir freuen uns auf Ihr Vorhaben.'
-        '<b>Constantin Schubart, Oliver Meschkat und Marcel Dulgeridis</b>'
-        f'<span class="letter__direkt">{lab_pages.MAIL_A}{lab_pages.TEL_A}</span>'
-        f'<small><time datetime="{iso}">{esc(SITE["city"])}, Stand {de_date(iso)}</time></small></p>'
-        f'<nav class="letter__nav" aria-label="Fußzeile"><ul>{lis}</ul></nav>'
-        f'<p class="letter__legal">© 2026 {esc(SITE["legal_name"])}, {esc(SITE["hrb"])}, {esc(SITE["court"])}.</p>'
+        '<b>Constantin Schubart, Oliver Meschkat und Marcel Dulgeridis</b></p>'
+        f'<p class="letter__direkt">{lab_pages.MAIL_A}{lab_pages.TEL_A}</p>'
+        "</div>"
+        f'<nav class="letter__nav" aria-label="Fußzeile">{nav}</nav>'
+        f'<p class="letter__legal"><span>© 2026 {esc(SITE["legal_name"])}, {esc(SITE["hrb"])}, {esc(SITE["court"])}.</span>'
+        f'<time datetime="{iso}">{esc(SITE["city"])}, Stand {de_date(iso)}</time></p>'
         "</div></footer>"
     )
 
@@ -536,13 +547,20 @@ def llms_full(pages):
         body = fest(r'<div class="objekt__canvas".*?</div>', "", body, 'class="objekt__canvas"', re.S)
         # Themenfelder: der Partner als benannte Angabe
         body = fest(r'<a class="feld__wer"[^>]*><img[^>]*><span>(.*?)</span></a>', r"¶<p>Ansprechpartner: \1</p>", body, 'class="feld__wer"')
+        body = fest(r'<a class="feld__name"[^>]*>(.*?)</a>', r"¶<p>Ansprechpartner: \1</p>", body, 'class="feld__name"')
         # Kontakt: der Weg zum Erstgespräch je Partner als eigene Zeile mit Ziel
         body = fest(r'<a class="btn btn--go feld__go" href="([^"]+)">(.*?)<span class="visually-hidden">.*?</span></a>',
                     lambda m: f"¶<p>Erstgespräch: {m.group(2)}, " + (
                         "E-Mail an " + m.group(1)[7:].split("?")[0] if m.group(1).startswith("mailto:") else m.group(1)) + "</p>",
                     body, 'class="btn btn--go feld__go"')
         # Schlussband: je Weg „Bezeichnung: Angabe“
-        body = fest(r'<a class="weg[^"]*"[^>]*><span>(.*?)</span><b>(.*?)</b></a>', r"<p>\1: \2</p>", body, '<a class="weg')
+        body = fest(r'<a class="weg[^"]*"[^>]*><span>(.*?)</span><b>(.*?)</b>(?:<i class="weg__wer".*?</i>)?(?:<svg.*?</svg>)?</a>',
+                    r"<p>\1: \2</p>", body, '<a class="weg')
+        # Knopf zum Erstgespräch je Partner (Startseite, Fokusfelder, Über uns): eine Zeile mit Name und Ziel
+        body = fest(r'<a class="btn[^"]* termin" href="([^"]+)">(.*?)<span class="visually-hidden">: (.*?)</span></a>',
+                    lambda m: f"¶<p>Erstgespräch mit {m.group(3)}: {m.group(2)}, " + (
+                        "E-Mail an " + m.group(1)[7:].split("?")[0] if m.group(1).startswith("mailto:") else m.group(1)) + "</p>¶",
+                    body, ' termin" href=')
         body = fest(r'<div class="zeile__fakt"><p><b>(.*?)</b> <span>(.*?)</span></p><a [^>]*>.*?</a></div>', r"¶<p>\1, \2</p>", body, 'class="zeile__fakt"')
         # Einfache Listen: Einträge mit Semikolon trennen, damit die Grenzen erkennbar bleiben
         body = re.sub(r"<li>([^<]{1,160})</li>\s*(?=<li>[^<]{1,160}</li>)", r"<li>\1;</li>", body)

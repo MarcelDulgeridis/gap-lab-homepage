@@ -22,7 +22,7 @@ Alle Farben stehen als `oklch()` in `tokens.css`, mit Hex-Rückfall für alte Br
 | Rolle | Token | Wert | Einsatz |
 |---|---|---|---|
 | Papier | `--color-paper` | oklch(95.5% 0.018 300) | Seitengrund hell (Lavendel) |
-| Papier 2 | `--color-paper-2` | oklch(92% 0.03 300) | Flächen, Fuß, Kästen |
+| Papier 2 | `--color-paper-2` | oklch(92% 0.03 300) | Flächen, Kästen |
 | Papier 3 | `--color-paper-3` | oklch(98.5% 0.008 300) | hellste Fläche, Druck |
 | Tinte | `--color-ink` | oklch(18% 0.02 300) | Text, Linien, Umriss-Schaltfläche |
 | Tinte 2 | `--color-ink-2` | oklch(29% 0.03 300) | Fließtext zweiter Ordnung |
@@ -83,15 +83,16 @@ Abschnitt, Titel und Vorspann enden bei dem Wert, den sie bei 1440 px Fensterbre
 | Kopf | `.mast` | klebend, Wortmarke mittig, DE/EN-Umschalter, ab 72rem Menü |
 | Hero | `.hero`, `.hero--luecke` | Nacht, beginnt 40 px unter der Kopfzeile (24 px am Handy), Überschrift links über 8 Spalten, Vorspann und eine Aktion rechts |
 | Lücken-Grafik | `.gapline` | Balken, violettes Quadrat, Balken mit drei Beschriftungen |
-| Zwischenband | `.duo`, `.duo__col`, `.duo__impl` | drei Spalten mit Haarlinien: Branchen und Partner als fließende Listen mit violetten Quadraten, rechts der Implementierungspartner mit Logo auf heller Fläche; bis 64rem zwei Spalten und der Implementierungspartner darunter, bis 40rem einspaltig |
+| Zwischenband | `.duo`, `.duo__col`, `.duo__impl` | drei Kästchen auf Nacht direkt unter der Lücken-Grafik: Branchen und Partner auf Nacht 2 als Zeilen mit Haarlinie und violettem Quadrat, der Implementierungspartner hell (Papier 3) mit Logo, Claim, einem Satz und Knopf; bis 64rem zwei Kästchen und der Implementierungspartner darunter über die ganze Breite, bis 40rem einspaltig |
 | Tafel | `.board`, `.tafel` | Tabelle auf Nacht, Tage in Outfit 300 |
 | Abschnitt | `.sec`, `.sec__head` | Überschrift über 7 Spalten, Nebensatz über 5 |
-| Themen | `.felder--themen` | je Fokusfeld ein Kästchen auf Papier 2: oben Name und Partner, darunter vier Themen mit Linie |
+| Themen | `.felder--themen`, `.feld__kern`, `.feld__mensch`, `.feld__name` | je Fokusfeld zwei Kästchen auf Papier 2: links Name und vier Themen mit violettem Quadrat, rechts der Partner mit Porträt über die ganze Höhe, Name und kleinem Knopf zum Erstgespräch. Die rechte Spalte ist in allen Zeilen gleich breit (24rem), damit Porträts und Namen in einer Flucht stehen; bis 60rem liegt der Partner unter den Themen |
 | Belege | `.beleg`, `.usp` | Nacht, links Überschrift und Satz in hellem Violett, rechts vier Belege im Raster 2 × 2; bis 75rem untereinander |
 | Ablauf | `.gang` | nummerierte Kästchen, das erste auf Nacht; in jedem die Lücken-Linie, die sich von Schritt zu Schritt schließt; die Ziffer kommt aus dem CSS-Zähler |
 | KI-Feld | `.signal`, `.schild` | violettes Farbfeld, große Ziffer; die Zahl wird aus `assets/ki-readiness.js` gezählt |
-| Schluss | `.schluss`, `.statement`, `.wege`, `.weg` | ein Satz, darunter drei Kästchen: Hauptaktion auf Nacht, E-Mail und Telefon auf Papier 2 |
-| Fuß | `.letter` | Briefschluss auf Papier 2 |
+| Schluss | `.schluss`, `.statement`, `.wege`, `.weg`, `.weg__wer`, `.pfeil` | ein Satz, darunter drei Kästchen: links groß die Hauptaktion auf Nacht mit den drei Porträts, rechts gestapelt E-Mail und Telefon auf Papier 2; jedes Kästchen trägt einen Pfeil im Rahmen (Inline-SVG). Bis 60rem Hauptaktion oben, E-Mail und Telefon nebeneinander; bis 40rem einspaltig |
+| Fuß | `.letter`, `.letter__kopf`, `.letter__wm`, `.letter__nav`, `.letter__legal` | auf Nacht: links Wortmarke, Gruß mit den drei Namen, E-Mail und Telefon; rechts drei benannte Linkgruppen (Leistungen, Unternehmen, Rechtliches); unten Firmenzeile und Stand |
+| Terminbutton | `.termin` (mit `.btn`), `.person-box` | je Partner der eigene Weg zum Erstgespräch: Buchung mit Vorauswahl oder, solange kein Buchungsweg besteht, E-Mail mit Betreff. Der Name steht unsichtbar im Linktext. Auf der Startseite klein und als Kontur, auf Fokusfelder und Über uns violett gefüllt |
 | Schaltfläche | `.btn`, `.btn--go` | eckig, 50 px hoch, Outfit 500; Hauptaktion violett gefüllt |
 | Fragen | `.fragen details` | natives Aufklappen, Plus und Minus im Quadrat |
 

@@ -139,24 +139,47 @@ TERMIN = {
     "marcel-dulgeridis": ("Termin wählen", f'{SITE["booking_url"]}?person=marcel'),
     "oliver-meschkat": ("Termin per E-Mail anfragen", f"mailto:{MAIL}?subject=Erstgespr%C3%A4ch%20mit%20Dr.%20Oliver%20Meschkat"),
 }
+# Kurze Beschriftung für enge Stellen (Kästchen der Startseite): sagt weiter, dass es bei Oliver Meschkat eine E-Mail ist
+TERMIN_KURZ = {"oliver-meschkat": "Per E-Mail anfragen"}
+
+
+def termin(pk, cls="btn", kurz=False):
+    """Knopf zum Erstgespräch mit genau diesem Partner. Der Name steht für Vorleseprogramme im Knopf."""
+    label, ziel = TERMIN[pk]
+    if kurz:
+        label = TERMIN_KURZ.get(pk, label)
+    return f'<a class="{cls} termin" href="{ziel}">{label}<span class="visually-hidden">: {esc(PARTNERS[pk]["name"])}</span></a>'
+
+
+def pfeil():
+    """Kleiner Pfeil im Kästchen (Zeichen für „öffnet“), als Zeichnung im Markup: keine Schriftzeichen, kein Bild."""
+    return ('<svg class="pfeil" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false">'
+            '<path d="M2 8h11M8.5 3.5 13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>')
 
 
 def felder(liste=True):
-    """Themen und Menschen: drei breite Felder. Je Fokusfeld oben der Name und der verantwortliche Partner
-    mit Porträt, darunter die vier Themen nebeneinander. liste=False (Kontakt): Zeilen mit den Themen als Satz,
-    Porträt größer, dazu je Partner der Knopf zum Erstgespräch."""
+    """Themen und Menschen. Startseite (liste=True): je Fokusfeld zwei Kästchen nebeneinander, links der Name
+    mit den vier Themen, rechts der Partner mit Porträt und dem Knopf zum Erstgespräch. liste=False (Kontakt):
+    Zeilen mit den Themen als Satz, Porträt größer, dazu je Partner der Knopf zum Erstgespräch."""
     rows = []
     for _code, anchor, name, satz, pk in LINIEN:
         p = PARTNERS[pk]
         if liste:
-            mitte = '<ul class="feld__themen">' + "".join(f"<li>{esc(t)}</li>" for t in THEMEN[anchor]) + "</ul>"
-            bild = f'<img src="{esc(p["img_sm"])}" alt="" width="96" height="96" loading="lazy" decoding="async">'
-            go = ""
-        else:
-            mitte = f'<p class="feld__themen">{satz}</p>'
-            bild = f'<img src="{esc(p["img"])}" alt="" width="144" height="144" loading="lazy" decoding="async">'
-            label, ziel = TERMIN[pk]
-            go = f'<a class="btn btn--go feld__go" href="{ziel}">{label}<span class="visually-hidden">: {esc(p["name"])}</span></a>'
+            themen = '<ul class="feld__themen">' + "".join(f"<li>{esc(t)}</li>" for t in THEMEN[anchor]) + "</ul>"
+            rows.append(
+                '<li class="feld">'
+                f'<div class="feld__kern"><h3><a href="/fokusfelder#{anchor}">{name}</a></h3>{themen}</div>'
+                '<div class="feld__mensch">'
+                f'<img src="{esc(p["img"])}" alt="" width="224" height="224" loading="lazy" decoding="async">'
+                f'<a class="feld__name" href="/ueber-uns#{pk}">{esc(p["name"])}</a>'
+                f'{termin(pk, "btn btn--sm", kurz=True)}'
+                "</div></li>"
+            )
+            continue
+        mitte = f'<p class="feld__themen">{satz}</p>'
+        bild = f'<img src="{esc(p["img"])}" alt="" width="144" height="144" loading="lazy" decoding="async">'
+        label, ziel = TERMIN[pk]
+        go = f'<a class="btn btn--go feld__go" href="{ziel}">{label}<span class="visually-hidden">: {esc(p["name"])}</span></a>'
         rows.append(
             '<li class="feld">'
             f'<h3><a href="/fokusfelder#{anchor}">{name}</a></h3>'
@@ -191,20 +214,28 @@ def check_anzahl():
     return n
 
 
+def gesichter():
+    """Die drei Partner als kleine Porträts im Termin-Kästchen: zeigt, mit wem man spricht. Rein dekorativ, die Namen stehen im Fuß."""
+    return ('<i class="weg__wer" aria-hidden="true">' + "".join(
+        f'<img src="{esc(PARTNERS[k]["img_sm"])}" alt="" width="64" height="64" loading="lazy" decoding="async">'
+        for k in ("constantin-schubart", "oliver-meschkat", "marcel-dulgeridis")) + "</i>")
+
+
 def wege(haupt):
-    """Drei Wege im Schlussband als Kästchen: die Hauptaktion (dunkel), daneben E-Mail und Telefon."""
+    """Drei Wege im Schlussband: links groß die Hauptaktion (dunkel), rechts gestapelt E-Mail und Telefon."""
     return (
         '<ul class="wege">'
         f"<li>{haupt}</li>"
-        f'<li><a class="weg" href="mailto:{MAIL}?subject=Anfrage%20THE%20GAP%20Lab"><span>E-Mail</span><b>{MAIL}</b></a></li>'
-        f'<li><a class="weg" href="tel:{SITE["phone_e164"]}"><span>Telefon</span><b>{TEL}</b></a></li>'
+        f'<li><a class="weg" href="mailto:{MAIL}?subject=Anfrage%20THE%20GAP%20Lab"><span>E-Mail</span><b>{MAIL}</b>{pfeil()}</a></li>'
+        f'<li><a class="weg" href="tel:{SITE["phone_e164"]}"><span>Telefon</span><b>{TEL}</b>{pfeil()}</a></li>'
         "</ul>"
     )
 
 
 # ------------------------------------------------------------------ Startseite
 def branchen_partner():
-    """Dunkle Sektion unter dem Hero, drei Spalten: Branchen, Partnerorganisationen und der Implementierungspartner."""
+    """Dunkle Sektion unter dem Hero, drei Kästchen: Branchen und Partnerorganisationen als Zeilen mit Quadrat,
+    rechts hell der Implementierungspartner mit Logo (das Logo ist dunkel und braucht die helle Fläche)."""
     links = "".join(f"<li>{esc(b)}</li>" for b in BRANCHEN)
     if PARTNER_ORGS:
         mitte = "".join(f'<li><a href="{esc(u)}">{esc(n)}</a></li>' if u else f"<li>{esc(n)}</li>" for n, u in PARTNER_ORGS)
@@ -215,12 +246,12 @@ def branchen_partner():
 <section class="duo" aria-label="Branchen, Partner und Implementierungspartner">
   <div class="container duo__grid">
     <div class="duo__col"><h2>Branchen.</h2><ul class="duo__list">{links}</ul></div>
-    <div class="duo__col"><h2>Partner.</h2><ul class="duo__list">{mitte}</ul></div>
+    <div class="duo__col duo__col--zwei"><h2>Partner.</h2><ul class="duo__list">{mitte}</ul></div>
     <div class="duo__col duo__impl">
       <h2>Implementierungspartner.</h2>
       <img class="duo__logo" src="{ip["logo"]}" alt="{esc(ip["name"])}" width="512" height="97" decoding="async">
       <p><b>{esc(ip["claim"])}</b> Wir entwickeln Ihre Teams. Wird daraus ein Digitalisierungsprojekt, setzt {esc(ip["name"])} es an unserer Seite um.</p>
-      <a href="{ip["url"]}">Mehr über {esc(ip["name"])}</a>
+      <a class="btn btn--sm" href="{ip["url"]}">Mehr über {esc(ip["name"])}</a>
     </div>
   </div>
 </section>
@@ -343,7 +374,7 @@ def schluss(text, button="Erstgespräch buchen", href="/kontakt"):
     {naht(7)}
     <h2 class="visually-hidden" id="schluss-title">Erstgespräch.</h2>
     <p class="statement">{text}</p>
-    {wege(f'<a class="weg weg--go" href="{href}"><span>Termin</span><b>{button}</b></a>')}
+    {wege(f'<a class="weg weg--go" href="{href}"><span>Termin</span><b>{button}</b>{gesichter()}{pfeil()}</a>')}
   </div>
 </section>
 """
@@ -525,10 +556,13 @@ def linie_panel(code, anchor, name, pk):
   <div class="panel__head"><h3>{name}</h3><p>{esc(lead)}</p></div>
   <div class="panel__grid">
     <dl class="facts facts--themen">{dl}</dl>
-    <a class="person" href="/ueber-uns#{pk}">
-      <img src="{esc(p["img"])}" alt="" width="112" height="112" loading="lazy" decoding="async">
-      <span><b>{esc(p["name"])}</b><small>Ihr Ansprechpartner</small></span>
-    </a>
+    <div class="person-box">
+      <a class="person" href="/ueber-uns#{pk}">
+        <img src="{esc(p["img"])}" alt="" width="112" height="112" loading="lazy" decoding="async">
+        <span><b>{esc(p["name"])}</b><small>Ihr Ansprechpartner</small></span>
+      </a>
+      {termin(pk, "btn btn--go")}
+    </div>
   </div>
 </section>"""
 
@@ -580,7 +614,7 @@ def ueber_uns():
         p = PARTNERS[pk]
         rows.append(f"""<li id="{pk}">
   <img src="{esc(p["img"])}" alt="{esc(p["name"])}" width="448" height="448" loading="lazy" decoding="async">
-  <div class="team__name"><h3>{esc(p["name"])}</h3><p>{esc(p["job_title"])}</p></div>
+  <div class="team__name"><h3>{esc(p["name"])}</h3><p>{esc(p["job_title"])}</p>{termin(pk, "btn btn--go")}</div>
   <div class="team__text"><p>{esc(p["long_bio"])}</p>
     <p class="team__links">{f'<a href="{esc(p["sd_url"])}">Profil bei S&amp;D</a>' if p.get("sd_url") else ""}<a href="{esc(p["linkedin"])}">LinkedIn</a></p></div>
 </li>""")

@@ -155,6 +155,27 @@ const res = []; const ok = (c, m) => res.push((c ? 'OK     ' : 'FEHLER ') + m);
       await p.goto(B + u, { waitUntil: 'networkidle' });
       const w = await p.$$eval('.schluss .wege a', as => as.map(a => a.getAttribute('href')));
       ok(w.length === 3 && w[0] === kontakt && w[1].startsWith('mailto:info@') && /^tel:\+49\d+$/.test(w[2]), `${u}: Schlussband mit drei Wegen (Termin, E-Mail, Telefon)`); }
+    // Terminbuttons je Partner: Constantin und Marcel zur Buchung mit Vorauswahl, Oliver ehrlich per E-Mail
+    const TERMIN = { c: /^https:\/\/www\.schubart-dulgeridis\.de\/(kontakt|en\/contact)\?person=constantin$/, m: /^https:\/\/www\.schubart-dulgeridis\.de\/(kontakt|en\/contact)\?person=marcel$/, o: /^mailto:[^?]+\?subject=[^&]*Dr\.%20Oliver%20Meschkat$/ };
+    const passt = hs => hs.length === 3 && hs.some(h => TERMIN.c.test(h)) && hs.some(h => TERMIN.m.test(h)) && hs.some(h => TERMIN.o.test(h));
+    for (const [u, sel, wo] of [['/', '#themen .feld__mensch .termin', 'Themen'], ['/en', '#themen .feld__mensch .termin', 'Themen'], ['/fokusfelder', '.person-box .termin', 'Ansprechpartner'], ['/en/focus-areas', '.person-box .termin', 'Ansprechpartner'], ['/ueber-uns', '.team__name .termin', 'Team'], ['/en/about-us', '.team__name .termin', 'Team']]) {
+      await p.goto(B + u, { waitUntil: 'networkidle' });
+      const t = await p.$$eval(sel, as => as.map(a => ({ h: a.getAttribute('href'), n: a.textContent.trim() })));
+      ok(passt(t.map(x => x.h)) && t.every(x => /(Schubart|Meschkat|Dulgeridis)$/.test(x.n)), `${u}: drei Terminbuttons (${wo}) mit richtigem Ziel und Namen für Screenreader`); }
+    { await p.goto(B + '/', { waitUntil: 'networkidle' });
+      const x = await p.$$eval('#themen .feld__mensch img', is => is.map(i => Math.round(i.getBoundingClientRect().left)));
+      const n = await p.$$eval('#themen .feld__name', is => is.map(i => Math.round(i.getBoundingClientRect().left)));
+      ok(x.length === 3 && new Set(x).size === 1 && new Set(n).size === 1, `/: die drei Partner stehen in einer Flucht (Porträt bei ${x[0]} px, Name bei ${n[0]} px)`);
+      const pk = await p.$$eval('#themen .feld__themen li', ls => ls.filter(l => getComputedStyle(l, '::before').backgroundColor !== 'rgba(0, 0, 0, 0)' && getComputedStyle(l, '::before').width === '8px').length);
+      ok(pk === 12, `/: zwölf Themen, jedes mit violettem Quadrat (${pk})`);
+ }
+    { await p.goto(B + '/fokusfelder', { waitUntil: 'networkidle' });
+      const tabs = p.locator('[data-switch] [role="tab"]'); const sicht = [];
+      for (let i = 0; i < await tabs.count(); i++) { await tabs.nth(i).click(); sicht.push(await p.locator('.person-box .termin:visible').count()); }
+      ok(sicht.length === 3 && sicht.every(c => c === 1), `/fokusfelder: je gewähltem Fokusfeld genau ein sichtbarer Terminbutton (${sicht.join(', ')})`); }
+    for (const u of ['/', '/en', '/kontakt', '/impressum']) { await p.goto(B + u, { waitUntil: 'networkidle' });
+      const f = await p.evaluate(() => ({ gruppen: [...document.querySelectorAll('.letter__nav ul')].map(ul => ({ name: (document.getElementById(ul.getAttribute('aria-labelledby')) || {}).textContent || '', n: ul.querySelectorAll('a').length })), wm: !!document.querySelector('.letter__wm'), direkt: [...document.querySelectorAll('.letter__direkt a')].map(a => a.getAttribute('href').split(':')[0]), bg: getComputedStyle(document.querySelector('.letter')).backgroundColor }));
+      ok(f.gruppen.length === 3 && f.gruppen.every(g => g.name && g.n >= 2) && f.wm && f.direkt.join() === 'mailto,tel', `${u}: Fuß mit Wortmarke, E-Mail, Telefon und drei benannten Linkgruppen (${f.gruppen.map(g => g.name + ' ' + g.n).join(', ')})`); }
     for (const u of ['/', '/en']) { await p.goto(B + u, { waitUntil: 'networkidle' }); await p.locator('.duo__logo').scrollIntoViewIfNeeded();
       const d = await p.evaluate(() => ({ spalten: document.querySelectorAll('.duo__col').length, logo: document.querySelector('.duo__logo').naturalWidth, link: document.querySelector('.duo__impl a').getAttribute('href'), zahl: document.querySelector('.schild b').textContent }));
       ok(d.spalten === 3 && d.logo === 512 && d.link === 'https://www.replain.de/', `${u}: drei Spalten, Replain-Logo geladen, Link zu Replain`);
