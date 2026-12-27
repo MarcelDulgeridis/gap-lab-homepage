@@ -1079,7 +1079,7 @@ html { background: var(--color-paper-2); }
   body:has(#landing[hidden]) .letter--kurz .letter__direkt { display: flex; }
 }
 /* ---------- Handy: Blickführung ----------
-   Lila heißt „nächster Schritt“. Punkte, Ziffern und Linien stehen in Tinte, Klappzeichen ohne Kasten. */
+   Je Abschnitt ein Blickfang (Trenner, Überschrift, Leitzeile), je Bildschirm ein gefüllter Knopf, Klappzeichen ohne Kasten. */
 .mast__cta, .mast__ort, .mast__weit { display: none; }
 @media (max-width: 40rem) {
   /* Kopfzeile nach dem Einstieg: Ort links, nächster Schritt rechts, Fortschritt als Linie; die Sprachwahl steht dann im offenen Menü */
@@ -1087,41 +1087,29 @@ html { background: var(--color-paper-2); }
   .js .mast.is-weiter:not(.menu-open) .mast__cta { display: inline-flex; min-height: 44px; padding: 0 var(--space-sm); background: var(--color-accent-fill-night); box-shadow: none; color: var(--color-accent-ink); font-size: var(--text-sm); white-space: nowrap; }
   .js .mast.is-still:not(.menu-open) .mast__cta { background: transparent; box-shadow: inset 0 0 0 var(--rule-ctl) var(--color-on-night-muted); color: var(--color-on-night); }
   .js .mast.is-weiter .mast__toggle { box-shadow: none; padding-inline: var(--space-xs); }
-  .js .mast.is-weiter .mast__ort:not(:empty) { display: block; position: absolute; inset-block-end: 14px; color: var(--color-on-night-muted); font: 500 0.75rem/1 var(--font-display); white-space: nowrap; }
+  .js .mast.is-weiter .mast__ort:not(:empty) { display: block; position: absolute; inset-block-end: 14px; color: var(--color-accent-night); font: 500 0.8125rem/1 var(--font-display); white-space: nowrap; }
   .js .mast.is-weiter .mast__bar:has(.mast__ort:not(:empty)) .wm { margin-block-end: 18px; }
   .js .mast.is-weiter .mast__weit { display: block; position: absolute; inset-block-end: -1px; inset-inline: 0; height: 2px; background: var(--color-accent-fill-night); transform: scaleX(0); transform-origin: 0 50%; }
 
   /* Der Termin steht immer oben: im Inhalt bleibt er dort, wo Preise verglichen werden, und am Ende */
   .js :is(#formate, .panel) .zwischenknopf { display: none; }
   .hero .actions .btn:not(.btn--go) { min-height: 44px; background: none; box-shadow: none; color: var(--color-on-night); text-decoration: underline; text-underline-offset: 0.3em; }
-  .team .btn--go { background: transparent; box-shadow: inset 0 0 0 var(--rule-ctl) var(--color-ink); color: var(--color-ink); }
   .weg--go { background: var(--color-accent); color: var(--color-accent-ink); }
   .weg--go span { color: var(--color-accent-ink); }
 
   /* Klappzeichen ohne Kasten */
   .js .auf::after, .js .auf[aria-expanded="true"]::after, .zeile summary::after, .zeile[open] summary::after, .fragen summary::after, .fragen details[open] summary::after { justify-content: flex-end; background: none; box-shadow: none; }
-  .js .auf[aria-expanded="true"]::after, .js .auf:active::after { color: var(--auf-farbe); }
+  .js .auf::after, .js .auf[aria-expanded="true"]::after, .js .auf:active::after, .fragen summary::after, .fragen details[open] summary::after { color: var(--color-accent); }
+  .js :is(.duo, .ki-get__col--night) .auf::after, .zeile summary::after, .zeile[open] summary::after { color: var(--color-accent-night); }
   .js .auf:active::after { background: none; }
-  .zeile[open] summary::after { color: var(--color-on-night); }
-  .fragen details[open] summary::after { color: var(--color-ink); }
 
-  /* Trennlinie nur zwischen zwei hellen Abschnitten; ein Farbwechsel trennt selbst */
-  .naht { grid-template-columns: minmax(0, 1fr); }
-  .naht__l { height: 1px; background: var(--color-rule-2); }
-  .naht__q, .naht__l + .naht__q + .naht__l, :is(.board, .band, .hero, .page-hero) .naht, :is(.board, .band, .signal, .hero, .duo) + .sec .naht { display: none; }
-
-  /* Punkte und Ziffern in Tinte */
-  .panel__themen li::before, .felder--themen .feld__themen li::before, .ki-get li::before { background: var(--color-muted); }
-  .preise td[data-tage]::before { background: repeating-linear-gradient(90deg, var(--color-muted) 0 9px, transparent 9px 12px); }
-  .preise td[data-tage="2+1"]::after { box-shadow: inset 0 0 0 var(--rule-ctl) var(--color-muted); }
-  .ki-fields b { color: var(--color-muted); }
-  .panel--drei .panel__head .panel__wenn { color: var(--color-ink-2); }
-  .usp dt b, .beleg .sec__head p { color: var(--color-on-night); }
-  .usp > div:last-child::before { background: var(--color-on-night); }
-  .board .verbund .tafel__wenn { color: var(--color-on-night-muted); }
-  .kette span::before, .kette span:not(:last-child)::after { background: var(--color-muted); }
-  .board--offen .board__head { gap: var(--space-2xs) var(--space-lg); margin-bottom: var(--space-lg); }
-  .gang--4 li:not(:first-child)::before { background: var(--color-paper); box-shadow: inset 0 0 0 2px var(--color-ink); }
+  /* Blickfang je Abschnitt: Trenner, große Überschrift, Leitzeile in Violett. Sie sagt, wozu der Abschnitt da ist */
+  main section:is(.sec, .board):not(.hero) { padding-block: 3.25rem; }
+  main :is(.sec__head, .board__head, .fragen) h2 { font-size: clamp(1.875rem, 9vw, 2.25rem); line-height: 1.04; }
+  main :is(.sec__head, .board__head) .leit, main .beleg .sec__head p { margin: 0; color: var(--color-accent); font: 500 var(--text-xl)/1.2 var(--font-display); letter-spacing: -0.01em; text-wrap: balance; }
+  main .board .board__head .leit, main .beleg .sec__head p { color: var(--color-accent-night); }
+  main .beleg .sec__head p { margin-top: var(--space-sm); }
+  .board--offen .board__head .leit { flex-basis: 100%; }
 
   /* Partner und Branchen als kurze Zeile statt Liste */
   .duo__list { display: flex; flex-wrap: wrap; gap: 0 0.3em; }
@@ -1130,20 +1118,16 @@ html { background: var(--color-paper-2); }
   .duo__list li:not(:last-child)::after { content: ","; }
   /* Formate: Problem und Name; das Ergebnis steht in der offenen Zeile */
   .zeile:not([open]) .zeile__ziel { display: none; }
-  .zeile__fmt { color: var(--color-on-night-muted); }
+  .zeile__fmt { color: var(--color-accent-night); }
+  .zeile__tage b { font-size: var(--text-xl); }
 
-  /* KI-Check auf der Startseite: Nebenweg, deshalb ruhig */
-  .signal { background: var(--color-paper-2); color: var(--color-ink-2); }
-  .signal h2, .schild { color: var(--color-ink); }
-  .schild small { border-top-color: var(--color-rule-2); color: var(--color-muted); }
-  .signal .btn, .signal .btn:hover, .signal .btn:active { background: transparent; box-shadow: inset 0 0 0 var(--rule-ctl) var(--color-ink); color: var(--color-ink); }
-  .signal .btn:focus-visible { outline-color: var(--color-focus); }
 }
 body:has(#landing[hidden]) .mast .mast__cta { display: none !important; }
 /* Unter 360 px: die acht Signale untereinander, lange Wörter neben dem Klappzeichen mit Trennstrich */
 @media (max-width: 22.49rem) {
   .js .mast.is-weiter:not(.menu-open) .mast__cta { padding-inline: var(--space-xs); }
   .js .mast.is-weiter:not(.menu-open) .mast__bar { gap: var(--space-2xs); }
+  .js .mast.is-weiter .mast__ort:not(:empty) { font-size: 0.75rem; }
   .ki-fields { grid-template-columns: minmax(0, 1fr); }
   #ablauf .seg { flex-wrap: wrap; }
   #ablauf .seg button { flex-basis: 30%; }

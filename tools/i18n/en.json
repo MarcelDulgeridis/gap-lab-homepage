@@ -2210,5 +2210,12 @@
  "Termin": "Appointment",
  "Preise": "Prices",
  "Programm": "Programme",
- "Fragen": "Questions"
+ "Fragen": "Questions",
+ "Welcher Satz trifft auf Sie zu?": "Which sentence describes your situation?",
+ "Drei Fokusfelder, je ein fester Ansprechpartner.": "Three focus areas, each with a dedicated contact.",
+ "Vier Schritte, der erste ist kostenlos.": "Four steps, the first is free of charge.",
+ "Wählen Sie den Partner Ihres Fokusfelds.": "Choose the partner for your focus area.",
+ "Wählen Sie Ihr Format.": "Choose your format.",
+ "Wählen Sie Ihr Fokusfeld.": "Choose your focus area.",
+ "Drei Partner, je ein Fokusfeld.": "Three partners, one focus area each."
 }

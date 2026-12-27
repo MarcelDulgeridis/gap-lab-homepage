@@ -296,7 +296,7 @@ def home():
   <div class="container">
     {naht(2)}
     <div class="board__head">
-      <h2 id="formate-title">Die fünf Formate.</h2>
+      <h2 id="formate-title">Die fünf Formate.</h2><p class="nur-handy leit">Welcher Satz trifft auf Sie zu?</p>
       <a href="/innolab">Abläufe und Preise</a>
     </div>
     {zeilen()}
@@ -310,7 +310,7 @@ def home():
   <div class="container">
     {naht(3)}
     <div class="sec__head">
-      <h2 id="themen-title">Die Themen, die wir abdecken.</h2>
+      <h2 id="themen-title">Die Themen, die wir abdecken.</h2><p class="nur-handy leit">Drei Fokusfelder, je ein fester Ansprechpartner.</p>
     </div>
     {felder()}
   </div>
@@ -334,15 +334,6 @@ def home():
   </div>
 </section>
 
-<section class="sec sec--s" id="ablauf" data-label="Ablauf" aria-labelledby="ablauf-title">
-  <div class="container">
-    <div class="sec__head">
-      <h2 id="ablauf-title">Vom Erstgespräch zum Transfer.</h2>
-    </div>
-    {gang(HALTE)}
-  </div>
-</section>
-
 <section class="signal" data-label="KI-Check" aria-labelledby="ki-title">
   <div class="container">
     <div class="signal__text">
@@ -351,6 +342,16 @@ def home():
       <div class="actions"><a class="btn" href="/ki-readiness">Check starten</a></div>
     </div>
     <p class="schild"><b>{check_anzahl()}</b><span>Aussagen</span><small>aus Ihrer Sicht und der vermuteten Sicht Ihres Teams</small></p>
+  </div>
+</section>
+
+<section class="sec sec--s" id="ablauf" data-label="Ablauf" aria-labelledby="ablauf-title">
+  <div class="container">
+    <div class="nur-handy">{naht(6)}</div>
+    <div class="sec__head">
+      <h2 id="ablauf-title">Vom Erstgespräch zum Transfer.</h2><p class="nur-handy leit">Vier Schritte, der erste ist kostenlos.</p>
+    </div>
+    {gang(HALTE)}
   </div>
 </section>
 {schluss("Das Erstgespräch: 20&nbsp;bis&nbsp;30&nbsp;Minuten, kostenlos.")}
@@ -540,7 +541,7 @@ def formate():
 <section class="sec sec--naht" id="ablauf" aria-labelledby="ablauf-title">
   <div class="container">
     {naht(3)}
-    <div class="sec__head"><h2 id="ablauf-title">Ablauf und Ergebnis je Format.</h2></div>
+    <div class="sec__head"><h2 id="ablauf-title">Ablauf und Ergebnis je Format.</h2><p class="nur-handy leit">Wählen Sie Ihr Format.</p></div>
     {switch("Formate", tabs, panels)}
   </div>
 </section>
@@ -635,7 +636,7 @@ def fokusfelder():
         + f"""
 <section class="sec sec--s" aria-labelledby="linien-title">
   <div class="container">
-    <div class="sec__head"><h2 id="linien-title">Themen und Ansprechpartner.</h2></div>
+    <div class="sec__head"><h2 id="linien-title">Themen und Ansprechpartner.</h2><p class="nur-handy leit">Wählen Sie Ihr Fokusfeld.</p></div>
     {switch("Fokusfelder", tabs, panels)}
   </div>
 </section>
@@ -678,7 +679,7 @@ def ueber_uns():
         + f"""
 <section class="sec sec--s" aria-labelledby="team-title">
   <div class="container">
-    <div class="sec__head"><h2 id="team-title">Wer Ihre Maßnahme verantwortet.</h2></div>
+    <div class="sec__head"><h2 id="team-title">Wer Ihre Maßnahme verantwortet.</h2><p class="nur-handy leit">Drei Partner, je ein Fokusfeld.</p></div>
     <ul class="team">{"".join(rows)}</ul>
   </div>
 </section>
@@ -731,7 +732,7 @@ def kontakt():
         + f"""
 <section class="sec sec--s" aria-labelledby="wer-title">
   <div class="container">
-    <div class="sec__head"><h2 id="wer-title">Wer Sie berät.</h2></div>
+    <div class="sec__head"><h2 id="wer-title">Wer Sie berät.</h2><p class="nur-handy leit">Wählen Sie den Partner Ihres Fokusfelds.</p></div>
     {felder(liste=False)}
   </div>
 </section>
