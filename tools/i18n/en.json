@@ -1738,7 +1738,7 @@
  "Dr. Oliver Meschkat, promoviert zur Wirkung von Innovation Labs. Anbieter ist die Schubart & Dulgeridis GmbH.": "Dr. Oliver Meschkat, whose doctorate examined the impact of innovation labs. The provider is Schubart & Dulgeridis GmbH.",
  "Dr. Oliver Meschkat, promoviert zur Wirkung von Innovation Labs. Anbieter ist die Schubart &amp; Dulgeridis GmbH.": "Dr. Oliver Meschkat, whose doctorate examined the impact of innovation labs. The provider is Schubart &amp; Dulgeridis GmbH.",
  "Mit dem kostenlosen Erstgespräch. Danach folgt der Einstieg des Formats.": "With the free initial consultation. The format’s first step follows.",
- "Prof. Dr. Constantin Schubart und Prof. Dr. Marcel Dulgeridis buchen Sie direkt im Kalender. Die Einladung kommt per Outlook mit Teams-Link. Bei Dr. Oliver Meschkat fragen Sie den Termin per E-Mail an.": "You can book Prof. Dr. Constantin Schubart and Prof. Dr. Marcel Dulgeridis directly in their calendars. The invitation arrives via Outlook with a Teams link. For Dr. Oliver Meschkat, request a time by email.",
+ "Bei Prof. Dr. Constantin Schubart und Prof. Dr. Marcel Dulgeridis wählen Sie den Termin direkt im Kalender auf der Website der Muttergesellschaft. Die Einladung kommt per Outlook mit Teams-Link. Bei Dr. Oliver Meschkat fragen Sie den Termin per E-Mail an.": "For Prof. Dr. Constantin Schubart and Prof. Dr. Marcel Dulgeridis, choose a time directly in the calendar on the parent company’s website. The invitation arrives via Outlook with a Teams link. For Dr. Oliver Meschkat, request a time by email.",
  "Termin wählen<g0>: Prof. Dr. Constantin Schubart</g0>": "Choose a time<g0>: Prof. Dr. Constantin Schubart</g0>",
  "Termin wählen<g0>: Prof. Dr. Marcel Dulgeridis</g0>": "Choose a time<g0>: Prof. Dr. Marcel Dulgeridis</g0>",
  "Termin per E-Mail anfragen<g0>: Dr. Oliver Meschkat</g0>": "Request a time by email<g0>: Dr. Oliver Meschkat</g0>",
@@ -2074,7 +2074,7 @@
  "<g0>Ausgangslage</g0><g1>Format</g1><g2>Vor Ort</g2><g3>Ergebnis</g3>": "<g0>Problem</g0><g1>Format</g1><g2>On site</g2><g3>Outcome</g3>",
  "<g0>Ideen bleiben Folien.</g0> <g1>InnoLab Sprint</g1> <g2><g3>5</g3> <g4>Tage</g4></g2> <g5>Prototyp und Pitch</g5>": "<g0>Ideas stay on slides.</g0> <g1>InnoLab Sprint</g1> <g2><g3>5</g3> <g4>days</g4></g2> <g5>Prototype and pitch</g5>",
  "<g0>Räume bremsen das Lernen.</g0> <g1>InnoLab Design</g1> <g2><g3>3</g3> <g4>Tage</g4></g2> <g5>Raumkonzept mit Budget</g5>": "<g0>Rooms hinder learning.</g0> <g1>InnoLab Design</g1> <g2><g3>3</g3> <g4>days</g4></g2> <g5>Costed room plan</g5>",
- "<g0>Seminare vermitteln nur Stoff.</g0> <g1>Learning Design 4.0</g1> <g2><g3>3</g3> <g4>Tage</g4></g2> <g5>Neues Lernformat</g5>": "<g0>Seminars only convey content.</g0> <g1>Learning Design 4.0</g1> <g2><g3>3</g3> <g4>days</g4></g2> <g5>New learning format</g5>",
+ "<g0>Seminare vermitteln nur Stoff.</g0> <g1>Learning Design 4.0</g1> <g2><g3>3</g3> <g4>Tage</g4></g2> <g5>Überarbeitetes Lernformat</g5>": "<g0>Seminars only convey content.</g0> <g1>Learning Design 4.0</g1> <g2><g3>3</g3> <g4>days</g4></g2> <g5>Revised learning format</g5>",
  "<g0>Wandel stockt im Team.</g0> <g1>Change Leadership</g1> <g2><g3>2 + 1</g3> <g4>Tage</g4></g2> <g5>Change-Fahrplan</g5>": "<g0>Change stalls in the team.</g0> <g1>Change Leadership</g1> <g2><g3>2 + 1</g3> <g4>days</g4></g2> <g5>Change roadmap</g5>",
  "<g0>Innovation bleibt unbelegt.</g0> <g1>Innovation Scorecard</g1> <g2><g3>2</g3> <g4>Tage</g4></g2> <g5>Scorecard und Entscheidungsvorlage</g5>": "<g0>Innovation remains unproven.</g0> <g1>Innovation Scorecard</g1> <g2><g3>2</g3> <g4>days</g4></g2> <g5>Scorecard and decision paper</g5>",
  "<g0>Tag 1</g0><g1>Challenge</g1>": "<g0>Day 1</g0><g1>Challenge</g1>",
@@ -2126,5 +2126,6 @@
  "<g0>Gar nicht</g0><g1>Voll</g1>": "<g0>Not at all</g0><g1>Fully</g1>",
  "<g0>Termin wählen</g0>": "<g0>Choose a time</g0>",
  "Wir freuen uns auf Ihr Vorhaben.<g0>Constantin Schubart, Oliver Meschkat und Marcel Dulgeridis</g0><g1><g2>info@schubart-dulgeridis.de</g2><g3>+49 30 695 19 779</g3></g1><g4><g5>Altdorf bei Nürnberg, Stand {date}</g5></g4>": "We look forward to hearing about your project.<g0>Constantin Schubart, Oliver Meschkat and Marcel Dulgeridis</g0><g1><g2>info@schubart-dulgeridis.de</g2><g3>+49 30 695 19 779</g3></g1><g4><g5>Altdorf bei Nürnberg, last updated {date}</g5></g4>",
- "IU Internationale Hochschule": "IU International University of Applied Sciences"
+ "IU Internationale Hochschule": "IU International University of Applied Sciences",
+ "Überarbeitetes Lernformat": "Revised learning format"
 }

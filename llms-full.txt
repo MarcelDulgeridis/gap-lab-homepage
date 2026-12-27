@@ -24,7 +24,7 @@ Räume bremsen das Lernen. | InnoLab Design | 3 Tage | Raumkonzept mit Budget
 Ablauf: Tag 1: Ist-Analyse; Tag 2: Co-Design; Tag 3: Roadmap; Abschluss: Entscheidungsvorlage
 Beispielaufbau Entscheidungsvorlage: Reifegradprofil; Zielbild; Priorisierte Roadmap; Budgetrahmen
 Lernraumberatung, Projektteam
-Seminare vermitteln nur Stoff. | Learning Design 4.0 | 3 Tage | Neues Lernformat
+Seminare vermitteln nur Stoff. | Learning Design 4.0 | 3 Tage | Überarbeitetes Lernformat
 Ablauf: Modul 1: Constructive Alignment; Modul 2: Dramaturgie; Modul 3: Game-Based Learning; Modul 4: Methodenkoffer; Modul 5: Lernen auf Augenhöhe; Transfer: Erproben und evaluieren
 Beispielaufbau Überarbeitetes Lernformat: Lernziele; Methoden; Prüfung
 Train-the-Trainer, 6 bis 12 Teilnehmende
@@ -76,7 +76,7 @@ Fünf Workshop-Formate, bei Ihnen vor Ort. Festpreise, klare Abläufe und ein Er
 Ausgangslage | Format | Vor Ort | Ergebnis
 Ideen bleiben Folien. | InnoLab Sprint | 5 Tage | Prototyp und Pitch
 Räume bremsen das Lernen. | InnoLab Design | 3 Tage | Raumkonzept mit Budget
-Seminare vermitteln nur Stoff. | Learning Design 4.0 | 3 Tage | Neues Lernformat
+Seminare vermitteln nur Stoff. | Learning Design 4.0 | 3 Tage | Überarbeitetes Lernformat
 Wandel stockt im Team. | Change Leadership | 2 + 1 Tage | Change-Fahrplan
 Innovation bleibt unbelegt. | Innovation Scorecard | 2 Tage | Scorecard und Entscheidungsvorlage
 ### Ablauf und Ergebnis je Format.
@@ -220,7 +220,7 @@ Telefon: +49 30 695 19 779
 Anschrift: The Gap Lab GmbH, Hessenstraße 28, 90518 Altdorf bei Nürnberg
 LinkedIn: THE GAP Lab auf LinkedIn
 ### Kurz beantwortet.
-Wie buche ich einen Termin? Prof. Dr. Constantin Schubart und Prof. Dr. Marcel Dulgeridis buchen Sie direkt im Kalender. Die Einladung kommt per Outlook mit Teams-Link. Bei Dr. Oliver Meschkat fragen Sie den Termin per E-Mail an.
+Wie buche ich einen Termin? Bei Prof. Dr. Constantin Schubart und Prof. Dr. Marcel Dulgeridis wählen Sie den Termin direkt im Kalender auf der Website der Muttergesellschaft. Die Einladung kommt per Outlook mit Teams-Link. Bei Dr. Oliver Meschkat fragen Sie den Termin per E-Mail an.
 Was passiert nach dem Gespräch? Sie erhalten ein Angebot mit klarem Leistungsumfang.
 Wie unterscheiden sich THE GAP Lab und Schubart & Dulgeridis? Diagnostik und Beratung liegen bei der Muttergesellschaft, Personalentwicklung bei THE GAP Lab.
 

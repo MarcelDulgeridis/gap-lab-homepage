@@ -235,6 +235,8 @@ def footer_html(page=None):
              ("LinkedIn", SITE["linkedin"]), ("Schubart &amp; Dulgeridis GmbH", SITE["parent_url"])]
     lis = "".join(f'<li><a href="{h}">{t if "&amp;" in t else esc(t)}</a></li>' for t, h in links)
     iso = page.get("modified", SITE["modified"]) if page else SITE["modified"]
+    if page and page.get("path") == "/datenschutz":  # ein Datum je Seite: der Stand der Erklärung steht schon im Seitenkopf
+        iso = SITE["modified"]
     return (
         '<footer class="letter"><div class="container">'
         '<p class="letter__sign">Wir freuen uns auf Ihr Vorhaben.'
@@ -445,7 +447,7 @@ def llms(pages):
     lines.append(f"Firmendaten: {SITE['legal_name']}, {SITE['street']}, {SITE['zip']} {SITE['city']}; "
                  f"{SITE['hrb']}, {SITE['court']}; USt-IdNr.: {SITE['vat_id']}; Geschäftsführer: Prof. Dr. Constantin Schubart (einzelvertretungsberechtigt). "
                  f"Muttergesellschaft: Schubart & Dulgeridis GmbH (https://www.schubart-dulgeridis.de/).")
-    lines.append("Kurzfassung: THE GAP Lab bietet Personalentwicklung vor Ort in fünf InnoLab-Formaten mit Festpreis und klarem Ergebnis an, dazu eigene Programme (Konzeption, Entwicklung, Durchführung, Vermarktung) in drei Fokusfeldern: Strategie, Vertrieb & Innovation, Leadership & Organisation, Finance & Transformation. Zielgruppe: Geschäftsleitungen, Personalverantwortliche, Führungskräfte. Konkrete Angebote: fünf InnoLab-Formate (Innovation, Change, Lernen) und der kostenlose KI-Readiness-Check. Einstieg: kostenloses Erstgespräch (20 bis 30 Minuten).")
+    lines.append("Kurzfassung: THE GAP Lab bietet Personalentwicklung vor Ort in fünf InnoLab-Formaten mit Festpreis und klarem Ergebnis an, dazu eigene Programme (Konzeption, Entwicklung, Durchführung, Vermarktung) in drei Fokusfeldern: Strategie, Vertrieb & Innovation, Leadership & Organisation, Finance & Transformation. Zielgruppe: Geschäftsleitungen, Personalverantwortliche, Führungskräfte. Konkrete Angebote: fünf InnoLab-Formate (Innovation, Change, Lernen) und der kostenlose KI-Readiness-Check. Erster Schritt: kostenloses Erstgespräch (20 bis 30 Minuten).")
     lines.append("")
     lines.append(f"Vollständiger Inhalt aller Seiten als Text: {DOMAIN}/llms-full.txt")
     lines.append("")

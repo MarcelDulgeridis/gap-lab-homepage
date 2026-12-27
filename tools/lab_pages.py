@@ -20,7 +20,7 @@ TEL_A = f'<a href="tel:{SITE["phone_e164"]}">{TEL}</a>'
 TAFEL = [
     ("sprint", "Ideen bleiben Folien.", "Prototyp und Pitch", "8 bis 12"),
     ("design", "Räume bremsen das Lernen.", "Raumkonzept mit Budget", "Projektteam"),
-    ("learning-design", "Seminare vermitteln nur Stoff.", "Neues Lernformat", "6 bis 12"),
+    ("learning-design", "Seminare vermitteln nur Stoff.", "Überarbeitetes Lernformat", "6 bis 12"),
     ("change-leadership", "Wandel stockt im Team.", "Change-Fahrplan", "8 bis 14"),
     ("scorecard", "Innovation bleibt unbelegt.", "Scorecard und Entscheidungsvorlage", "4 bis 10"),
 ]
@@ -624,7 +624,7 @@ def ueber_uns():
 # ------------------------------------------------------------------ Kontakt
 FAQ_KONTAKT = [
     ("Wie buche ich einen Termin?",
-     "<p>Prof. Dr. Constantin Schubart und Prof. Dr. Marcel Dulgeridis buchen Sie direkt im Kalender. Die Einladung kommt per Outlook mit Teams-Link. "
+     "<p>Bei Prof. Dr. Constantin Schubart und Prof. Dr. Marcel Dulgeridis wählen Sie den Termin direkt im Kalender auf der Website der Muttergesellschaft. Die Einladung kommt per Outlook mit Teams-Link. "
      "Bei Dr. Oliver Meschkat fragen Sie den Termin per E-Mail an.</p>"),
     ("Was passiert nach dem Gespräch?",
      "<p>Sie erhalten ein Angebot mit klarem Leistungsumfang.</p>"),
