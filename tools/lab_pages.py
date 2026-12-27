@@ -132,23 +132,37 @@ THEMEN = {
 }
 
 
+# Erstgespräch je Partner. Die Buchung der Muttergesellschaft kennt Constantin Schubart und Marcel Dulgeridis
+# (Vorauswahl über ?person=). Dr. Oliver Meschkat ist dort nicht buchbar: Sein Knopf führt ehrlich zur E-Mail.
+TERMIN = {
+    "constantin-schubart": ("Termin wählen", f'{SITE["booking_url"]}?person=constantin'),
+    "marcel-dulgeridis": ("Termin wählen", f'{SITE["booking_url"]}?person=marcel'),
+    "oliver-meschkat": ("Termin per E-Mail anfragen", f"mailto:{MAIL}?subject=Erstgespr%C3%A4ch%20mit%20Dr.%20Oliver%20Meschkat"),
+}
+
+
 def felder(liste=True):
     """Themen und Menschen: drei breite Zeilen. Je Fokusfeld die Themen und der verantwortliche Partner
-    mit Porträt, Name und Link. liste=False (Kontakt): Themen als ein Satz, Porträt größer."""
+    mit Porträt, Name und Link. liste=False (Kontakt): Themen als ein Satz, Porträt größer, dazu je Partner
+    der Knopf zum Erstgespräch."""
     rows = []
     for _code, anchor, name, satz, pk in LINIEN:
         p = PARTNERS[pk]
         if liste:
             mitte = '<ul class="feld__themen">' + "".join(f"<li>{esc(t)}</li>" for t in THEMEN[anchor]) + "</ul>"
             bild = f'<img src="{esc(p["img_sm"])}" alt="" width="96" height="96" loading="lazy" decoding="async">'
+            go = ""
         else:
             mitte = f'<p class="feld__themen">{satz}</p>'
             bild = f'<img src="{esc(p["img"])}" alt="" width="144" height="144" loading="lazy" decoding="async">'
+            label, ziel = TERMIN[pk]
+            go = f'<a class="btn btn--go feld__go" href="{ziel}">{label}<span class="visually-hidden">: {esc(p["name"])}</span></a>'
         rows.append(
             '<li class="feld">'
             f'<h3><a href="/fokusfelder#{anchor}">{name}</a></h3>'
             f"{mitte}"
             f'<a class="feld__wer" href="/ueber-uns#{pk}">{bild}<span>{esc(p["name"])}</span></a>'
+            f"{go}"
             "</li>"
         )
     return f'<ul class="felder{"" if liste else " felder--gross"}">' + "".join(rows) + "</ul>"
@@ -610,7 +624,8 @@ def ueber_uns():
 # ------------------------------------------------------------------ Kontakt
 FAQ_KONTAKT = [
     ("Wie buche ich einen Termin?",
-     "<p>Über die Kalender der Partner. Die Einladung kommt per Outlook mit Teams-Link.</p>"),
+     "<p>Prof. Dr. Constantin Schubart und Prof. Dr. Marcel Dulgeridis buchen Sie direkt im Kalender. Die Einladung kommt per Outlook mit Teams-Link. "
+     "Bei Dr. Oliver Meschkat fragen Sie den Termin per E-Mail an.</p>"),
     ("Was passiert nach dem Gespräch?",
      "<p>Sie erhalten ein Angebot mit klarem Leistungsumfang.</p>"),
     ("Wie unterscheiden sich THE GAP Lab und Schubart &amp; Dulgeridis?",
@@ -621,7 +636,7 @@ FAQ_KONTAKT = [
 def kontakt():
     body = (
         hero("Ein Erstgespräch, drei Ansprechpartner.", "20 bis 30 Minuten per Microsoft Teams, kostenlos. Wählen Sie den Partner Ihres Fokusfelds.",
-             f'<a class="btn btn--go" href="{SITE["booking_url"]}">Termin wählen</a><a class="btn" href="mailto:{MAIL}?subject=Anfrage%20THE%20GAP%20Lab">E-Mail schreiben</a>')
+             f'<a class="btn btn--go" href="#wer-title">Partner wählen</a><a class="btn" href="mailto:{MAIL}?subject=Anfrage%20THE%20GAP%20Lab">E-Mail schreiben</a>')
         + f"""
 <section class="sec sec--s" aria-labelledby="wer-title">
   <div class="container">

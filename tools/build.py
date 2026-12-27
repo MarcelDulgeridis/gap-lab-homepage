@@ -534,6 +534,11 @@ def llms_full(pages):
         body = fest(r'<div class="objekt__canvas".*?</div>', "", body, 'class="objekt__canvas"', re.S)
         # Themenzeilen: der Partner als benannte Angabe; KI-Feld: Aussage und Skalen als ein Satz
         body = fest(r'<a class="feld__wer"[^>]*><img[^>]*><span>(.*?)</span></a>', r"¶<p>Ansprechpartner: \1</p>", body, 'class="feld__wer"')
+        # Kontakt: der Weg zum Erstgespräch je Partner als eigene Zeile mit Ziel
+        body = fest(r'<a class="btn btn--go feld__go" href="([^"]+)">(.*?)<span class="visually-hidden">.*?</span></a>',
+                    lambda m: f"¶<p>Erstgespräch: {m.group(2)}, " + (
+                        "E-Mail an " + m.group(1)[7:].split("?")[0] if m.group(1).startswith("mailto:") else m.group(1)) + "</p>",
+                    body, 'class="btn btn--go feld__go"')
         body = fest(r'<figure class="probe"><figcaption>(.*?)</figcaption><p class="probe__satz">(.*?)</p><ul class="probe__skalen"><li><span>(.*?)</span>.*?</li>'
                       r'<li><span>(.*?)</span>.*?</li></ul><p class="probe__enden"><span>(.*?)</span><span>(.*?)</span></p>.*?</figure>',
                       r"<p>\1: \2 Zwei Skalen (\3, \4) von „\5“ bis „\6“.</p>", body, 'class="probe"', re.S)

@@ -361,7 +361,8 @@ SD_EN = {SD + "/": SD + "/en", SD + "/kontakt": SD + "/en/contact", SD + "/impre
 def link_map(href):
     if href.startswith(SD):
         path, sep, rest = href.partition("#")
-        return SD_EN.get(path, href) + (sep + rest if sep and path in SD_EN else "")
+        base, q, query = path.partition("?")  # Vorauswahl der Buchung (?person=) bleibt erhalten
+        return SD_EN[base] + q + query + sep + rest if base in SD_EN else href
     if not href.startswith("/") or href.startswith("//"):
         return href
     path, sep, rest = href.partition("#")
@@ -431,6 +432,7 @@ def to_en(doc, de_path, tr, js_versions):
     # Kopf: Sprache, Canonical, hreflang, og:url, og:locale
     doc = doc.replace('<html lang="de">', '<html lang="en">', 1)
     doc = doc.replace("subject=Anfrage%20THE%20GAP%20Lab", "subject=THE%20GAP%20Lab%20enquiry")  # Betreffzeile der E-Mail-Links
+    doc = doc.replace("subject=Erstgespr%C3%A4ch%20mit%20Dr.%20Oliver%20Meschkat", "subject=Initial%20consultation%20with%20Dr.%20Oliver%20Meschkat")
     doc = doc.replace(f'<link rel="canonical" href="{url_de}">', f'<link rel="canonical" href="{url_en}">', 1)
     doc = doc.replace(f'<meta property="og:url" content="{url_de}">', f'<meta property="og:url" content="{url_en}">', 1)
     doc = doc.replace('\n<meta property="og:locale:alternate" content="en_GB">', "")

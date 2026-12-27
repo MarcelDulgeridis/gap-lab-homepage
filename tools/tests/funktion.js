@@ -75,6 +75,14 @@ const res = []; const ok = (c, m) => res.push((c ? 'OK     ' : 'FEHLER ') + m);
       const empty = links.filter(l => !l[1] || l[1].endsWith('#'));
       ok(!empty.length, `${u}: alle ${links.length} Links mit Ziel`);
       res.push(`       ${u} externe Ziele: ` + [...new Set(links.filter(l => l[1].startsWith('http') && !l[1].includes('localhost')).map(l => l[1].replace(/^https:\/\//, '')))].join(' ; ')); }
+    // Kontakt: Die Buchung der Muttergesellschaft kennt nur zwei Partner, Dr. Oliver Meschkat geht per E-Mail
+    for (const [u, sd, betreff] of [['/kontakt', 'https://www.schubart-dulgeridis.de/kontakt', 'Erstgespr%C3%A4ch%20mit'], ['/en/contact', 'https://www.schubart-dulgeridis.de/en/contact', 'Initial%20consultation%20with']]) {
+      await p.goto(B + u, { waitUntil: 'networkidle' });
+      const go = await p.$$eval('.feld__go', as => as.map(a => a.getAttribute('href')));
+      ok(go.length === 3 && go[0].startsWith('mailto:') && go[0].includes('subject=' + betreff) && go[0].endsWith('Oliver%20Meschkat') && go[1] === sd + '?person=constantin' && go[2] === sd + '?person=marcel',
+        `${u}: je Partner ein Weg zum Erstgespräch (Oliver per E-Mail, zwei Buchungen mit Vorauswahl)`);
+      await p.click('.hero .btn--go'); await p.waitForTimeout(400);
+      ok(await p.evaluate(() => location.hash === '#wer-title' && document.getElementById('wer-title').getBoundingClientRect().top < innerHeight / 2), `${u}: „Partner wählen“ springt zur Partnerwahl`); }
     await ctx.close(); }
   for (const [u, L] of [['/ki-readiness', 'de'], ['/en/ai-readiness', 'en']]) {
     const ctx = await ctxNew({ ...devices['Pixel 7'], __db: 'fail' }); const p = await ctx.newPage(); const errs = []; p.on('pageerror', e => errs.push(e.message));

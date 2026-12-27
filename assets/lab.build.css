@@ -242,10 +242,16 @@ p.feld__themen { max-width: 34ch; color: var(--color-ink-2); font: 400 var(--tex
 .feld__wer img { width: 96px; height: 96px; object-fit: cover; outline: var(--rule-hair) solid color-mix(in oklab, var(--color-ink) 10%, transparent); outline-offset: -1px; }
 .feld__wer:hover span { color: var(--color-accent); text-decoration: underline; text-underline-offset: 0.2em; }
 .felder--gross .feld__wer img { width: 144px; height: 144px; }
+/* Kontakt: je Partner der eigene Weg zum Erstgespräch, unter den Themen */
+.felder--gross .feld { row-gap: var(--space-md); }
+.felder--gross .feld h3, .felder--gross .feld__wer { grid-row: 1 / span 2; }
+.felder--gross .feld__themen { grid-row: 1; align-self: end; }
+.feld__go { grid-column: 5 / span 5; grid-row: 2; justify-self: start; align-self: start; }
 @media (max-width: 72rem) { .feld__wer { grid-template-columns: minmax(0, 1fr); gap: var(--space-sm); } }
 @media (max-width: 60rem) {
   .feld { gap: var(--space-md); padding-block: var(--space-lg); }
-  .feld h3, .feld__themen, .feld__wer { grid-column: 1 / -1; }
+  .feld h3, .feld__themen, .feld__wer, .feld__go { grid-column: 1 / -1; }
+  .felder--gross .feld h3, .felder--gross .feld__themen, .felder--gross .feld__wer, .feld__go { grid-row: auto; }
   .feld__wer { grid-template-columns: auto minmax(0, 1fr); gap: var(--space-md); }
   .feld__wer img, .felder--gross .feld__wer img { width: 72px; height: 72px; }
 }
