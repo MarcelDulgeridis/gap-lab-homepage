@@ -127,6 +127,28 @@ const res = []; const ok = (c, m) => res.push((c ? 'OK     ' : 'FEHLER ') + m);
       const all = await p.$$eval('[role=tabpanel]', ps => [ps.length, ps.filter(x => x.offsetParent).length]); if (all[0] !== all[1]) bad.push(u + ' Panels'); }
     await p.goto(B + '/ki-readiness'); const note = await p.isVisible('.nojs-note'), btn = await p.isVisible('[data-start]');
     ok(!bad.length && note && !btn, `Ohne JavaScript: Navigation erreichbar, Reiterinhalte sichtbar, KI-Check mit Hinweis ${bad.join(',')}`); await ctx.close(); }
+  // Feinschliff: Kopfzeile ohne JavaScript, Menü per Tastatur und bei niedrigem Fenster, Reiter, Sprungziele, KI-Check per Tastatur
+  { const ctx = await ctxNew({ viewport: { width: 667, height: 375 }, javaScriptEnabled: false }); const p = await ctx.newPage(); await p.goto(B + '/');
+    ok((await p.$eval('.mast', e => getComputedStyle(e).position)) === 'static', 'Ohne JavaScript (Querformat): Kopfzeile klebt nicht über dem Inhalt');
+    await p.goto(B + '/ki-readiness'); ok((await p.$$eval('#fieldList li', l => l.length)) === 8, 'Ohne JavaScript: die acht Signale des KI-Checks stehen im HTML'); await ctx.close(); }
+  { const ctx = await ctxNew({ viewport: { width: 390, height: 844 } }); const p = await ctx.newPage(); await p.goto(B + '/');
+    await p.focus('.mast__toggle'); await p.keyboard.press('Enter'); const erst = await p.evaluate(() => !!document.activeElement.closest('.mast__nav'));
+    for (let i = 0; i < 7; i++) await p.keyboard.press('Tab');
+    ok(erst && !(await p.$eval('.mast', m => m.classList.contains('menu-open'))) && !(await p.evaluate(() => !!document.activeElement.closest('.mast'))), 'Menü per Tastatur: Fokus geht ins Menü, beim Verlassen der Kopfzeile schließt es'); await ctx.close(); }
+  { const ctx = await ctxNew({ viewport: { width: 568, height: 320 } }); const p = await ctx.newPage(); await p.goto(B + '/'); await p.click('.mast__toggle');
+    await p.$eval('.mast__nav', n => n.scrollTo(0, 9999)); const u = await p.$eval('.mast__nav li:last-child a', a => a.getBoundingClientRect().bottom);
+    ok(u <= 320, `Menü im Querformat (568×320): letzter Eintrag durch Scrollen erreichbar (${Math.round(u)} von 320)`); await ctx.close(); }
+  { const ctx = await ctxNew({ viewport: { width: 1440, height: 900 } }); const p = await ctx.newPage(); await p.goto(B + '/innolab');
+    await p.click('[role=tab] >> nth=3'); const vor = await p.textContent('[role=tab][aria-selected=true]'); await p.evaluate(() => { location.hash = '#preise'; }); await p.waitForTimeout(150);
+    ok((await p.textContent('[role=tab][aria-selected=true]')) === vor, 'Formate: Sprung zu den Festpreisen lässt den gewählten Reiter stehen');
+    await p.goto(B + '/ueber-uns#oliver-meschkat'); await p.waitForTimeout(250); const ab = await p.evaluate(() => document.getElementById('oliver-meschkat').getBoundingClientRect().top - document.querySelector('.mast').getBoundingClientRect().bottom);
+    ok(ab > 0 && ab < 60, `Über uns: Sprungziel direkt unter der Kopfzeile (${Math.round(ab)} px)`); await ctx.close(); }
+  { const ctx = await ctxNew({ viewport: { width: 390, height: 700 } }); const p = await ctx.newPage(); await p.goto(B + '/ki-readiness'); await p.click('[data-start]'); await p.waitForTimeout(200);
+    await p.focus('#self0'); await p.keyboard.press('ArrowRight'); await p.keyboard.press('ArrowRight');
+    ok((await p.evaluate(() => document.activeElement.id)) === 'self2' && await p.isChecked('#self2'), 'KI-Check per Tastatur: Fokus bleibt nach der Antwort in der Skala');
+    await p.focus('#team0'); await p.evaluate(() => window.scrollBy(0, 500)); await p.keyboard.press('ArrowRight'); await p.waitForTimeout(700);
+    const ab = await p.evaluate(() => document.getElementById('viewQuestion').getBoundingClientRect().top - document.querySelector('.mast').getBoundingClientRect().bottom);
+    ok((await p.textContent('#qCounter')).includes('02') && ab >= 0, `KI-Check: die nächste Aussage beginnt unter der Kopfzeile, nicht dahinter (${Math.round(ab)} px)`); await ctx.close(); }
   { const ctx = await ctxNew({ viewport: { width: 1280, height: 800 } }); const p = await ctx.newPage(); const r = await p.goto(B + '/en/gibt-es-nicht');
     ok(r.status() === 404 && await p.isVisible('.hero__en a[href="/en"]'), '404: Status 404, englischer Hinweis mit Link'); await ctx.close(); }
   ok(true, `Datenbank-Anfragen abgefangen, nichts an die echte Datenbank gesendet: ${leaks.length}`);

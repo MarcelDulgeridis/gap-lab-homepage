@@ -278,6 +278,8 @@
       $("qLabel").textContent = q.label;
       $("qTitle").textContent = q.prompt;
       $("qWhy").textContent = q.why;
+      // Die Skalen werden neu aufgebaut: Tastaturfokus merken und danach auf dasselbe Feld zurücksetzen
+      var act = document.activeElement, keep = !focus && act && act.type === "radio" ? act.id : "";
       $("scaleSelf").querySelector(".scale").innerHTML = scaleHtml("self", s);
       $("scaleTeam").querySelector(".scale").innerHTML = scaleHtml("team", t);
       $("qGap").innerHTML = s !== undefined && t !== undefined
@@ -287,6 +289,7 @@
       $("nextBtn").disabled = !complete(q);
       $("nextBtn").textContent = state.step === SIGNALS.length - 1 ? "Show result" : "Next";
       if (focus) $("qTitle").focus({ preventScroll: true });
+      else if (keep && $(keep)) $(keep).focus({ preventScroll: true });
     }
 
     function renderResult() {
@@ -447,7 +450,7 @@
     }
     function back() { if (state.step > 0) { state.step -= 1; render(true); scrollToPanel(); } }
     function scrollToPanel() {
-      var hd = document.querySelector(".site-header"), off = (hd ? hd.offsetHeight : 0) + 12;
+      var hd = document.querySelector(".mast"), off = (hd ? hd.offsetHeight : 0) + 12;
       var top = $("viewQuestion").getBoundingClientRect().top;
       if (top < off) window.scrollTo({ top: window.scrollY + top - off, behavior: "auto" });
     }
@@ -549,7 +552,7 @@
 
     document.addEventListener("keydown", function (e) {
       if (state.view !== "question" || e.metaKey || e.ctrlKey || e.altKey) return;
-      if (e.key === "ArrowRight" && !$("nextBtn").disabled) { e.preventDefault(); next(); }
+      if (e.key === "ArrowRight" && e.target.type !== "radio" && !$("nextBtn").disabled) { e.preventDefault(); next(); }
       else if (e.key === "ArrowLeft" && e.target.type !== "radio") { e.preventDefault(); back(); }
     });
 

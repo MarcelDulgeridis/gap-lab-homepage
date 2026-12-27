@@ -101,7 +101,7 @@ b, strong { font-family: var(--font-display); font-weight: 500; }
 small, figcaption { font-family: var(--font-display); font-size: var(--text-sm); font-weight: 500; color: var(--color-muted); }
 a:hover { color: var(--color-accent); }
 .skip { position: absolute; left: var(--space-md); top: calc(-1 * var(--space-3xl)); z-index: var(--z-toast); padding: var(--space-xs) var(--space-md); background: var(--color-ink); color: var(--color-paper); }
-.skip:focus-visible { top: var(--space-md); outline: 2px solid var(--color-focus); outline-offset: var(--space-3xs); }
+.skip:focus-visible { top: var(--space-md); outline: 2px solid var(--color-focus-night); outline-offset: var(--space-3xs); }
 
 a[href^="tel:"] { white-space: nowrap; }
 h1, h2 { hyphens: manual; }
@@ -151,7 +151,10 @@ h1, h2 { hyphens: manual; }
   .wm { margin-right: auto; }
   .js .mast__toggle { display: inline-flex; align-items: center; }
   .mast__nav { order: 5; flex-basis: 100%; padding-block: var(--space-sm) var(--space-md); }
-  .js .mast__nav { position: absolute; top: 100%; left: 0; right: 0; display: none; padding: var(--space-md) var(--gutter) var(--space-lg); background: var(--color-paper); border-bottom: var(--rule-hair) solid var(--color-rule); }
+  .js .mast__nav { position: absolute; top: 100%; left: 0; right: 0; display: none; max-height: calc(100vh - 100% - 1px); max-height: calc(100dvh - 100% - 1px); overflow-y: auto; overscroll-behavior: contain; padding: var(--space-md) var(--gutter) var(--space-lg); background: var(--color-paper); border-bottom: var(--rule-hair) solid var(--color-rule); }
+  /* Ohne Skript steht die Navigation offen unter der Wortmarke und scrollt mit, statt als hoher Block zu kleben */
+  html:not(.js) .mast { position: static; }
+  html:not(.js) .mast__bar { flex-wrap: wrap; }
   .js .menu-open .mast__nav { display: block; }
   .mast__links { flex-direction: column; align-items: stretch; gap: 0; }
   .mast__links li { border-bottom: var(--rule-hair) solid var(--color-rule); }
@@ -433,7 +436,7 @@ p.feld__themen { max-width: 34ch; color: var(--color-ink-2); font: 400 var(--tex
 
 /* ---------- Team ---------- */
 .team { margin: 0; padding: 0; list-style: none; border-top: var(--rule-hair) solid var(--color-ink); }
-.team li { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--space-lg) var(--gap-columns); align-items: start; padding-block: var(--space-2xl); border-bottom: var(--rule-hair) solid var(--color-rule); scroll-margin-top: var(--space-3xl); }
+.team li { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--space-lg) var(--gap-columns); align-items: start; padding-block: var(--space-2xl); border-bottom: var(--rule-hair) solid var(--color-rule); }
 .team img { grid-column: 1 / span 2; width: 100%; aspect-ratio: 1; object-fit: cover; outline: var(--rule-hair) solid color-mix(in oklab, var(--color-ink) 10%, transparent); outline-offset: -1px; }
 .team__name { grid-column: 3 / span 4; display: grid; gap: var(--space-xs); }
 .team__name p { color: var(--color-muted); font-size: var(--text-sm); }

@@ -11,8 +11,14 @@ document.addEventListener("DOMContentLoaded", function () {
       toggle.textContent = open ? "Schließen" : "Menü";
       mast.classList.toggle("menu-open", open);
     };
-    toggle.addEventListener("click", function () {
-      setOpen(toggle.getAttribute("aria-expanded") !== "true");
+    toggle.addEventListener("click", function (e) {
+      var open = toggle.getAttribute("aria-expanded") !== "true";
+      setOpen(open);
+      // Per Tastatur geöffnet: Fokus in das Menü, sonst führt Tab am Menü vorbei in den Inhalt darunter
+      if (open && e.detail === 0) mast.querySelector(".mast__nav a").focus();
+    });
+    mast.addEventListener("focusout", function (e) {
+      if (e.relatedTarget && !mast.contains(e.relatedTarget)) setOpen(false);
     });
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape" && toggle.getAttribute("aria-expanded") === "true") {
@@ -54,13 +60,14 @@ document.addEventListener("DOMContentLoaded", function () {
         if (n !== null) { e.preventDefault(); show(n, true); }
       });
     });
-    var pick = function () {
+    // Eine Sprungadresse, die kein Format meint (#preise, #main), lässt den gewählten Reiter stehen
+    var pick = function (first) {
       var id = location.hash.slice(1);
       var k = panels.findIndex(function (p) { return p && p.id === id; });
-      show(k >= 0 ? k : 0, false);
-      if (k >= 0) box.scrollIntoView({ block: "start" });
+      if (k >= 0) { show(k, false); box.scrollIntoView({ block: "start" }); }
+      else if (first) show(0, false);
     };
-    pick();
-    window.addEventListener("hashchange", pick);
+    pick(true);
+    window.addEventListener("hashchange", function () { pick(false); });
   });
 });

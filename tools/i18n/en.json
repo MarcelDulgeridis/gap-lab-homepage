@@ -2127,5 +2127,13 @@
  "<g0>Termin wählen</g0>": "<g0>Choose a time</g0>",
  "Wir freuen uns auf Ihr Vorhaben.<g0>Constantin Schubart, Oliver Meschkat und Marcel Dulgeridis</g0><g1><g2>info@schubart-dulgeridis.de</g2><g3>+49 30 695 19 779</g3></g1><g4><g5>Altdorf bei Nürnberg, Stand {date}</g5></g4>": "We look forward to hearing about your project.<g0>Constantin Schubart, Oliver Meschkat and Marcel Dulgeridis</g0><g1><g2>info@schubart-dulgeridis.de</g2><g3>+49 30 695 19 779</g3></g1><g4><g5>Altdorf bei Nürnberg, last updated {date}</g5></g4>",
  "IU Internationale Hochschule": "IU International University of Applied Sciences",
- "Überarbeitetes Lernformat": "Revised learning format"
+ "Überarbeitetes Lernformat": "Revised learning format",
+ "<g0>01</g0><g1>Strategie & Zielbild</g1>": "<g0>01</g0><g1>Strategy & Vision</g1>",
+ "<g0>02</g0><g1>Anwendungsfälle</g1>": "<g0>02</g0><g1>Use Cases</g1>",
+ "<g0>03</g0><g1>Daten & Systeme</g1>": "<g0>03</g0><g1>Data & Systems</g1>",
+ "<g0>04</g0><g1>Governance & Recht</g1>": "<g0>04</g0><g1>Governance & Legal</g1>",
+ "<g0>05</g0><g1>Kompetenzen</g1>": "<g0>05</g0><g1>Skills</g1>",
+ "<g0>06</g0><g1>Führung & Change</g1>": "<g0>06</g0><g1>Leadership & Change</g1>",
+ "<g0>07</g0><g1>Nutzung im Alltag</g1>": "<g0>07</g0><g1>Everyday Use</g1>",
+ "<g0>08</g0><g1>Wirkung & Business Case</g1>": "<g0>08</g0><g1>Impact & Business Case</g1>"
 }
