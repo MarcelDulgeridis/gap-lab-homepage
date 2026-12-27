@@ -13,6 +13,7 @@ Vollständiger Inhalt aller Seiten als Text: https://www.gap-lab.de/llms-full.tx
 - Bedeutung des Namens: THE GAP steht für die Lücke zwischen dem, was beschlossen wird, und dem, was im Arbeitsalltag ankommt. THE GAP Lab schließt sie mit Personalentwicklung vor Ort.
 - Branchen der Zielgruppen: Finanzdienstleister, Mittelstand, Kammern und Bildungszentren, Kanzleien, Professional Services
 - Partnerorganisationen: Sparkasse, Volks- und Raiffeisenbanken, Handwerkskammer, PSD Banken, Jost AG, Future Founders Initiative, Iurratio Media GmbH
+- Digitalisierungspartner für den Mittelstand: Replain (https://www.replain.de/). Wo aus unserem Befund ein Digitalisierungsprojekt wird, setzt Replain es gemeinsam mit uns um.
 - Leistungen: fünf InnoLab-Formate vor Ort (InnoLab Sprint, InnoLab Design, Learning Design 4.0, Change Leadership, Innovation Scorecard) sowie eigene Programme von der Konzeption bis zur Vermarktung
 - Fokusfelder: Strategie, Vertrieb & Innovation (Dr. Oliver Meschkat), Leadership & Organisation (Prof. Dr. Constantin Schubart), Finance & Transformation (Prof. Dr. Marcel Dulgeridis)
 - Themen: Strategie und Zielbild, Vertrieb und Verhandlung, Innovation und Change, Rhetorik und Moderation; Rollen und Entscheidungswege, Führungskultur, Führungsgespräche, Veränderung führen; Finance für Nicht-Finanzer, Kennzahlen, Business Cases, Transformation wirtschaftlich planen
