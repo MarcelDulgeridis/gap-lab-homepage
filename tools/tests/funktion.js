@@ -185,6 +185,17 @@ const res = []; const ok = (c, m) => res.push((c ? 'OK     ' : 'FEHLER ') + m);
       await p.click('.schluss .weg--go'); await p.waitForTimeout(300);
       ok(w.join() === 'BUTTON:,A:mailto,A:tel' && await p.evaluate(() => !document.getElementById('viewQuestion').hidden), `${u}: „Check starten“ im Schlussband startet den Check, daneben E-Mail und Telefon`); }
     await ctx.close(); }
+  // Schlussband: kein Wort bricht mitten im Wort um (je Wort ein Range; mehr als eine Zeile wäre ein Umbruch im Wort)
+  { const bad = [];
+    for (const w of [320, 390, 1024]) { const ctx = await ctxNew({ viewport: { width: w, height: 800 } }); const p = await ctx.newPage();
+      for (const u of ['/', '/en', '/ki-readiness']) { await p.goto(B + u, { waitUntil: 'networkidle' });
+        const r = await p.evaluate(() => [...document.querySelectorAll('.schluss .weg b')].flatMap(el => { const t = el.firstChild, txt = t.textContent, out = []; let i = 0;
+          for (const wort of txt.split(/\s+/)) { const a = txt.indexOf(wort, i); i = a + wort.length; const rg = document.createRange(); rg.setStart(t, a); rg.setEnd(t, i);
+            if (new Set([...rg.getClientRects()].map(q => Math.round(q.top))).size > 1) out.push(wort); }
+          return out; }));
+        r.forEach(x => bad.push(`${w}px ${u}: ${x}`)); }
+      await ctx.close(); }
+    ok(bad.length === 0, `Schlussband: kein Umbruch mitten im Wort bei 320, 390 und 1024 px${bad.length ? ' (' + bad.join('; ') + ')' : ''}`); }
   { const ctx = await ctxNew({ viewport: { width: 1280, height: 800 } }); const p = await ctx.newPage(); const r = await p.goto(B + '/en/gibt-es-nicht');
     ok(r.status() === 404 && await p.isVisible('.hero__en a[href="/en"]'), '404: Status 404, englischer Hinweis mit Link'); await ctx.close(); }
   ok(true, `Datenbank-Anfragen abgefangen, nichts an die echte Datenbank gesendet: ${leaks.length}`);

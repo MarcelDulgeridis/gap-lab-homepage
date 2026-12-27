@@ -264,7 +264,7 @@ p.feld__themen { max-width: 34ch; color: var(--color-ink-2); font: 400 var(--tex
 .weg span { grid-area: label; color: var(--color-muted); font: 500 var(--text-md)/1.2 var(--font-display); transition: color var(--dur-micro) var(--ease-out); }
 .weg b { grid-area: wert; align-self: end; font: 500 var(--text-xl)/1.15 var(--font-display); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
 .pfeil { grid-area: mark; box-sizing: border-box; width: var(--space-xl); height: var(--space-xl); padding: var(--space-sm); box-shadow: inset 0 0 0 var(--rule-ctl) currentColor; transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out); }
-.weg--go { grid-template: "label wer" auto "wert mark" 1fr / minmax(0, 1fr) auto; min-height: 17.5rem; background: var(--color-night); color: var(--color-on-night); }
+.weg--go { grid-template: "label wer wer" auto "wert wert mark" 1fr / minmax(0, 1fr) auto auto; min-height: 17.5rem; background: var(--color-night); color: var(--color-on-night); }
 .weg--go span { color: var(--color-accent-night); }
 .weg--go b { font-size: var(--text-section); line-height: 1.02; letter-spacing: -0.03em; }
 .weg--go .pfeil { align-self: end; justify-self: end; }
@@ -288,7 +288,7 @@ p.feld__themen { max-width: 34ch; color: var(--color-ink-2); font: 400 var(--tex
   .weg { min-height: 7rem; }
   .weg b { font-size: clamp(1rem, 5.2vw, 1.5625rem); }
   .weg--go { min-height: 11rem; }
-  .weg--go b { font-size: var(--text-2xl); }
+  .weg--go b { font-size: clamp(1.375rem, 7vw, 1.953rem); }
   .weg__wer img { width: 3rem; height: 3rem; }
 }
 .schluss .naht { grid-column: 1 / -1; margin-bottom: var(--space-lg); }
