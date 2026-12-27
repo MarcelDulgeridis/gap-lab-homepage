@@ -1,0 +1,66 @@
+/* THE GAP Lab: Imagefilm. Bild 1920 x 1080. Farben und Schriften nur aus den Tokens der Website. */
+html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #000; -webkit-font-smoothing: antialiased; }
+.woche, .woche__bild { position: fixed; inset: 0; }
+.woche__bild canvas { display: block; width: 100%; height: 100%; }
+[data-takt] { position: absolute; top: 0; width: 1px; height: 10px; }
+
+.schleier { position: fixed; inset: 0; opacity: 0; pointer-events: none;
+  background: radial-gradient(ellipse 30% 24% at 0% 0%, color-mix(in oklab, var(--color-night) 92%, transparent) 0, color-mix(in oklab, var(--color-night) 70%, transparent) 45%, transparent 100%), radial-gradient(ellipse 58% 62% at 0% 100%, color-mix(in oklab, var(--color-night) 94%, transparent) 0, color-mix(in oklab, var(--color-night) 86%, transparent) 42%, transparent 100%); }
+/* Blenden gehen auf das Schwarz der Bühne, nicht auf das hellere Nachtblau der Website */
+.schwarz { position: fixed; inset: 0; background: #000; opacity: 0; pointer-events: none; }
+.ebene { position: fixed; inset: 0; color: var(--color-on-night); font-family: var(--font-body); }
+
+/* Wortmarke oben links, wie im Kopf der Website */
+.marke { position: absolute; left: 120px; top: 70px; margin: 0; font: 500 32px/1 var(--font-display); letter-spacing: -0.03em; white-space: nowrap; opacity: 0; }
+.marke b { font-weight: 500; color: var(--color-accent-night); margin-left: 0.28em; }
+
+/* Titelblöcke: jede Zeile fährt hinter einer Kante hoch */
+.block { position: absolute; left: 120px; bottom: 112px; width: 900px; margin: 0; }
+.block--mitte { bottom: auto; top: 50%; transform: translateY(-50%); }
+.block--oben { bottom: auto; top: 168px; }
+.z { display: block; overflow: hidden; padding-bottom: 0.14em; margin-bottom: -0.14em; }
+.z > span { display: block; white-space: nowrap; }
+.z--t { font: 500 88px/1.06 var(--font-display); letter-spacing: -0.03em; color: var(--color-on-night); }
+.z--t2 { font: 500 68px/1.08 var(--font-display); letter-spacing: -0.03em; color: var(--color-on-night); }
+.z--s { font: 400 34px/1.42 var(--font-body); color: var(--color-on-night-muted); }
+.z--l { font: 400 30px/1.4 var(--font-body); color: var(--color-accent-night); }
+.z--t + .z--s, .z--t2 + .z--s { margin-top: 22px; }
+.z--l + .z--t, .z--l + .z--t2 { margin-top: 10px; }
+.z--p { font: 400 36px/1.5 var(--font-body); color: var(--color-on-night); }
+.z--t + .z--p { margin-top: 30px; }
+
+/* Beschriftung der Lücken-Grafik: hängt an den Dingen im Bild */
+.schild { position: absolute; margin: 0; transform: translate(-50%, 0); font: 400 32px/1.2 var(--font-body); color: var(--color-on-night-muted); white-space: nowrap; opacity: 0; }
+.schild--lab { font: 500 32px/1.2 var(--font-display); letter-spacing: -0.03em; color: var(--color-on-night); }
+.schild--lab b { font-weight: 500; color: var(--color-accent-night); margin-left: 0.28em; }
+
+/* Fünf Tage: fünf Felder, eines ist dran */
+.schritte { position: absolute; left: 120px; bottom: 72px; display: flex; gap: 10px; margin: 0; padding: 0; list-style: none; opacity: 0; }
+.schritte li { width: 44px; height: 6px; background: var(--color-night-rule); }
+.schritte li.war { background: var(--color-on-night-muted); }
+.schritte li.ist { background: var(--color-accent-fill-night); }
+
+/* Fünf Formate */
+.formate { position: absolute; left: 120px; top: 446px; width: 760px; margin: 0; padding: 0; list-style: none; }
+.formate li { margin: 0 0 20px; padding-left: 34px; position: relative; opacity: 0; }
+.formate li::before { content: ""; position: absolute; left: 0; top: 52px; width: 16px; height: 16px; background: var(--color-accent-fill-night); opacity: var(--an, 0); }
+.formate small { display: block; font: 400 26px/1.35 var(--font-body); color: var(--color-on-night-muted); }
+.formate strong { display: block; font: 500 46px/1.12 var(--font-display); letter-spacing: -0.03em; color: var(--color-on-night); }
+
+/* Drei Partner: Bild, Name, Fokusfeld */
+.partner { position: absolute; top: 84px; width: 390px; margin: 0; background: var(--color-night); opacity: 0; }
+.partner img { display: block; width: 390px; height: 290px; object-fit: cover; object-position: 50% 28%; }
+.partner figcaption { padding: 20px 24px 24px; }
+.partner span { display: block; font: 400 22px/1.35 var(--font-body); color: var(--color-on-night-muted); white-space: nowrap; }
+.partner strong { display: block; margin: 2px 0 8px; font: 500 34px/1.12 var(--font-display); letter-spacing: -0.03em; color: var(--color-on-night); white-space: nowrap; }
+
+/* Schlussbild */
+.ende { position: absolute; left: 0; right: 0; top: 478px; margin: 0; text-align: center; }
+.ende .z > span { white-space: nowrap; }
+.ende__marke { font: 500 128px/1 var(--font-display); letter-spacing: -0.035em; color: var(--color-on-night); }
+.ende__marke b { font-weight: 500; color: var(--color-accent-night); margin-left: 0.22em; }
+.ende__claim { margin-top: 30px; font: 500 50px/1.15 var(--font-display); letter-spacing: -0.025em; color: var(--color-on-night); }
+.ende__text { margin-top: 24px; font: 400 32px/1.45 var(--font-body); color: var(--color-on-night-muted); }
+.ende__text--2 { margin-top: 0; }
+.ende__netz { margin-top: 52px; font: 500 46px/1.15 var(--font-display); letter-spacing: -0.02em; color: var(--color-accent-night); }
+.ende__ruf { margin-top: 10px; font: 400 30px/1.45 var(--font-body); color: var(--color-on-night-muted); }
