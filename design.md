@@ -50,10 +50,12 @@ Regel: Violett ist die Hauptaktion und die Lücke. Es steht nie als Dekoration.
 |---|---|---|
 | Display | `--text-display` | clamp(2.75rem, 5vw + 1rem, 5.25rem) |
 | Display klein | `--text-display-s` | clamp(2.25rem, 4vw + 0.5rem, 3.75rem) |
-| Abschnitt | `--text-section` | clamp(2rem, 2.5vw + 1rem, 3.5rem) |
-| Titel | `--text-title` | clamp(1.25rem, 0.75vw + 0.875rem, 1.625rem) |
-| Vorspann | `--text-lead` | clamp(1.125rem, 0.35vw + 1rem, 1.375rem) |
+| Abschnitt | `--text-section` | clamp(2rem, 2.5vw + 1rem, 3.25rem) |
+| Titel | `--text-title` | clamp(1.25rem, 0.75vw + 0.875rem, 1.55rem) |
+| Vorspann | `--text-lead` | clamp(1.125rem, 0.35vw + 1rem, 1.315rem) |
 | Feste Stufen | `--text-xs` bis `--text-3xl` | 0.8125, 0.875, 1, 1.25, 1.5625, 1.953, 2.441 rem (Faktor 1,25) |
+
+Abschnitt, Titel und Vorspann enden bei dem Wert, den sie bei 1440 px Fensterbreite erreichen. Der Container endet dort, also zeigen breitere Fenster dieselbe Schriftgröße und dieselben Umbrüche.
 
 - Überschriften: Outfit 500, Laufweite `--tracking-display` (-0.03em), Zeilenhöhe 1 bis 1.1, `text-wrap: balance`.
 - Fließtext: Onest 400, 1 rem, Zeilenhöhe 1.55, höchstens 65 Zeichen je Zeile.

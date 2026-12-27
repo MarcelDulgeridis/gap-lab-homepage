@@ -303,7 +303,7 @@ def home():
     {probe()}
   </div>
 </section>
-{schluss("Das Erstgespräch dauert 20 bis 30 Minuten und kostet nichts.")}
+{schluss("Das Erstgespräch dauert 20&nbsp;bis&nbsp;30 Minuten und kostet nichts.")}
 """
     return {
         "path": "/", "short": "Start",
@@ -523,7 +523,7 @@ def linie_panel(code, anchor, name, pk):
   <div class="panel__grid">
     <dl class="facts facts--themen">{dl}</dl>
     <a class="person" href="/ueber-uns#{pk}">
-      <img src="{esc(p["img_sm"])}" alt="" width="160" height="160" loading="lazy" decoding="async">
+      <img src="{esc(p["img"])}" alt="" width="112" height="112" loading="lazy" decoding="async">
       <span><b>{esc(p["name"])}</b><small>Ihr Ansprechpartner</small></span>
     </a>
   </div>
