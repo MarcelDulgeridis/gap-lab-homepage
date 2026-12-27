@@ -617,12 +617,13 @@ main .kic :is(.panel, .teamx) .opt input:focus-visible + label { outline-color: 
 main .kic .field input:focus, main .kic .field select:focus { box-shadow: none; }
 main .kic .field input:focus-visible, main .kic .field select:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 
-/* Startseite: Branchen, Partner und Implementierungspartner als drei Kästchen direkt unter der Lücken-Grafik.
-   Zwei Kästchen auf Tinte mit Zeilen und violettem Quadrat, das dritte hell: Das Logo von Replain ist dunkel. */
+/* Startseite: Branchen, Partner und Digitalisierungspartner als drei gleich dunkle Kästchen direkt unter der
+   Lücken-Grafik. Branchen und Partner als Zeilen mit Haarlinie und violettem Quadrat. Das dritte Kästchen bleibt
+   ruhig: oben Titel und Claim, unten das verlinkte Logo auf kleiner heller Fläche (es ist dunkel) und ein Satz. */
 .duo { background: var(--color-night); color: var(--color-on-night); padding-block: 0 var(--space-2xl); }
-.duo__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) minmax(0, 1.3fr); gap: var(--space-xs); }
+.duo__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) minmax(0, 1.1fr); gap: var(--space-xs); }
 .duo__col { display: grid; align-content: start; gap: var(--space-lg); padding: var(--space-lg); background: var(--color-night-2); }
-.duo h2 { margin: 0; color: var(--color-on-night); font: 500 var(--text-xl)/1.1 var(--font-display); letter-spacing: -0.02em; }
+.duo h2 { margin: 0; color: var(--color-on-night); font: 500 var(--text-xl)/1.1 var(--font-display); letter-spacing: -0.02em; text-wrap: balance; }
 .duo__list { display: grid; margin: 0; padding: 0; list-style: none; }
 .duo__list li { display: flex; align-items: baseline; gap: var(--space-sm); padding-block: var(--space-xs); border-top: var(--rule-hair) solid var(--color-night-rule); color: var(--color-on-night); font: 300 var(--text-lg)/1.3 var(--font-display); }
 .duo__list li::before { content: ""; flex: none; width: 6px; height: 6px; background: var(--color-accent-night); transform: translateY(-0.18em); }
@@ -630,25 +631,25 @@ main .kic .field input:focus-visible, main .kic .field select:focus-visible { ou
 .duo__list a:hover { color: var(--color-accent-night); text-decoration: underline; text-underline-offset: .2em; }
 .duo__list a:focus-visible { outline: 2px solid var(--color-focus-night); outline-offset: var(--space-3xs); }
 .duo__list .is-platzhalter { color: var(--color-on-night-muted); }
-.duo__impl { align-content: space-between; background: var(--color-paper-3); color: var(--color-ink); }
-.duo__impl h2 { color: var(--color-ink); }
-.duo__logo { display: block; width: 13rem; max-width: 100%; height: auto; }
-.duo__impl p { margin: 0; max-width: 42ch; color: var(--color-ink-2); }
-.duo__impl p b { display: block; margin-bottom: var(--space-xs); color: var(--color-ink); font: 500 var(--text-lg)/1.25 var(--font-display); letter-spacing: -0.01em; }
-.duo__impl .btn { justify-self: start; }
+.duo__impl { align-content: space-between; }
+.duo__lead { display: grid; gap: var(--space-lg); }
+.duo__claim { margin: 0; padding-top: var(--space-xs); border-top: var(--rule-hair) solid var(--color-night-rule); color: var(--color-on-night); font: 300 var(--text-lg)/1.3 var(--font-display); text-wrap: balance; }
+.duo__dock { display: grid; justify-items: start; gap: var(--space-md); }
+.duo__marke { display: inline-flex; padding: var(--space-sm) var(--space-md); background: var(--color-paper-3); transition: background-color var(--dur-micro) var(--ease-out); }
+.duo__marke:hover { background: var(--color-accent-soft); }
+.duo__marke:focus-visible { outline: 2px solid var(--color-focus-night); outline-offset: var(--space-3xs); }
+.duo__logo { display: block; width: 8.5rem; max-width: 100%; height: auto; }
+.duo__dock p { margin: 0; max-width: 40ch; color: var(--color-on-night-muted); font-size: var(--text-sm); line-height: 1.55; }
 .hero + .duo + .board { border-top: 0; }
 @media (max-width: 64rem) {
   .duo__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .duo__impl { grid-column: 1 / -1; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); column-gap: var(--gap-columns); align-content: start; }
-  .duo__impl h2 { grid-column: 1 / -1; }
-  .duo__impl .duo__logo { align-self: start; }
-  .duo__impl p { grid-column: 2; grid-row: 2; }
-  .duo__impl .btn { grid-column: 2; }
+  .duo__impl { grid-column: 1 / -1; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--space-xs); align-items: end; }
+  .duo__dock { padding-inline-start: var(--space-lg); }
 }
 @media (max-width: 40rem) {
   .duo__grid { grid-template-columns: minmax(0, 1fr); }
   .duo__impl { grid-template-columns: minmax(0, 1fr); }
-  .duo__impl p, .duo__impl .btn { grid-column: auto; grid-row: auto; }
+  .duo__dock { padding-inline-start: 0; }
 }
 
 /* ---------- Aufwertung „Die Lücke schließt sich“: Einstieg ---------- */

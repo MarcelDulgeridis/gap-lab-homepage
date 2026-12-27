@@ -234,8 +234,9 @@ def wege(haupt):
 
 # ------------------------------------------------------------------ Startseite
 def branchen_partner():
-    """Dunkle Sektion unter dem Hero, drei Kästchen: Branchen und Partnerorganisationen als Zeilen mit Quadrat,
-    rechts hell der Implementierungspartner mit Logo (das Logo ist dunkel und braucht die helle Fläche)."""
+    """Dunkle Sektion unter dem Hero, drei gleich dunkle Kästchen: Branchen und Partnerorganisationen als Zeilen mit
+    Quadrat, rechts der Digitalisierungspartner: oben Titel und Claim, unten das verlinkte Logo auf kleiner heller
+    Fläche (das Logo ist dunkel) und ein Satz, wo Replain andockt."""
     links = "".join(f"<li>{esc(b)}</li>" for b in BRANCHEN)
     if PARTNER_ORGS:
         mitte = "".join(f'<li><a href="{esc(u)}">{esc(n)}</a></li>' if u else f"<li>{esc(n)}</li>" for n, u in PARTNER_ORGS)
@@ -243,15 +244,16 @@ def branchen_partner():
         mitte = '<li class="is-platzhalter">Partner folgt</li>' * 3  # PLATZHALTER, siehe siteinfo.PARTNER_ORGS
     ip = IMPL_PARTNER
     return f"""
-<section class="duo" aria-label="Branchen, Partner und Implementierungspartner">
+<section class="duo" aria-label="Branchen, Partner und Digitalisierungspartner">
   <div class="container duo__grid">
     <div class="duo__col"><h2>Branchen.</h2><ul class="duo__list">{links}</ul></div>
     <div class="duo__col duo__col--zwei"><h2>Partner.</h2><ul class="duo__list">{mitte}</ul></div>
     <div class="duo__col duo__impl">
-      <h2>Implementierungspartner.</h2>
-      <img class="duo__logo" src="{ip["logo"]}" alt="{esc(ip["name"])}" width="512" height="97" decoding="async">
-      <p><b>{esc(ip["claim"])}</b> Wir entwickeln Ihre Teams. Wird daraus ein Digitalisierungsprojekt, setzt {esc(ip["name"])} es an unserer Seite um.</p>
-      <a class="btn btn--sm" href="{ip["url"]}">Mehr über {esc(ip["name"])}</a>
+      <div class="duo__lead"><h2>{esc(ip["label"])}</h2><p class="duo__claim">{esc(ip["claim"])}</p></div>
+      <div class="duo__dock">
+        <a class="duo__marke" href="{ip["url"]}" aria-label="{esc(ip["name"])}, Website öffnen"><img class="duo__logo" src="{ip["logo"]}" alt="{esc(ip["name"])}" width="512" height="97" decoding="async"></a>
+        <p>{esc(ip["satz"])}</p>
+      </div>
     </div>
   </div>
 </section>

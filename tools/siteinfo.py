@@ -75,12 +75,15 @@ PARTNER_ORGS = [
     ("Iurratio Media GmbH", None),
 ]
 
-# Implementierungspartner (dritte Spalte der Sektion). Logo und Aussagen aus dem Partner-Paket von Replain, Dezember 2026.
+# Digitalisierungspartner (drittes Kästchen der Sektion). Logo aus dem Partner-Paket von Replain, Dezember 2026;
+# Wortlaut wie im Replain-Block auf schubart-dulgeridis.de, deutsch und englisch (tools/i18n/en.json).
 IMPL_PARTNER = {
     "name": "Replain",
     "url": "https://www.replain.de/",
     "logo": "/assets/img/replain-logo.png",  # 512 × 97 px, Petrol auf transparent: steht deshalb auf einer hellen Fläche
-    "claim": "Digitalisierungspartner für den deutschen Mittelstand.",
+    "label": "Digitalisierungspartner für den Mittelstand.",
+    "claim": "Befund und Umsetzung aus einer Hand.",
+    "satz": "Wo aus unserem Befund ein Digitalisierungsprojekt wird, setzt Replain es gemeinsam mit uns um.",
 }
 
 PARTNERS = {
