@@ -223,11 +223,12 @@ for f, (txt, p_) in pages.items():
     body = re.sub(r'<script type="application/ld\+json">.*?</script>', "", txt, flags=re.S)
     if re.search(r"\d[\d.,]*\s*(?:&nbsp;)?(?:€|Euro)", html.unescape(re.sub(r"<[^>]+>", " ", body))): errors.append(f"{rel}: Preis oder Festpreis außerhalb der InnoLab-Seite")
 
-# Vorschau im KI-Feld der Startseite: Die Aussage steht wörtlich im KI-Check (Deutsch und Englisch)
+# KI-Feld der Startseite: Die große Zahl ist die Zahl der Aussagen im KI-Check
 for rel, js in (("index.html", "assets/ki-readiness.js"), ("en.html", "assets/ki-readiness.en.js")):
-    satz = re.search(r'class="probe__satz">.(.*?).</p>', open(os.path.join(ROOT, rel), encoding="utf-8").read())
-    if not satz or f'prompt: "{html.unescape(satz.group(1))}"' not in open(os.path.join(ROOT, js), encoding="utf-8").read():
-        errors.append(f"{rel}: Aussage im KI-Feld steht nicht wörtlich in {js}")
+    zahl = re.search(r'class="schild"><b>(\d+)</b>', open(os.path.join(ROOT, rel), encoding="utf-8").read())
+    n = len(re.findall(r'\{ id: "\w+", no: "\d+"', open(os.path.join(ROOT, js), encoding="utf-8").read()))
+    if not zahl or int(zahl.group(1)) != n:
+        errors.append(f"{rel}: Zahl im KI-Feld ({zahl.group(1) if zahl else 'fehlt'}) passt nicht zu den {n} Aussagen in {js}")
 
 print()
 for w in warns: print("WARN ", w)

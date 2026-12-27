@@ -2135,5 +2135,14 @@
  "<g0>05</g0><g1>Kompetenzen</g1>": "<g0>05</g0><g1>Skills</g1>",
  "<g0>06</g0><g1>Führung & Change</g1>": "<g0>06</g0><g1>Leadership & Change</g1>",
  "<g0>07</g0><g1>Nutzung im Alltag</g1>": "<g0>07</g0><g1>Everyday Use</g1>",
- "<g0>08</g0><g1>Wirkung & Business Case</g1>": "<g0>08</g0><g1>Impact & Business Case</g1>"
+ "<g0>08</g0><g1>Wirkung & Business Case</g1>": "<g0>08</g0><g1>Impact & Business Case</g1>",
+ "Branchen, Partner und Implementierungspartner": "Industries, partners and implementation partner",
+ "Implementierungspartner.": "Implementation partner.",
+ "Replain": "Replain",
+ "<g0>Digitalisierungspartner für den deutschen Mittelstand.</g0> Wir entwickeln Ihre Teams. Wird daraus ein Digitalisierungsprojekt, setzt Replain es an unserer Seite um.": "<g0>Digitalisation partner for German SMEs.</g0> We develop your teams. Where that leads to a digitalisation project, Replain delivers it alongside us.",
+ "Mehr über Replain": "More about Replain",
+ "<g0><g1>Termin</g1><g2>Erstgespräch buchen</g2></g0>": "<g0><g1>Appointment</g1><g2>Book an initial consultation</g2></g0>",
+ "<g0><g1>E-Mail</g1><g2>info@schubart-dulgeridis.de</g2></g0>": "<g0><g1>Email</g1><g2>info@schubart-dulgeridis.de</g2></g0>",
+ "<g0><g1>Telefon</g1><g2>+49 30 695 19 779</g2></g0>": "<g0><g1>Phone</g1><g2>+49 30 695 19 779</g2></g0>",
+ "<g0>Drei Minuten</g0><g1>Check starten</g1>": "<g0>Three minutes</g0><g1>Start the check</g1>"
 }

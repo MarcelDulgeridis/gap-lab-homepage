@@ -91,8 +91,9 @@ const res = []; const ok = (c, m) => res.push((c ? 'OK     ' : 'FEHLER ') + m);
     await p.tap('[data-start]'); await p.waitForTimeout(200);
     ok(!(await p.isEnabled('#nextBtn')), `${L}: „Weiter“ gesperrt ohne Antworten`);
     for (let i = 0; i < 8; i++) {
+      // „Zurück“ vor der Antwort prüfen: Nach einer vollständigen Antwort blättert der Check nach 450 ms selbst weiter
+      if (i === 2) { await p.tap('#backBtn'); await p.waitForTimeout(100); ok(await p.isChecked('#self2'), `${L}: „Zurück“ behält die Antwort`); await p.tap('#nextBtn'); await p.waitForTimeout(100); }
       await p.locator(`label[for="self${(i % 4) + 1}"]`).tap(); await p.locator(`label[for="team${i % 3}"]`).tap();
-      if (i === 2) { await p.tap('#backBtn'); await p.waitForTimeout(100); ok(await p.isChecked('#self2'), `${L}: „Zurück“ behält die Antwort`); await p.tap('#nextBtn'); await p.waitForTimeout(100); await p.locator(`label[for="self${(i % 4) + 1}"]`).tap(); await p.locator(`label[for="team${i % 3}"]`).tap(); }
       await nextOrAuto(p);
     }
     ok(await p.isVisible('#viewResult'), `${L}: Ergebnis nach 8 Aussagen`);
@@ -149,6 +150,20 @@ const res = []; const ok = (c, m) => res.push((c ? 'OK     ' : 'FEHLER ') + m);
     await p.focus('#team0'); await p.evaluate(() => window.scrollBy(0, 500)); await p.keyboard.press('ArrowRight'); await p.waitForTimeout(700);
     const ab = await p.evaluate(() => document.getElementById('viewQuestion').getBoundingClientRect().top - document.querySelector('.mast').getBoundingClientRect().bottom);
     ok((await p.textContent('#qCounter')).includes('02') && ab >= 0, `KI-Check: die nächste Aussage beginnt unter der Kopfzeile, nicht dahinter (${Math.round(ab)} px)`); await ctx.close(); }
+  { const ctx = await ctxNew({ viewport: { width: 1440, height: 900 } }); const p = await ctx.newPage();
+    for (const [u, kontakt] of [['/', '/kontakt'], ['/innolab', '/kontakt'], ['/fokusfelder', '/kontakt'], ['/ueber-uns', '/kontakt'], ['/en', '/en/contact'], ['/en/innolab', '/en/contact'], ['/en/focus-areas', '/en/contact'], ['/en/about-us', '/en/contact']]) {
+      await p.goto(B + u, { waitUntil: 'networkidle' });
+      const w = await p.$$eval('.schluss .wege a', as => as.map(a => a.getAttribute('href')));
+      ok(w.length === 3 && w[0] === kontakt && w[1].startsWith('mailto:info@') && /^tel:\+49\d+$/.test(w[2]), `${u}: Schlussband mit drei Wegen (Termin, E-Mail, Telefon)`); }
+    for (const u of ['/', '/en']) { await p.goto(B + u, { waitUntil: 'networkidle' }); await p.locator('.duo__logo').scrollIntoViewIfNeeded();
+      const d = await p.evaluate(() => ({ spalten: document.querySelectorAll('.duo__col').length, logo: document.querySelector('.duo__logo').naturalWidth, link: document.querySelector('.duo__impl a').getAttribute('href'), zahl: document.querySelector('.schild b').textContent }));
+      ok(d.spalten === 3 && d.logo === 512 && d.link === 'https://www.replain.de/', `${u}: drei Spalten, Replain-Logo geladen, Link zu Replain`);
+      ok(d.zahl === '8', `${u}: KI-Feld nennt die Zahl der Aussagen (${d.zahl})`); }
+    for (const u of ['/ki-readiness', '/en/ai-readiness']) { await p.goto(B + u, { waitUntil: 'networkidle' });
+      const w = await p.$$eval('.schluss .wege li > *', es => es.map(e => e.tagName + ':' + (e.getAttribute('href') || '').split(':')[0]));
+      await p.click('.schluss .weg--go'); await p.waitForTimeout(300);
+      ok(w.join() === 'BUTTON:,A:mailto,A:tel' && await p.evaluate(() => !document.getElementById('viewQuestion').hidden), `${u}: „Check starten“ im Schlussband startet den Check, daneben E-Mail und Telefon`); }
+    await ctx.close(); }
   { const ctx = await ctxNew({ viewport: { width: 1280, height: 800 } }); const p = await ctx.newPage(); const r = await p.goto(B + '/en/gibt-es-nicht');
     ok(r.status() === 404 && await p.isVisible('.hero__en a[href="/en"]'), '404: Status 404, englischer Hinweis mit Link'); await ctx.close(); }
   ok(true, `Datenbank-Anfragen abgefangen, nichts an die echte Datenbank gesendet: ${leaks.length}`);

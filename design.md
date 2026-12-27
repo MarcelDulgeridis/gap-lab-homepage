@@ -81,15 +81,16 @@ Abschnitt, Titel und Vorspann enden bei dem Wert, den sie bei 1440 px Fensterbre
 | Baustein | Klasse | Merkmal |
 |---|---|---|
 | Kopf | `.mast` | klebend, Wortmarke mittig, DE/EN-Umschalter, ab 72rem Menü |
-| Hero | `.hero` | Nacht, Überschrift links über 8 Spalten, Vorspann und eine Aktion rechts |
+| Hero | `.hero`, `.hero--luecke` | Nacht, beginnt 40 px unter der Kopfzeile (24 px am Handy), Überschrift links über 8 Spalten, Vorspann und eine Aktion rechts |
 | Lücken-Grafik | `.gapline` | Balken, violettes Quadrat, Balken mit drei Beschriftungen |
-| Zwischenband | `.duo` | Branchen und Partner, mittig geteilt |
+| Zwischenband | `.duo`, `.duo__col`, `.duo__impl` | drei Spalten mit Haarlinien: Branchen und Partner als fließende Listen mit violetten Quadraten, rechts der Implementierungspartner mit Logo auf heller Fläche; bis 64rem zwei Spalten und der Implementierungspartner darunter, bis 40rem einspaltig |
 | Tafel | `.board`, `.tafel` | Tabelle auf Nacht, Tage in Outfit 300 |
 | Abschnitt | `.sec`, `.sec__head` | Überschrift über 7 Spalten, Nebensatz über 5 |
-| Themen | `.themen` | drei Spalten auf Papier 2 |
-| Ablauf | `.halte` | vier nummerierte Kästen, der erste auf Nacht |
-| KI-Feld | `.signal`, `.schild` | violettes Farbfeld, große Ziffer |
-| Schluss | `.schluss`, `.statement` | ein Satz, eine Aktion |
+| Themen | `.felder--themen` | je Fokusfeld ein Kästchen auf Papier 2: oben Name und Partner, darunter vier Themen mit Linie |
+| Belege | `.beleg`, `.usp` | Nacht, links Überschrift und Satz in hellem Violett, rechts vier Belege im Raster 2 × 2; bis 75rem untereinander |
+| Ablauf | `.gang` | nummerierte Kästchen, das erste auf Nacht; in jedem die Lücken-Linie, die sich von Schritt zu Schritt schließt; die Ziffer kommt aus dem CSS-Zähler |
+| KI-Feld | `.signal`, `.schild` | violettes Farbfeld, große Ziffer; die Zahl wird aus `assets/ki-readiness.js` gezählt |
+| Schluss | `.schluss`, `.statement`, `.wege`, `.weg` | ein Satz, darunter drei Kästchen: Hauptaktion auf Nacht, E-Mail und Telefon auf Papier 2 |
 | Fuß | `.letter` | Briefschluss auf Papier 2 |
 | Schaltfläche | `.btn`, `.btn--go` | eckig, 50 px hoch, Outfit 500; Hauptaktion violett gefüllt |
 | Fragen | `.fragen details` | natives Aufklappen, Plus und Minus im Quadrat |

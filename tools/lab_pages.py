@@ -5,7 +5,7 @@ import json
 import os
 import re
 
-from siteinfo import SITE, PARTNERS, BRANCHEN, PARTNER_ORGS
+from siteinfo import SITE, PARTNERS, BRANCHEN, PARTNER_ORGS, IMPL_PARTNER
 from helpers import esc, url_of, naht
 from pages_innolab import FORMATS, BUNDLES, eur, schema_nodes as innolab_schema
 from schema_nodes import person_node
@@ -142,9 +142,9 @@ TERMIN = {
 
 
 def felder(liste=True):
-    """Themen und Menschen: drei breite Zeilen. Je Fokusfeld die Themen und der verantwortliche Partner
-    mit Porträt, Name und Link. liste=False (Kontakt): Themen als ein Satz, Porträt größer, dazu je Partner
-    der Knopf zum Erstgespräch."""
+    """Themen und Menschen: drei breite Felder. Je Fokusfeld oben der Name und der verantwortliche Partner
+    mit Porträt, darunter die vier Themen nebeneinander. liste=False (Kontakt): Zeilen mit den Themen als Satz,
+    Porträt größer, dazu je Partner der Knopf zum Erstgespräch."""
     rows = []
     for _code, anchor, name, satz, pk in LINIEN:
         p = PARTNERS[pk]
@@ -165,7 +165,7 @@ def felder(liste=True):
             f"{go}"
             "</li>"
         )
-    return f'<ul class="felder{"" if liste else " felder--gross"}">' + "".join(rows) + "</ul>"
+    return f'<ul class="felder{" felder--themen" if liste else " felder--gross"}">' + "".join(rows) + "</ul>"
 
 
 HALTE = [
@@ -177,48 +177,51 @@ HALTE = [
 
 
 def gang(schritte):
-    """Ablauf auf der Lücken-Linie: Mit jedem Schritt wird die Öffnung kleiner, beim letzten ist die Linie geschlossen."""
+    """Ablauf in Kästchen, jedes mit der Lücken-Linie am oberen Rand: Mit jedem Schritt wird die Öffnung kleiner,
+    beim letzten ist die Linie geschlossen. Die Ziffern setzt das Stylesheet (Zähler der Liste)."""
     return (f'<ol class="gang gang--{len(schritte)}">'
             + "".join(f"<li>{naht()}<h3>{esc(t)}</h3><p>{esc(x)}</p></li>" for t, x in schritte) + "</ol>")
 
 
-def check_aussage(sid="adoption"):
-    """Eine echte Aussage aus dem KI-Check mit ihrer Skala, gelesen aus assets/ki-readiness.js (keine Abschrift)."""
+def check_anzahl():
+    """Zahl der Aussagen im KI-Check, gezählt in assets/ki-readiness.js (keine Abschrift)."""
     with open(os.path.join(os.path.dirname(__file__), "..", "assets", "ki-readiness.js"), encoding="utf-8") as fh:
-        js = fh.read()
-    nr, satz = re.search(r'id: "%s", no: "(\d+)".*?prompt: "([^"]+)"' % sid, js, re.S).groups()
-    skala = json.loads(re.search(r"var SCALE = (\[[^\]]+\])", js).group(1))
-    return int(nr), len(re.findall(r'\{ id: "\w+", no: "\d+"', js)), satz, skala
+        n = len(re.findall(r'\{ id: "\w+", no: "\d+"', fh.read()))
+    assert n, "KI-Check: Aussagen in assets/ki-readiness.js nicht gefunden"
+    return n
 
 
-def probe():
-    """Vorschau im violetten Feld: die Aussage und ihre zwei Skalen. Die Ziffern setzt das Stylesheet, der Klick führt in den Check."""
-    nr, von, satz, skala = check_aussage()
-    zellen = '<span class="probe__zellen" aria-hidden="true">' + "<span></span>" * len(skala) + "</span>"
+def wege(haupt):
+    """Drei Wege im Schlussband als Kästchen: die Hauptaktion (dunkel), daneben E-Mail und Telefon."""
     return (
-        '<figure class="probe">'
-        f"<figcaption>Aussage {nr} von {von}</figcaption>"
-        f'<p class="probe__satz">„{esc(satz)}“</p>'
-        f'<ul class="probe__skalen"><li><span>Ihre Sicht</span>{zellen}</li><li><span>Vermutete Teamsicht</span>{zellen}</li></ul>'
-        f'<p class="probe__enden"><span>{esc(skala[0])}</span><span>{esc(skala[-1])}</span></p>'
-        '<a class="probe__link" href="/ki-readiness" tabindex="-1" aria-hidden="true"></a>'
-        "</figure>"
+        '<ul class="wege">'
+        f"<li>{haupt}</li>"
+        f'<li><a class="weg" href="mailto:{MAIL}?subject=Anfrage%20THE%20GAP%20Lab"><span>E-Mail</span><b>{MAIL}</b></a></li>'
+        f'<li><a class="weg" href="tel:{SITE["phone_e164"]}"><span>Telefon</span><b>{TEL}</b></a></li>'
+        "</ul>"
     )
 
 
 # ------------------------------------------------------------------ Startseite
 def branchen_partner():
-    """Kleine dunkle Sektion unter dem Hero: links Branchen, rechts Partnerorganisationen, mittig geteilt."""
-    links = " ".join(f"<li>{esc(b)}</li>" for b in BRANCHEN)
+    """Dunkle Sektion unter dem Hero, drei Spalten: Branchen, Partnerorganisationen und der Implementierungspartner."""
+    links = "".join(f"<li>{esc(b)}</li>" for b in BRANCHEN)
     if PARTNER_ORGS:
-        rechts = " ".join(f'<li><a href="{esc(u)}">{esc(n)}</a></li>' if u else f"<li>{esc(n)}</li>" for n, u in PARTNER_ORGS)
+        mitte = "".join(f'<li><a href="{esc(u)}">{esc(n)}</a></li>' if u else f"<li>{esc(n)}</li>" for n, u in PARTNER_ORGS)
     else:
-        rechts = '<li class="is-platzhalter">Partner folgt</li>' * 3  # PLATZHALTER, siehe siteinfo.PARTNER_ORGS
+        mitte = '<li class="is-platzhalter">Partner folgt</li>' * 3  # PLATZHALTER, siehe siteinfo.PARTNER_ORGS
+    ip = IMPL_PARTNER
     return f"""
-<section class="duo" aria-label="Branchen und Partner">
+<section class="duo" aria-label="Branchen, Partner und Implementierungspartner">
   <div class="container duo__grid">
-    <div class="duo__half"><h2>Branchen.</h2><ul class="duo__list">{links}</ul></div>
-    <div class="duo__half"><h2>Partner.</h2><ul class="duo__list">{rechts}</ul></div>
+    <div class="duo__col"><h2>Branchen.</h2><ul class="duo__list">{links}</ul></div>
+    <div class="duo__col"><h2>Partner.</h2><ul class="duo__list">{mitte}</ul></div>
+    <div class="duo__col duo__impl">
+      <h2>Implementierungspartner.</h2>
+      <img class="duo__logo" src="{ip["logo"]}" alt="{esc(ip["name"])}" width="512" height="97" decoding="async">
+      <p><b>{esc(ip["claim"])}</b> Wir entwickeln Ihre Teams. Wird daraus ein Digitalisierungsprojekt, setzt {esc(ip["name"])} es an unserer Seite um.</p>
+      <a href="{ip["url"]}">Mehr über {esc(ip["name"])}</a>
+    </div>
   </div>
 </section>
 """
@@ -266,7 +269,7 @@ def home():
   </div>
 </section>
 
-<section class="sec sec--naht" id="unterschied" aria-labelledby="unterschied-title">
+<section class="board board--offen beleg" id="unterschied" aria-labelledby="unterschied-title">
   <div class="container">
     {naht(4)}
     <div class="side">
@@ -300,7 +303,7 @@ def home():
       <p>Kostenlos, ohne Anmeldung, mit sofortigem Ergebnis.</p>
       <div class="actions"><a class="btn" href="/ki-readiness">Check starten</a></div>
     </div>
-    {probe()}
+    <p class="schild"><b>{check_anzahl()}</b><span>Aussagen</span><small>aus Ihrer Sicht und der vermuteten Sicht Ihres Teams</small></p>
   </div>
 </section>
 {schluss("Das Erstgespräch dauert 20&nbsp;bis&nbsp;30 Minuten und kostet nichts.")}
@@ -340,7 +343,7 @@ def schluss(text, button="Erstgespräch buchen", href="/kontakt"):
     {naht(7)}
     <h2 class="visually-hidden" id="schluss-title">Erstgespräch.</h2>
     <p class="statement">{text}</p>
-    <div class="schluss__go"><a class="btn btn--go" href="{href}">{button}</a></div>
+    {wege(f'<a class="weg weg--go" href="{href}"><span>Termin</span><b>{button}</b></a>')}
   </div>
 </section>
 """
