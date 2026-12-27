@@ -1,0 +1,128 @@
+// Funktionstest im Browser, Deutsch und Englisch: Sprachwechsel, Navigation, Handy-Menü, Tastatur, Reiter,
+// Sprungadressen, Fragen, Links, KI-Check von der ersten Aussage bis zur Auswertung, ohne JavaScript, 404.
+// Anfragen an die Datenbank des KI-Checks werden abgefangen: Es gehen keine echten Daten hinaus.
+// Aufruf: python3 tools/serve.py 8960 &   dann   node tools/tests/funktion.js   (Exit-Code 1 bei Fehlern)
+// Braucht Playwright mit Chromium. Liegt in tools/ und wird nicht ausgeliefert (.vercelignore).
+const { chromium, devices } = require('playwright');
+const B = process.env.BASE || 'http://localhost:8960';
+const PAIRS = [['/', '/en'], ['/innolab', '/en/innolab'], ['/fokusfelder', '/en/focus-areas'], ['/ueber-uns', '/en/about-us'], ['/kontakt', '/en/contact'], ['/ki-readiness', '/en/ai-readiness'], ['/impressum', '/en/legal-notice'], ['/datenschutz', '/en/privacy']];
+async function nextOrAuto(p) {
+  const pos = () => p.evaluate(() => document.getElementById('viewQuestion').hidden ? 'R' : document.getElementById('qCounter').textContent);
+  const c0 = await pos(); await p.waitForTimeout(650);
+  if ((await pos()) === c0 && await p.isEnabled('#nextBtn')) { await p.tap('#nextBtn'); await p.waitForTimeout(150); }
+}
+const res = []; const ok = (c, m) => res.push((c ? 'OK     ' : 'FEHLER ') + m);
+(async () => {
+  const b = await chromium.launch(); const leaks = [];
+  async function ctxNew(opts = {}) { const { __db, ...o } = opts; const ctx = await b.newContext(o);
+    await ctx.route('**/*.supabase.co/**', r => { leaks.push(r.request().url()); return __db === 'ok' ? r.fulfill({ status: 201, body: '' }) : r.abort(); }); return ctx; }
+  for (const [label, opts] of [['Desktop', { viewport: { width: 1440, height: 900 } }], ['Handy', { ...devices['iPhone 13'] }]]) {
+    const ctx = await ctxNew(opts); const p = await ctx.newPage(); let bad = [];
+    for (const [de, en] of PAIRS) {
+      await p.goto(B + de, { waitUntil: 'networkidle' });
+      await Promise.all([p.waitForURL(B + en), p.click('.lang a')]); if ((await p.getAttribute('html', 'lang')) !== 'en') bad.push(en);
+      await Promise.all([p.waitForURL(B + de), p.click('.lang a')]); if ((await p.getAttribute('html', 'lang')) !== 'de') bad.push(de);
+    }
+    ok(!bad.length, `${label}: Sprachwechsel hin und zurück auf allen 8 Seitenpaaren ${bad.join(',')}`); await ctx.close();
+  }
+  { const ctx = await ctxNew({ viewport: { width: 1440, height: 900 } }); const p = await ctx.newPage(); let bad = [];
+    for (const start of ['/', '/en']) { await p.goto(B + start, { waitUntil: 'networkidle' });
+      const links = await p.$$eval('.mast__nav a', as => as.map(a => a.getAttribute('href')));
+      for (const h of links) { await p.goto(B + start); await Promise.all([p.waitForURL(B + h), p.click(`.mast__nav a[href="${h}"]`)]);
+        const cur = await p.$eval(`.mast__nav a[href="${h}"]`, a => a.getAttribute('aria-current')).catch(() => null);
+        if (h !== '/kontakt' && h !== '/en/contact' && cur !== 'page') bad.push(h); }
+      if ((await p.getAttribute('.wm', 'href')) !== start) bad.push('Wortmarke'); }
+    const flinks = await (async () => { await p.goto(B + '/', { waitUntil: 'networkidle' }); return p.$$eval('.letter__nav a', as => as.map(a => a.getAttribute('href'))); })();
+    ok(!bad.length, `Hauptnavigation DE+EN: alle Links, aktive Seite markiert ${bad.join(',')}`);
+    res.push('       Fußzeilen-Links: ' + flinks.join(' ')); await ctx.close(); }
+  { const ctx = await ctxNew({ ...devices['Pixel 7'] }); const p = await ctx.newPage();
+    for (const [u, open, close] of [['/', 'Schließen', 'Menü'], ['/en', 'Close', 'Menu']]) {
+      await p.goto(B + u, { waitUntil: 'networkidle' });
+      ok(!(await p.isVisible('.mast__links')) && (await p.textContent('.mast__toggle')).trim() === close, `${u}: Menü zu, Knopf „${close}“`);
+      await p.tap('.mast__toggle'); ok(await p.isVisible('.mast__links') && (await p.getAttribute('.mast__toggle', 'aria-expanded')) === 'true' && (await p.textContent('.mast__toggle')).trim() === open, `${u}: Menü auf, Knopf „${open}“`);
+      await p.keyboard.press('Escape'); ok(!(await p.isVisible('.mast__links')), `${u}: Escape schließt das Menü`);
+      await p.tap('.mast__toggle'); const first = p.locator('.mast__links a').first(); const href = await first.getAttribute('href');
+      await Promise.all([p.waitForURL(B + href), first.tap()]); ok(!(await p.isVisible('.mast__links')), `${u}: Menüpunkt führt auf ${href}, Menü danach zu`); }
+    await ctx.close(); }
+  { const ctx = await ctxNew({ viewport: { width: 1280, height: 800 } }); const p = await ctx.newPage();
+    await p.goto(B + '/', { waitUntil: 'networkidle' }); await p.keyboard.press('Tab');
+    ok(await p.evaluate(() => document.activeElement.className === 'skip'), 'Tastatur: erster Tab-Stopp „Zum Inhalt springen“');
+    await p.keyboard.press('Enter'); ok(await p.evaluate(() => location.hash === '#main'), 'Tastatur: Skip-Link springt zum Inhalt');
+    let noOutline = [];
+    for (let i = 0; i < 30; i++) { await p.keyboard.press('Tab'); const r = await p.evaluate(() => { const e = document.activeElement; if (!e || e === document.body) return ['', true]; const c = getComputedStyle(e); return [e.tagName + ' ' + (e.textContent || '').trim().slice(0, 20), c.outlineStyle !== 'none' && parseFloat(c.outlineWidth) > 0 || c.boxShadow !== 'none']; }); if (!r[1]) noOutline.push(r[0]); }
+    ok(!noOutline.length, `Tastatur: sichtbarer Fokus auf den ersten 30 Elementen der Startseite ${noOutline.join(' | ')}`);
+    for (const u of ['/innolab', '/fokusfelder', '/en/innolab', '/en/focus-areas']) {
+      await p.goto(B + u, { waitUntil: 'networkidle' }); const tabs = await p.$$('[role=tab]'); await tabs[0].focus();
+      await p.keyboard.press('ArrowRight'); const a = await p.evaluate(() => document.activeElement.getAttribute('aria-selected'));
+      await p.keyboard.press('End'); const e = await p.evaluate(() => document.activeElement.getAttribute('aria-controls'));
+      await p.keyboard.press('ArrowRight'); const w = await p.evaluate(() => document.activeElement.getAttribute('aria-controls'));
+      await p.keyboard.press('Home'); const h = await p.evaluate(() => document.activeElement.getAttribute('aria-controls'));
+      const ids = await p.$$eval('[role=tab]', ts => ts.map(t => t.getAttribute('aria-controls'))); const vis = await p.$$eval('[role=tabpanel]', ps => ps.filter(x => !x.hidden).length);
+      ok(a === 'true' && e === ids[ids.length - 1] && w === ids[0] && h === ids[0] && vis === 1, `${u}: Reiter mit Pfeiltasten, Home/End, Umlauf, ein Panel sichtbar`); }
+    await ctx.close(); }
+  { const ctx = await ctxNew({ ...devices['iPhone SE'] }); const p = await ctx.newPage(); let bad = [];
+    for (const id of ['sprint', 'design', 'learning-design', 'change-leadership', 'scorecard']) { await p.goto(B + '/innolab#' + id, { waitUntil: 'networkidle' }); if (!(await p.isVisible('#' + id))) bad.push(id); }
+    for (const id of ['strategie-vertrieb-innovation', 'leadership-organisation', 'finance-transformation']) { for (const base of ['/fokusfelder', '/en/focus-areas']) { await p.goto(B + base + '#' + id, { waitUntil: 'networkidle' }); if (!(await p.isVisible('#' + id))) bad.push(base + id); } }
+    await p.goto(B + '/', { waitUntil: 'networkidle' }); await Promise.all([p.waitForURL(B + '/innolab#change-leadership'), (async () => { await p.locator('.zeile', { has: p.locator('a[href="/innolab#change-leadership"]') }).locator('summary').tap(); await p.waitForTimeout(300); await p.tap('.zeile a[href="/innolab#change-leadership"]'); })()]); await p.waitForTimeout(200); if (!(await p.isVisible('#change-leadership'))) bad.push('Start->Change');
+    await p.goto(B + '/', { waitUntil: 'networkidle' }); await Promise.all([p.waitForURL(B + '/fokusfelder#finance-transformation'), p.tap('.feld h3 a[href="/fokusfelder#finance-transformation"]')]); await p.waitForTimeout(200); if (!(await p.isVisible('#finance-transformation'))) bad.push('Start->Finance');
+    await p.goto(B + '/innolab', { waitUntil: 'networkidle' }); await p.tap('.tafel a[href="#scorecard"]'); await p.waitForTimeout(200); if (!(await p.isVisible('#scorecard'))) bad.push('Tafel->Scorecard');
+    ok(!bad.length, `Sprungadressen: 5 Formate, 3 Fokusfelder DE+EN, Links von Startseite und Tafel ${bad.join(',')}`);
+    for (const u of ['/innolab', '/kontakt', '/ki-readiness', '/en/innolab', '/en/contact', '/en/ai-readiness']) { await p.goto(B + u, { waitUntil: 'networkidle' }); const n = await p.$$eval('#fragen details', d => d.length); await p.tap('#fragen summary'); ok(n > 0 && await p.evaluate(() => document.querySelector('#fragen details').open), `${u}: ${n} Fragen, aufklappbar`); }
+    await ctx.close(); }
+  { const ctx = await ctxNew({ viewport: { width: 1280, height: 800 } }); const p = await ctx.newPage();
+    for (const u of ['/kontakt', '/en/contact', '/ueber-uns', '/en/about-us']) { await p.goto(B + u, { waitUntil: 'networkidle' });
+      const links = await p.$$eval('main a', as => as.map(a => [a.textContent.trim().slice(0, 30), a.href]));
+      const empty = links.filter(l => !l[1] || l[1].endsWith('#'));
+      ok(!empty.length, `${u}: alle ${links.length} Links mit Ziel`);
+      res.push(`       ${u} externe Ziele: ` + [...new Set(links.filter(l => l[1].startsWith('http') && !l[1].includes('localhost')).map(l => l[1].replace(/^https:\/\//, '')))].join(' ; ')); }
+    await ctx.close(); }
+  for (const [u, L] of [['/ki-readiness', 'de'], ['/en/ai-readiness', 'en']]) {
+    const ctx = await ctxNew({ ...devices['Pixel 7'], __db: 'fail' }); const p = await ctx.newPage(); const errs = []; p.on('pageerror', e => errs.push(e.message));
+    await p.goto(B + u, { waitUntil: 'networkidle' });
+    ok((await p.$$eval('#fieldList li', l => l.length)) === 8, `${L}: acht Signale gelistet`);
+    await p.tap('[data-start]'); await p.waitForTimeout(200);
+    ok(!(await p.isEnabled('#nextBtn')), `${L}: „Weiter“ gesperrt ohne Antworten`);
+    for (let i = 0; i < 8; i++) {
+      await p.locator(`label[for="self${(i % 4) + 1}"]`).tap(); await p.locator(`label[for="team${i % 3}"]`).tap();
+      if (i === 2) { await p.tap('#backBtn'); await p.waitForTimeout(100); ok(await p.isChecked('#self2'), `${L}: „Zurück“ behält die Antwort`); await p.tap('#nextBtn'); await p.waitForTimeout(100); await p.locator(`label[for="self${(i % 4) + 1}"]`).tap(); await p.locator(`label[for="team${i % 3}"]`).tap(); }
+      await nextOrAuto(p);
+    }
+    ok(await p.isVisible('#viewResult'), `${L}: Ergebnis nach 8 Aussagen`);
+    const score = (await p.textContent('#score')).trim(), gap = (await p.textContent('#gap')).trim();
+    ok(/^\d{1,3}$/.test(score) && /^-?\d{1,3}$/.test(gap) && (await p.textContent('#resTitle')).trim().length > 5, `${L}: Score ${score}, Gap ${gap}, Titel befüllt`);
+    const mail = decodeURIComponent(await p.getAttribute('#mailBtn', 'href')); const vs = mail.match(/vs=([0-4]{8})/);
+    ok(!!vs && mail.includes(u + '?vs='), `${L}: Einladung per E-Mail mit Vergleichslink auf ${u}`);
+    await p.tap('#leadBtn'); ok(await p.isVisible('#leadError'), `${L}: leeres Formular abgelehnt`);
+    await p.fill('#email', 'kein-mail'); await p.tap('#leadBtn'); ok((await p.textContent('#leadError')).length > 10, `${L}: ungültige E-Mail abgelehnt`);
+    await p.fill('#email', 'test@example.com'); await p.tap('#leadBtn'); ok(/Einverständnis|consent/i.test(await p.textContent('#leadError')), `${L}: ohne Einwilligung abgelehnt`);
+    await p.check('#consent'); await p.tap('#leadBtn'); await p.waitForTimeout(600);
+    ok(await p.isVisible('#leadError') && await p.isEnabled('#leadBtn'), `${L}: Datenbank-Ausfall: Meldung, erneut versuchen möglich`);
+    await p.tap('#teamCreateBtn'); await p.waitForTimeout(600); ok(await p.isVisible('#teamError'), `${L}: Team-Link bei Ausfall mit Hinweis`);
+    await p.reload({ waitUntil: 'networkidle' }); await p.waitForTimeout(300);
+    ok(await p.isVisible('#returnBox'), `${L}: Wiederkehrer-Hinweis nach Neuladen`);
+    ok(errs.length === 0, `${L}: keine Skriptfehler ${errs.join('|')}`); await ctx.close();
+    const ctx2 = await ctxNew({ ...devices['Pixel 7'], __db: 'ok' }); const q = await ctx2.newPage(); const errs2 = []; q.on('pageerror', e => errs2.push(e.message));
+    await q.goto(B + u + '?vs=' + vs[1], { waitUntil: 'networkidle' });
+    ok(await q.isVisible('#vsBanner'), `${L}: Vergleichslink zeigt Hinweis`);
+    await q.tap('[data-start]'); await q.waitForTimeout(200);
+    for (let i = 0; i < 8; i++) { await q.locator('label[for="self2"]').tap(); await q.locator('label[for="team2"]').tap(); await nextOrAuto(q); }
+    ok(await q.isVisible('#compare') && /\d/.test(await q.textContent('#cmpDiff')), `${L}: Vergleichsansicht mit Differenz`);
+    await q.fill('#email', 'test@example.com'); await q.check('#consent'); await q.tap('#leadBtn'); await q.waitForTimeout(600);
+    ok(await q.isVisible('#report') && (await q.$$eval('#plan li', l => l.length)) === 3 && (await q.$$eval('#rows > *', l => l.length)) >= 8, `${L}: Freischaltung zeigt Auswertung mit 8 Signalen und 3-Schritte-Plan`);
+    ok(await q.isVisible('#printBtn'), `${L}: „Als PDF speichern“ sichtbar`);
+    await Promise.all([q.waitForNavigation(), q.tap('#offerBtn')]); ok(new URL(q.url()).pathname === (L === 'en' ? '/en/contact' : '/kontakt'), `${L}: Angebotsknopf führt auf ${new URL(q.url()).pathname}`);
+    ok(errs2.length === 0, `${L}: keine Skriptfehler im Erfolgsfall ${errs2.join('|')}`); await ctx2.close();
+  }
+  { const ctx = await ctxNew({ ...devices['iPhone 13'], javaScriptEnabled: false }); const p = await ctx.newPage(); let bad = [];
+    for (const u of ['/', '/innolab', '/fokusfelder', '/ueber-uns', '/kontakt', '/en', '/en/innolab']) { await p.goto(B + u);
+      if (!(await p.isVisible('.mast__links a[href*="ueber-uns"], .mast__links a[href*="about-us"]'))) bad.push(u + ' Navigation');
+      const all = await p.$$eval('[role=tabpanel]', ps => [ps.length, ps.filter(x => x.offsetParent).length]); if (all[0] !== all[1]) bad.push(u + ' Panels'); }
+    await p.goto(B + '/ki-readiness'); const note = await p.isVisible('.nojs-note'), btn = await p.isVisible('[data-start]');
+    ok(!bad.length && note && !btn, `Ohne JavaScript: Navigation erreichbar, Reiterinhalte sichtbar, KI-Check mit Hinweis ${bad.join(',')}`); await ctx.close(); }
+  { const ctx = await ctxNew({ viewport: { width: 1280, height: 800 } }); const p = await ctx.newPage(); const r = await p.goto(B + '/en/gibt-es-nicht');
+    ok(r.status() === 404 && await p.isVisible('.hero__en a[href="/en"]'), '404: Status 404, englischer Hinweis mit Link'); await ctx.close(); }
+  ok(true, `Datenbank-Anfragen abgefangen, nichts an die echte Datenbank gesendet: ${leaks.length}`);
+  console.log(res.join('\n')); await b.close();
+  const fehler = res.filter(r => r.startsWith('FEHLER')).length;
+  console.log(`\n${res.filter(r => r.startsWith('OK')).length} bestanden, ${fehler} Fehler`); process.exitCode = fehler ? 1 : 0;
+})().catch(e => { console.log(res.join('\n')); console.error('ABBRUCH', e.message.split('\n')[0]); process.exit(1); });

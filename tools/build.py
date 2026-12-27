@@ -489,6 +489,19 @@ def llms(pages):
 
 def llms_full(pages):
     from helpers import strip_tags
+
+    def fest(muster, ersatz, text, marke, flags=0):
+        """Wie re.sub, aber streng: Jede Fundstelle von `marke` muss vom Muster getroffen werden.
+        Ändert sich das Markup eines Bausteins, bricht der Build ab, statt dass der Text unbemerkt zerläuft."""
+        soll = text.count(marke)
+        text, n = re.subn(muster, ersatz, text, flags=flags)
+        assert n == soll, f"llms-full.txt ({seite}): „{marke}“ steht {soll}-mal im Markup, das Muster trifft {n}-mal"
+        return text
+
+    def ablauf(m):
+        schritte = re.findall(r"<li><span>(.*?)</span><b>(.*?)</b></li>", m.group(1))
+        assert schritte, f"llms-full.txt ({seite}): Stationen der Strecke nicht gefunden"
+        return "<p>Ablauf: " + "; ".join(f"{a}: {b}" for a, b in schritte) + "</p>¶"
     out = [f"# {SITE['brand']} ({SITE['legal_name']}): vollständiger Inhalt als Text", "",
            f"> {SITE['llms_summary']}", "", f"Stand: {max(p.get('modified', SITE['modified']) for p in pages)}. Quelle: {DOMAIN}", ""]
     for p in pages:
@@ -505,6 +518,7 @@ def llms_full(pages):
             out.append("")
             continue
         out += [f"## {p['title']}", f"URL: {url_of(p['path'])}", ""]
+        seite = p["path"]
         body = re.sub(r"<(script|style)[^>]*>.*?</\1>", "", p["body"], flags=re.S)
         # Bedienelemente (Schalter, Regler, Reiter) sind kein Inhalt: für KI-Textfassung entfernen
         body = re.sub(r"<(button|output|label)\b[^>]*>.*?</\1>", "", body, flags=re.S)
@@ -512,19 +526,18 @@ def llms_full(pages):
         # Grafiken mit Beschreibung (aria-label) als Satz statt loser Beschriftungen
         body = re.sub(r'<figure\b[^>]*aria-label="([^"]+)"[^>]*>.*?</figure>', r"<p>\1</p>", body, flags=re.S)
         # Tafel mit aufklappbaren Zeilen: je Zeile die vier Angaben mit Strich, Stationen und Ergebnis als lesbare Zeilen
-        body = re.sub(r'<div class="zeilen__kopf".*?</div>', "¶<p>Ausgangslage | Format | Vor Ort | Ergebnis</p>¶", body, flags=re.S)
-        body = re.sub(r'<summary><span class="zeile__wenn">(.*?)</span> <span class="zeile__fmt">(.*?)</span> <span class="zeile__tage"><b>(.*?)</b> <span>(.*?)</span></span> '
-                      r'<span class="zeile__ziel">(.*?)</span></summary>', r"<p>\1 | \2 | \3 \4 | \5</p>¶", body)
-        body = re.sub(r'<ol class="strecke">(.*?)</ol>', lambda m: "<p>Ablauf: " + "; ".join(
-            f"{a}: {b}" for a, b in re.findall(r"<li><span>(.*?)</span><b>(.*?)</b></li>", m.group(1))) + "</p>¶", body, flags=re.S)
-        body = re.sub(r'<figcaption><b>(.*?)</b><span class="objekt__tag">(.*?)</span></figcaption>', r"<p>\2 \1:</p>", body)
-        body = re.sub(r'<div class="objekt__canvas".*?</div>', "", body, flags=re.S)
+        body = fest(r'<div class="zeilen__kopf".*?</div>', "¶<p>Ausgangslage | Format | Vor Ort | Ergebnis</p>¶", body, 'class="zeilen__kopf"', re.S)
+        body = fest(r'<summary><span class="zeile__wenn">(.*?)</span> <span class="zeile__fmt">(.*?)</span> <span class="zeile__tage"><b>(.*?)</b> <span>(.*?)</span></span> '
+                    r'<span class="zeile__ziel">(.*?)</span></summary>', r"<p>\1 | \2 | \3 \4 | \5</p>¶", body, 'class="zeile__wenn"')
+        body = fest(r'<ol class="strecke">(.*?)</ol>', ablauf, body, 'class="strecke"', re.S)
+        body = fest(r'<figcaption><b>(.*?)</b><span class="objekt__tag">(.*?)</span></figcaption>', r"<p>\2 \1:</p>", body, 'class="objekt__tag"')
+        body = fest(r'<div class="objekt__canvas".*?</div>', "", body, 'class="objekt__canvas"', re.S)
         # Themenzeilen: der Partner als benannte Angabe; KI-Feld: Aussage und Skalen als ein Satz
-        body = re.sub(r'<a class="feld__wer"[^>]*><img[^>]*><span>(.*?)</span></a>', r"¶<p>Ansprechpartner: \1</p>", body)
-        body = re.sub(r'<figure class="probe"><figcaption>(.*?)</figcaption><p class="probe__satz">(.*?)</p><ul class="probe__skalen"><li><span>(.*?)</span>.*?</li>'
+        body = fest(r'<a class="feld__wer"[^>]*><img[^>]*><span>(.*?)</span></a>', r"¶<p>Ansprechpartner: \1</p>", body, 'class="feld__wer"')
+        body = fest(r'<figure class="probe"><figcaption>(.*?)</figcaption><p class="probe__satz">(.*?)</p><ul class="probe__skalen"><li><span>(.*?)</span>.*?</li>'
                       r'<li><span>(.*?)</span>.*?</li></ul><p class="probe__enden"><span>(.*?)</span><span>(.*?)</span></p>.*?</figure>',
-                      r"<p>\1: \2 Zwei Skalen (\3, \4) von „\5“ bis „\6“.</p>", body, flags=re.S)
-        body = re.sub(r'<div class="zeile__fakt"><p><b>(.*?)</b> <span>(.*?)</span></p><a [^>]*>.*?</a></div>', r"¶<p>\1, \2</p>", body)
+                      r"<p>\1: \2 Zwei Skalen (\3, \4) von „\5“ bis „\6“.</p>", body, 'class="probe"', re.S)
+        body = fest(r'<div class="zeile__fakt"><p><b>(.*?)</b> <span>(.*?)</span></p><a [^>]*>.*?</a></div>', r"¶<p>\1, \2</p>", body, 'class="zeile__fakt"')
         # Einfache Listen: Einträge mit Semikolon trennen, damit die Grenzen erkennbar bleiben
         body = re.sub(r"<li>([^<]{1,160})</li>\s*(?=<li>[^<]{1,160}</li>)", r"<li>\1;</li>", body)
         # Begriff und Erklärung sowie Tagesschritte lesbar trennen ("Tag 1: Challenge, Kreative Zerstörung; Tag 2: …")

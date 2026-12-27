@@ -153,7 +153,21 @@ sm_urls = re.findall(r"<loc>(.*?)</loc>", sm)
 llms = open(os.path.join(ROOT, "llms.txt"), encoding="utf-8").read()
 for u in sm_urls:
     if u not in llms: errors.append(f"llms.txt ohne {u}")
-if not os.path.isfile(os.path.join(ROOT, "llms-full.txt")): errors.append("llms-full.txt fehlt")
+# llms-full.txt: je deutscher Seite ein Abschnitt, und jede Zwischenüberschrift der Seite steht dort als eigene Zeile
+full_p = os.path.join(ROOT, "llms-full.txt")
+full = open(full_p, encoding="utf-8").read() if os.path.isfile(full_p) else ""
+if not full: errors.append("llms-full.txt fehlt")
+klar = lambda t: " ".join(html.unescape(re.sub(r"<[^>]+>", " ", t)).replace("\u00ad", "").replace("\u00a0", " ").split())
+for u in sm_urls if full else []:
+    path = u.replace(DOMAIN, "") or "/"
+    if path == "/en" or path.startswith("/en/"): continue
+    teil = re.search(r"\nURL: " + re.escape(u) + r"\n(.*?)(?=\n## |\Z)", full, re.S)
+    if not teil: errors.append(f"llms-full.txt ohne Abschnitt für {path}"); continue
+    if path == "/ki-readiness": continue  # kuratierte Textfassung des Werkzeugs
+    zeilen = set(teil.group(1).split("\n"))
+    haupt = re.search(r"<main\b.*?</main>", pages[route_to_file(path)][0], re.S).group(0)
+    for h in re.findall(r"<h2\b[^>]*>(.*?)</h2>", haupt, re.S):
+        if "### " + klar(h) not in zeilen: errors.append(f"llms-full.txt: Überschrift „{klar(h)}“ von {path} fehlt als eigene Zeile")
 
 inbound = {}
 for f, (txt, p) in pages.items():

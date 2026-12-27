@@ -354,13 +354,6 @@ def switch(label, tabs, panels):
 
 
 # ------------------------------------------------------------------ Formate (/innolab)
-TEASER = {
-    "sprint": "Ihre Teams entwickeln in fünf Tagen eine echte Fragestellung bis zum präsentationsfähigen Prototyp.",
-    "design": "Wir analysieren Ihre Räume und entwickeln mit den Nutzenden ein Konzept für ein Innovation Lab.",
-    "learning-design": "Für Ausbildende und interne Trainer: vom Frontalunterricht zu aktivem, kompetenzorientiertem Lernen.",
-    "change-leadership": "Für Führungskräfte und Change Agents, die Innovationen im Team zum Tragen bringen.",
-    "scorecard": "Innovation Labs, Lernformate und Programme strategisch verankern und ihren Erfolg belegen.",
-}
 WER = {fid: wer for fid, _w, _z, wer in TAFEL}
 
 

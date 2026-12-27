@@ -219,7 +219,6 @@ h1, h2 { hyphens: manual; }
 .sec__head { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--space-md) var(--gap-columns); align-items: end; margin-bottom: var(--space-2xl); }
 .sec__head h2 { grid-column: 1 / span 7; }
 .sec__head p { grid-column: 8 / span 5; color: var(--color-muted); }
-@media (min-width: 60.0625rem) { .sec__head--netz p { grid-column: 10 / span 3; } }
 @media (max-width: 60rem) { .sec__head h2, .sec__head p { grid-column: 1 / -1; } }
 
 /* Kopf links, Liste rechts (Rows mit seitlichem Kopf) */
@@ -258,10 +257,6 @@ p.feld__themen { max-width: 34ch; color: var(--color-ink-2); font: 400 var(--tex
 .usp > div { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-2xs); padding-block: var(--space-lg); border-bottom: var(--rule-hair) solid var(--color-rule); }
 .usp dt { font: 500 var(--text-xl)/1.2 var(--font-display); letter-spacing: -0.02em; overflow-wrap: break-word; hyphens: auto; }
 .usp dd { margin: 0; color: var(--color-ink-2); }
-
-/* ---------- Marken der Fokusfelder (Reiter) ---------- */
-.linie { flex: none; width: var(--space-md); height: var(--space-md); margin-top: var(--space-2xs); }
-.linie--s { background: var(--color-accent-deep); } .linie--l { background: var(--color-accent); } .linie--f { background: var(--color-accent-soft); box-shadow: inset 0 0 0 var(--rule-hair) var(--color-accent); }
 
 /* ---------- Ablauf auf der Lücken-Linie: Mit jedem Schritt wird die Öffnung kleiner, am Ende ist die Linie geschlossen ---------- */
 .gang { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; }
@@ -337,7 +332,6 @@ p.feld__themen { max-width: 34ch; color: var(--color-ink-2); font: 400 var(--tex
 .seg button:active { background: var(--color-accent-soft); }
 .seg button:focus-visible { outline: 2px solid var(--color-focus); outline-offset: var(--space-3xs); }
 .seg button[aria-selected="true"] { background: var(--color-ink); color: var(--color-paper); }
-.seg .linie { width: var(--space-sm); height: var(--space-sm); margin-top: 0; }
 .panel__head { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--space-md) var(--gap-columns); align-items: baseline; margin-bottom: var(--space-xl); }
 .panel__head h3 { grid-column: 1 / span 5; display: flex; align-items: center; gap: var(--space-sm); font-size: var(--text-2xl); }
 .panel__head p { grid-column: 6 / span 7; font-size: var(--text-lead); line-height: 1.45; max-width: 52ch; color: var(--color-muted); }
@@ -354,8 +348,8 @@ p.feld__themen { max-width: 34ch; color: var(--color-ink-2); font: 400 var(--tex
 .facts dd { margin: 0; }
 .facts dd b { font: 300 var(--text-2xl)/1 var(--font-display); letter-spacing: -0.02em; }
 .facts--themen { grid-column: 1 / span 7; }
-.facts--wide, .facts--ink { grid-column: auto; width: 100%; }
-.facts--wide > div, .facts--ink > div { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); }
+.facts--ink { grid-column: auto; width: 100%; }
+.facts--ink > div { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); }
 .facts--ink { border-top-color: var(--color-on-night-muted); }
 .facts--ink > div { border-bottom-color: var(--color-night-rule); }
 .facts--ink dt { color: var(--color-on-night-muted); }
@@ -480,7 +474,6 @@ main .kic {
 }
 main .kic * { letter-spacing: 0 !important; }
 main .kic :is(h1, h2, h3) { letter-spacing: var(--tracking-display) !important; font-weight: 500 !important; }
-main .kic .k-eyebrow { font-size: var(--text-sm); font-weight: 500; }
 main .kic [class*="card"], main .kic [class*="panel"], main .kic [class*="box"] { box-shadow: none; }
 
 /* ---------- Erster Bildschirm im Farbweg night (Kopf, Hero, Seitenkopf) ---------- */
@@ -546,7 +539,7 @@ main .kic [class*="card"], main .kic [class*="panel"], main .kic [class*="box"] 
 
 /* KI-Check: Fokusrahmen je nach Untergrund (hell: dunkles Violett, dunkel: helles Violett), mindestens 3:1 */
 main .kic :focus-visible, main .kic .opt input:focus-visible + label { outline-color: var(--color-focus); }
-main .kic :is(.dark, .gap-demo, .get-card.full, .final-card, .panel, .prio > div, .teamx, .offer) :focus-visible,
+main .kic :is(.dark, .panel, .prio > div, .teamx, .offer) :focus-visible,
 main .kic :is(.panel, .teamx) .opt input:focus-visible + label { outline-color: var(--color-focus-night); }
 main .kic .field input:focus, main .kic .field select:focus { box-shadow: none; }
 main .kic .field input:focus-visible, main .kic .field select:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
@@ -808,7 +801,6 @@ main .kic .field input:focus-visible, main .kic .field select:focus-visible { ou
 
 /* Check-Ansichten: Seitenbreite, Knöpfe wie im Theme, keine Kleinüberschriften mit Strich, keine Schatten */
 main .kic .check-wrap.container { width: auto; }
-main .kic .k-eyebrow::before { display: none; }
 main .kic .k-btn { min-height: 50px; padding: 0 var(--space-lg); border: 0; border-radius: 0; font: 500 var(--text-md)/1 var(--font-display); }
 main .kic .k-btn-gold, main .kic .k-btn-navy { background: var(--color-accent); color: var(--color-accent-ink); box-shadow: none; }
 main .kic .k-btn-gold:hover:not(:disabled), main .kic .k-btn-navy:hover:not(:disabled) { background: var(--color-accent-deep); }
@@ -817,14 +809,13 @@ main .kic .k-btn-line { background: transparent; color: var(--color-ink); box-sh
 main .kic .k-btn-line:hover { background: var(--color-ink); color: var(--color-paper); }
 main .kic .k-btn-ghost { background: transparent; color: var(--color-on-night); box-shadow: inset 0 0 0 var(--rule-ctl) var(--color-night-rule); }
 main .kic .k-btn-ghost:hover:not(:disabled) { box-shadow: inset 0 0 0 var(--rule-ctl) var(--color-on-night); }
-main .kic .k-tag { border-radius: 0; }
 main .kic .unlock { display: grid; }
 main .kic .unlock > .teaser, main .kic .unlock > .gate { grid-area: 1 / 1; }
 main .kic .gate { position: relative; z-index: 1; inset: auto; }
 main .kic .gate-card { border-top-color: var(--color-accent); }
 /* KI-Check im Schriftsystem der Seite: Kennzahlen leicht wie überall, Kleinschrift mindestens 13 px */
 main .kic .kpi strong { font-weight: 300; }
-main .kic :is(.q-meta, .q-field, .opt-label, .field label, .prio .lbl, .kpi span, .plan li > b, .row-label small, .row-gap small, .legend span, .t-row .lbl small, .t-legend, .demo-note) { font-size: var(--text-xs); }
+main .kic :is(.q-meta, .q-field, .opt-label, .field label, .prio .lbl, .kpi span, .plan li > b, .row-label small, .row-gap small, .legend span, .t-row .lbl small, .t-legend) { font-size: var(--text-xs); }
 /* Ergebnisansicht: Textkante aller Flächen auf einer Linie (40 px), Listenzeichen als Quadrat wie auf der übrigen Seite */
 main .kic .share { padding-inline: calc(var(--space-xl) - 3px) var(--space-xl); }
 main .kic :is(.teamx, .teaser, .report-card, .closing) { padding-inline: var(--space-xl); }

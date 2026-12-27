@@ -64,6 +64,8 @@ in der Kopfzeile, auf dem Handy im Menü. Die englischen Seiten entstehen beim B
 python3 tools/build.py        # Seiten neu erzeugen (Root-Dateien werden überschrieben — nicht von Hand editieren)
 python3 tools/audit.py        # QA-Audit, Exit-Code 1 bei Fehlern
 python3 tools/serve.py 8960   # http://localhost:8960
+node tools/tests/funktion.js  # Funktionstest im Browser, Deutsch und Englisch (Server muss laufen)
+node tools/tests/layout.js    # jede Seite in sechs Breiten: Überlauf, Konsole, Zielgrößen, Textabstände
 git add -A && git commit && git push   # Deployment über Vercel (Projekt gap-lab-lp)
 ```
 
@@ -126,6 +128,11 @@ Siehe Abschlussbericht: vollständiger Unternehmensgegenstand und Stammkapital (
 - `python3 tools/build.py`: erzeugt alle Seiten, Sitemap, robots.txt, llms.txt, llms-full.txt (Änderungsdatum je Seite aus `tools/lastmod.json`).
 - `python3 tools/audit.py` und `python3 tools/check_site.py`: Marken-, Preis-, Schema-, Link-, Titel- und Beschreibungsprüfung.
 - `python3 tools/layout_qa.py --widths 500,820,1280`: Layoutprüfung in Headless-Chrome.
+- `node tools/tests/funktion.js` und `node tools/tests/layout.js`: Browser-Tests gegen den lokalen Server (`tools/serve.py 8960`).
+  Sie brauchen Playwright mit Chromium und enden mit Exit-Code 1, wenn etwas nicht stimmt. Der Funktionstest fängt die
+  Datenbank-Anfragen des KI-Checks ab; es gehen keine echten Daten hinaus.
+- `tools/build.py` bricht ab, wenn ein Baustein der Startseite sein Markup ändert und der KI-Volltext (`llms-full.txt`)
+  dadurch zerlaufen würde; `tools/audit.py` prüft, dass jede Seite dort ihren Abschnitt und ihre Zwischenüberschriften hat.
 - `python3 tools/make_og.py`: Social-Bilder aus `tools/seo_meta.py` (nur geänderte Texte werden neu gerendert).
 - `python3 tools/verify_live.py`: Abgleich Live-Seite gegen lokalen Stand nach dem Push.
 - SEO-Titel, Beschreibungen, Themen-Entitäten und Social-Bild-Texte je Seite stehen zentral in `tools/seo_meta.py`.
