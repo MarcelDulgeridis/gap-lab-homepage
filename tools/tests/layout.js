@@ -3,7 +3,8 @@
 // fremden Anfragen; bei 1440 px Zielgrößen ab 24 px (WCAG 2.5.8), bei 320 px kein abgeschnittener Text mit
 // vergrößerten Textabständen (WCAG 1.4.12); am Handy (320, 375, 390 px) darf kein Text über den rechten Rand laufen
 // (overflow-x: clip verbirgt das vor der Überlaufprüfung).
-// Zusätzlich: bei 320 px mit doppelter Browser-Schrift (32 px) läuft kein Text über den Rand.
+// Zusätzlich: bei 320 px mit doppelter Browser-Schrift (32 px) läuft kein Text über den Rand, und in niedrigen Fenstern
+// (Handy quer) scrollt der Kopf mit, während er am Laptop und am Handy im Hochformat stehen bleibt.
 // Aufruf: python3 tools/serve.py 8960 &   dann   node tools/tests/layout.js   (Exit-Code 1 bei Befunden)
 // Braucht Playwright mit Chromium. Liegt in tools/ und wird nicht ausgeliefert (.vercelignore).
 const { chromium } = require('playwright');
@@ -73,6 +74,15 @@ const abgeschnitten = () => {
     await p.close();
   }
   await gross.close();
+  // Kopf: in niedrigen Fenstern nicht feststehend, sonst feststehend
+  for (const [w, h, soll] of [[667, 375, 'static'], [1280, 720, 'sticky'], [390, 844, 'sticky']]) {
+    const kctx = await browser.newContext({ viewport: { width: w, height: h } });
+    const p = await kctx.newPage();
+    await p.goto(BASE + '/', { waitUntil: 'load' });
+    const ist = await p.evaluate(() => getComputedStyle(document.querySelector('.mast')).position);
+    if (ist !== soll) befunde.push(`Kopf bei ${w}×${h}: ${ist} statt ${soll}`);
+    await kctx.close();
+  }
   await browser.close();
   befunde.forEach((b) => console.log('BEFUND', b));
   console.log(`${SEITEN.length} Seiten in ${BREITEN.length} Breiten, ${befunde.length} Befunde`);

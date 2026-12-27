@@ -120,6 +120,8 @@ h1, h2 { hyphens: manual; }
 
 /* ---------- Kopf: Masthead ---------- */
 .mast { position: sticky; top: 0; z-index: var(--z-sticky-nav); background: var(--color-paper); border-bottom: var(--rule-hair) solid var(--color-rule); }
+/* Niedrige Fenster (Handy im Querformat, 400 % Zoom): der Kopf scrollt mit. Feststehend belegte er dort 17 bis 40 % der Höhe. */
+@media (max-height: 28rem) { .mast { position: static; } }
 .mast__bar { position: relative; display: flex; align-items: center; gap: var(--space-md); min-height: 72px; }
 .wm { display: inline-flex; align-items: baseline; gap: 0.28em; color: var(--color-ink); font: 500 var(--text-xl)/1 var(--font-display); letter-spacing: -0.03em; text-decoration: none; white-space: nowrap; }
 .wm b { color: var(--color-accent); font-weight: 500; }
