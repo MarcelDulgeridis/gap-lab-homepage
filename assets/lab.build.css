@@ -171,6 +171,8 @@ h1, h2 { hyphens: manual; }
 .hero h1 { grid-column: 1 / span 8; max-width: 16ch; }
 .hero__side { grid-column: 9 / span 4; display: grid; gap: var(--space-xl); }
 .hero .lead { max-width: 34ch; }
+/* Einleitungen sind kurz (2 bis 6 Zeilen): ausgeglichen umbrechen, damit kein einzelnes Wort in der letzten Zeile steht. */
+.lead { text-wrap: balance; }
 .hero .actions { flex-direction: column; align-items: stretch; }
 @media (max-width: 72rem) { .hero h1 { grid-column: 1 / -1; } .hero__side { grid-column: 1 / span 8; } }
 @media (max-width: 60rem) { .hero { padding-block: var(--space-xl); } .hero__side { grid-column: 1 / -1; } }

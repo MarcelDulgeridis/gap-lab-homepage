@@ -104,6 +104,7 @@ Abschnitt, Titel und Vorspann enden bei dem Wert, den sie bei 1440 px Fensterbre
 - Tippflächen mindestens 44 px. Fokusrahmen 2 px, auf Nacht in `--color-focus-night`.
 - [Evolution] Team-Block (`.team`) am Handy (bis 40rem): Porträt und Name nebeneinander, der Terminknopf darunter über die ganze Breite; alle drei Knöpfe sind gleich breit.
 - [Evolution] Fuß am Handy (bis 40rem): zwei Spalten, links „Leistungen“ und darunter „Rechtliches“, rechts „Unternehmen“ über beide Zeilen; keine leere Fläche zwischen den Gruppen.
+- [Evolution] Einleitungen (`.lead`) brechen ausgeglichen um (`text-wrap: balance`): kein einzelnes Wort in der letzten Zeile. Fließtext bleibt bei `pretty`.
 - Nur belegte Angaben. Preise nur auf `/innolab`.
 - Quellen sind `tools/` und `assets/`. Die erzeugten HTML-Dateien und `lab.build.css` werden nie von Hand geändert.
 
