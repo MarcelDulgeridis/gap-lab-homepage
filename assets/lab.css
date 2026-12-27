@@ -889,6 +889,9 @@ html { background: var(--color-paper-2); }
   .btn, .seg button, main .kic .k-btn { white-space: normal; text-align: center; line-height: 1.2; padding-block: var(--space-xs); }
   .letter__nav a { white-space: normal; }
   .gapline__lab b { white-space: normal; }
+  a[href^="tel:"] { white-space: normal; }
+  .feld__mensch { min-height: 0; padding-block-start: calc(6rem + var(--space-md)); padding-inline-start: var(--space-md); }
+  .feld__mensch img { inset-block: 0 auto; width: 6rem; height: 6rem; }
   .mast__bar { flex-wrap: wrap; row-gap: var(--space-xs); padding-block: var(--space-xs); }
   .ki-demo__row { grid-template-columns: minmax(0, 1fr) auto; }
   .ki-demo__bar { grid-column: 1 / -1; order: 3; }

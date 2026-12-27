@@ -3,6 +3,7 @@
 // fremden Anfragen; bei 1440 px Zielgrößen ab 24 px (WCAG 2.5.8), bei 320 px kein abgeschnittener Text mit
 // vergrößerten Textabständen (WCAG 1.4.12); am Handy (320, 375, 390 px) darf kein Text über den rechten Rand laufen
 // (overflow-x: clip verbirgt das vor der Überlaufprüfung).
+// Zusätzlich: bei 320 px mit doppelter Browser-Schrift (32 px) läuft kein Text über den Rand.
 // Aufruf: python3 tools/serve.py 8960 &   dann   node tools/tests/layout.js   (Exit-Code 1 bei Befunden)
 // Braucht Playwright mit Chromium. Liegt in tools/ und wird nicht ausgeliefert (.vercelignore).
 const { chromium } = require('playwright');
@@ -62,6 +63,16 @@ const abgeschnitten = () => {
     }
     await ctx.close();
   }
+  // Große Browser-Schrift: Standardschrift 32 px am kleinsten Handy
+  const gross = await chromium.launch({ args: ['--blink-settings=defaultFontSize=32'] });
+  const gctx = await gross.newContext({ viewport: { width: 320, height: 900 } });
+  for (const seite of SEITEN) {
+    const p = await gctx.newPage();
+    await p.goto(BASE + seite, { waitUntil: 'load' });
+    (await p.evaluate(abgeschnitten)).forEach((t) => befunde.push(`${seite} bei 320 px mit Schrift 32 px: Text über dem rechten Rand: ${t}`));
+    await p.close();
+  }
+  await gross.close();
   await browser.close();
   befunde.forEach((b) => console.log('BEFUND', b));
   console.log(`${SEITEN.length} Seiten in ${BREITEN.length} Breiten, ${befunde.length} Befunde`);
