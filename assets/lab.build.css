@@ -287,6 +287,22 @@ p.feld__themen { max-width: 34ch; color: var(--color-ink-2); font: 400 var(--tex
   .feld__mensch img { width: 8rem; }
 }
 @media (max-width: 30rem) { .felder--themen .feld__themen { grid-template-columns: minmax(0, 1fr); } }
+/* Handy, mit Skript: Die drei Kästchen klappen auf und zu, das erste ist offen (Klasse is-offen im Markup).
+   Der Knopf liegt unsichtbar über der Kopfzeile, rechts das Zeichen wie in der Formate-Tafel (Plus, offen Minus).
+   Ohne Skript und ab 40rem ist der Knopf weg, Themen und Partner stehen offen. */
+.feld__auf { display: none; }
+@media (max-width: 40rem) {
+  .js .felder--themen .feld h3 { position: relative; max-width: none; padding-inline-end: calc(var(--space-xl) + var(--space-md)); }
+  .js .feld__auf { display: block; position: absolute; inset: calc(-1 * var(--space-lg)); z-index: 1; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; color: var(--color-ink); cursor: pointer; }
+  .js .feld__auf::after { content: "+"; position: absolute; inset-block-start: var(--space-lg); inset-inline-end: var(--space-lg); display: inline-flex; align-items: center; justify-content: center; width: var(--space-xl); height: var(--space-xl); box-shadow: inset 0 0 0 var(--rule-ctl) var(--color-ink); font: 300 var(--text-2xl)/1 var(--font-display); transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out); }
+  .js .feld.is-offen .feld__auf::after { content: "\2212"; background: var(--color-ink); box-shadow: none; color: var(--color-paper-2); }
+  .js .feld__auf:active::after { background: var(--color-accent); box-shadow: none; color: var(--color-accent-ink); }
+  .js .feld__auf:focus-visible { outline: 2px solid var(--color-focus); outline-offset: calc(-1 * var(--space-3xs)); }
+  .js .felder--themen .feld:not(.is-offen) .feld__themen, .js .felder--themen .feld:not(.is-offen) .feld__mensch { display: none; }
+  .js .felder--themen .feld:not(.is-offen) .feld__kern { gap: 0; }
+}
+/* Unter 360 px: Der Name des Fokusfelds eine Stufe kleiner, sonst bräche „Transformation“ neben dem Zeichen mitten im Wort */
+@media (max-width: 22.49rem) { .js .felder--themen .feld h3 { font-size: var(--text-xl); } }
 
 /* ---------- Aus Hochschule und Praxis: dunkles Band, links der Satz, rechts vier Belege im Raster ---------- */
 .side > .sec__head p { margin-top: var(--space-lg); max-width: 22ch; color: var(--color-accent-night); font: 500 var(--text-2xl)/1.15 var(--font-display); letter-spacing: -0.02em; text-wrap: balance; }
@@ -973,6 +989,7 @@ html { background: var(--color-paper-2); }
   a[href^="tel:"] { white-space: normal; }
   .feld__mensch { min-height: 0; padding-block-start: calc(6rem + var(--space-md)); padding-inline-start: var(--space-md); }
   .feld__mensch img { inset-block: 0 auto; width: 6rem; height: 6rem; }
+  .js .felder--themen .feld h3 { padding-inline-end: 0; padding-block-start: calc(var(--space-xl) + var(--space-sm)); }
   .mast__bar { flex-wrap: wrap; row-gap: var(--space-xs); padding-block: var(--space-xs); }
   .ki-demo__row { grid-template-columns: minmax(0, 1fr) auto; }
   .ki-demo__bar { grid-column: 1 / -1; order: 3; }
@@ -1006,6 +1023,7 @@ html { background: var(--color-paper-2); }
   .weg { border: 1px solid ButtonText; }
   .gang li, .feld__kern, .feld__mensch, .duo__col, .person-box { border: 1px solid CanvasText; }
   .pfeil { border: 1px solid ButtonText; }
+  .feld__auf::after { border: 1px solid ButtonText; }
   .seg button[aria-selected="true"], .lang span { border: 2px solid Highlight; }
   .gapline__bar, .ki-demo__bar { border-top: 2px solid CanvasText; }
   .gapline__sq, .ki-demo__fill { border: 4px solid Highlight; }

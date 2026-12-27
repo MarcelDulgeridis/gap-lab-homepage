@@ -1,4 +1,4 @@
-/* THE GAP Lab: Menü, Formatwahl. Ohne Skript bleibt alles sichtbar und bedienbar. */
+/* THE GAP Lab: Menü, Themen-Kästchen, Formatwahl. Ohne Skript bleibt alles sichtbar und bedienbar. */
 document.documentElement.classList.add("js");
 
 document.addEventListener("DOMContentLoaded", function () {
@@ -30,6 +30,15 @@ document.addEventListener("DOMContentLoaded", function () {
       a.addEventListener("click", function () { setOpen(false); });
     });
   }
+
+  // Themen (Startseite, Handy): Kästchen auf- und zuklappen. Ob der Knopf sichtbar ist, regelt das Stylesheet (bis 40rem)
+  document.querySelectorAll(".feld__auf").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var open = btn.getAttribute("aria-expanded") !== "true";
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+      btn.closest(".feld").classList.toggle("is-offen", open);
+    });
+  });
 
   // Formatwahl (Seite Formate): Reiter mit Pfeiltasten, Sprungadresse wählt den Reiter
   document.querySelectorAll("[data-switch]").forEach(function (box) {

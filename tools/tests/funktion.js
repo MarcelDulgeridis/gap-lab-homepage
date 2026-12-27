@@ -64,7 +64,7 @@ const res = []; const ok = (c, m) => res.push((c ? 'OK     ' : 'FEHLER ') + m);
     for (const id of ['sprint', 'design', 'learning-design', 'change-leadership', 'scorecard']) { await p.goto(B + '/innolab#' + id, { waitUntil: 'networkidle' }); if (!(await p.isVisible('#' + id))) bad.push(id); }
     for (const id of ['strategie-vertrieb-innovation', 'leadership-organisation', 'finance-transformation']) { for (const base of ['/fokusfelder', '/en/focus-areas']) { await p.goto(B + base + '#' + id, { waitUntil: 'networkidle' }); if (!(await p.isVisible('#' + id))) bad.push(base + id); } }
     await p.goto(B + '/', { waitUntil: 'networkidle' }); await Promise.all([p.waitForURL(B + '/innolab#change-leadership'), (async () => { await p.locator('.zeile', { has: p.locator('a[href="/innolab#change-leadership"]') }).locator('summary').tap(); await p.waitForTimeout(300); await p.tap('.zeile a[href="/innolab#change-leadership"]'); })()]); await p.waitForTimeout(200); if (!(await p.isVisible('#change-leadership'))) bad.push('Start->Change');
-    await p.goto(B + '/', { waitUntil: 'networkidle' }); await Promise.all([p.waitForURL(B + '/fokusfelder#finance-transformation'), p.tap('.feld h3 a[href="/fokusfelder#finance-transformation"]')]); await p.waitForTimeout(200); if (!(await p.isVisible('#finance-transformation'))) bad.push('Start->Finance');
+    await p.goto(B + '/', { waitUntil: 'networkidle' }); await Promise.all([p.waitForURL(B + '/fokusfelder#finance-transformation'), (async () => { await p.focus('.feld h3 a[href="/fokusfelder#finance-transformation"]'); await p.keyboard.press('Enter'); })()]); await p.waitForTimeout(200); if (!(await p.isVisible('#finance-transformation'))) bad.push('Start->Finance');
     await p.goto(B + '/innolab', { waitUntil: 'networkidle' }); await p.tap('.tafel a[href="#scorecard"]'); await p.waitForTimeout(200); if (!(await p.isVisible('#scorecard'))) bad.push('Tafel->Scorecard');
     ok(!bad.length, `Sprungadressen: 5 Formate, 3 Fokusfelder DE+EN, Links von Startseite und Tafel ${bad.join(',')}`);
     for (const u of ['/innolab', '/kontakt', '/ki-readiness', '/en/innolab', '/en/contact', '/en/ai-readiness']) { await p.goto(B + u, { waitUntil: 'networkidle' }); const n = await p.$$eval('#fragen details', d => d.length); await p.tap('#fragen summary'); ok(n > 0 && await p.evaluate(() => document.querySelector('#fragen details').open), `${u}: ${n} Fragen, aufklappbar`); }
@@ -185,6 +185,31 @@ const res = []; const ok = (c, m) => res.push((c ? 'OK     ' : 'FEHLER ') + m);
       await p.click('.schluss .weg--go'); await p.waitForTimeout(300);
       ok(w.join() === 'BUTTON:,A:mailto,A:tel' && await p.evaluate(() => !document.getElementById('viewQuestion').hidden), `${u}: „Check starten“ im Schlussband startet den Check, daneben E-Mail und Telefon`); }
     await ctx.close(); }
+  // Themen der Startseite: am Handy aufklappbare Kästchen (das erste offen), breit und ohne Skript alles offen
+  { const lage = p => p.evaluate(() => { const sicht = el => !!(el.offsetWidth || el.offsetHeight);
+      return { knopf: [...document.querySelectorAll('.feld__auf')].filter(sicht).length, auf: [...document.querySelectorAll('.feld__auf')].map(k => k.getAttribute('aria-expanded')).join(),
+        themen: [...document.querySelectorAll('#themen .feld__themen li')].filter(sicht).length, termin: [...document.querySelectorAll('#themen .termin')].filter(sicht).length,
+        namen: [...document.querySelectorAll('.feld__auf')].every(k => (document.getElementById(k.getAttribute('aria-labelledby')) || {}).textContent && k.getAttribute('aria-controls').split(' ').every(id => document.getElementById(id))) }; });
+    for (const u of ['/', '/en']) {
+      const ctx = await ctxNew({ ...devices['iPhone 13'] }); const p = await ctx.newPage(); await p.goto(B + u, { waitUntil: 'networkidle' });
+      const a = await lage(p); await p.locator('.feld__auf').nth(1).tap(); const b2 = await lage(p); await p.locator('.feld__auf').nth(0).tap(); const c = await lage(p);
+      await p.locator('.feld__auf').nth(2).focus(); await p.keyboard.press('Enter'); const d = await lage(p);
+      const breit = await p.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth);
+      ok(a.knopf === 3 && a.auf === 'true,false,false' && a.themen === 4 && a.termin === 1 && a.namen, `${u} Handy: drei Themen-Kästchen, das erste offen (${a.themen} Themen, ${a.termin} Terminbutton sichtbar), Knöpfe benannt`);
+      ok(b2.auf === 'true,true,false' && b2.themen === 8 && b2.termin === 2 && c.auf === 'false,true,false' && c.themen === 4 && d.auf === 'false,true,true' && d.themen === 8 && breit, `${u} Handy: Kästchen öffnen und schließen per Tipp und Tastatur (${[b2.auf, c.auf, d.auf].join(' | ')})`);
+      await ctx.close();
+      const bruch = [];
+      for (const w of [320, 344, 360, 390]) { const cx = await ctxNew({ viewport: { width: w, height: 800 }, hasTouch: true, isMobile: true }); const pg = await cx.newPage(); await pg.goto(B + u, { waitUntil: 'networkidle' });
+        const r = await pg.evaluate(() => [...document.querySelectorAll('#themen h3 a')].flatMap(el => { const t = el.firstChild, txt = t.textContent, out = []; let i = 0;
+          for (const wort of txt.split(/\s+/)) { const a = txt.indexOf(wort, i); i = a + wort.length; const rg = document.createRange(); rg.setStart(t, a); rg.setEnd(t, i);
+            if (new Set([...rg.getClientRects()].map(q => Math.round(q.top))).size > 1) out.push(wort); }
+          return out; }));
+        r.forEach(x => bruch.push(`${w}px: ${x}`)); await cx.close(); }
+      ok(bruch.length === 0, `${u} Handy: Namen der Fokusfelder brechen nicht mitten im Wort (320 bis 390 px)${bruch.length ? ' (' + bruch.join('; ') + ')' : ''}`);
+      const ctx2 = await ctxNew({ viewport: { width: 1440, height: 900 } }); const q = await ctx2.newPage(); await q.goto(B + u, { waitUntil: 'networkidle' }); const w = await lage(q); await ctx2.close();
+      const ctx3 = await ctxNew({ ...devices['iPhone 13'], javaScriptEnabled: false }); const r = await ctx3.newPage(); await r.goto(B + u); const o = await lage(r); await ctx3.close();
+      ok(w.knopf === 0 && w.themen === 12 && w.termin === 3 && o.knopf === 0 && o.themen === 12 && o.termin === 3, `${u}: breit und ohne Skript alle zwölf Themen und drei Terminbuttons offen, kein Knopf (breit ${w.themen}/${w.termin}, ohne Skript ${o.themen}/${o.termin})`); }
+  }
   // Schlussband: kein Wort bricht mitten im Wort um (je Wort ein Range; mehr als eine Zeile wäre ein Umbruch im Wort)
   { const bad = [];
     for (const w of [320, 390, 1024]) { const ctx = await ctxNew({ viewport: { width: w, height: 800 } }); const p = await ctx.newPage();

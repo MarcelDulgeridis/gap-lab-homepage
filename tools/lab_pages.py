@@ -159,17 +159,22 @@ def pfeil():
 
 def felder(liste=True):
     """Themen und Menschen. Startseite (liste=True): je Fokusfeld zwei Kästchen nebeneinander, links der Name
-    mit den vier Themen, rechts der Partner mit Porträt und dem Knopf zum Erstgespräch. liste=False (Kontakt):
-    Zeilen mit den Themen als Satz, Porträt größer, dazu je Partner der Knopf zum Erstgespräch."""
+    mit den vier Themen, rechts der Partner mit Porträt und dem Knopf zum Erstgespräch. Am Handy (bis 40rem, mit Skript)
+    sind die Kästchen aufklappbar, das erste ist offen: Der Knopf liegt über der Kopfzeile, heißt wie das Fokusfeld
+    und steuert Themen und Partner. Ohne Skript und auf breiten Schirmen ist er unsichtbar, alles steht offen.
+    liste=False (Kontakt): Zeilen mit den Themen als Satz, Porträt größer, dazu je Partner der Knopf zum Erstgespräch."""
     rows = []
     for _code, anchor, name, satz, pk in LINIEN:
         p = PARTNERS[pk]
         if liste:
-            themen = '<ul class="feld__themen">' + "".join(f"<li>{esc(t)}</li>" for t in THEMEN[anchor]) + "</ul>"
+            themen = f'<ul class="feld__themen" id="themen-{anchor}">' + "".join(f"<li>{esc(t)}</li>" for t in THEMEN[anchor]) + "</ul>"
+            offen = not rows
+            auf = (f'<button class="feld__auf" type="button" aria-expanded="{"true" if offen else "false"}" '
+                   f'aria-controls="themen-{anchor} mensch-{anchor}" aria-labelledby="thema-{anchor}"></button>')
             rows.append(
-                '<li class="feld">'
-                f'<div class="feld__kern"><h3><a href="/fokusfelder#{anchor}">{name}</a></h3>{themen}</div>'
-                '<div class="feld__mensch">'
+                f'<li class="feld{" is-offen" if offen else ""}">'
+                f'<div class="feld__kern"><h3><a id="thema-{anchor}" href="/fokusfelder#{anchor}">{name}</a>{auf}</h3>{themen}</div>'
+                f'<div class="feld__mensch" id="mensch-{anchor}">'
                 f'<img src="{esc(p["img"])}" alt="" width="224" height="224" loading="lazy" decoding="async">'
                 f'<a class="feld__name" href="/ueber-uns#{pk}">{esc(p["name"])}</a>'
                 f'{termin(pk, "btn btn--sm", kurz=True)}'
